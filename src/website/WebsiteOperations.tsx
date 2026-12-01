@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {supabase} from '../lib/supabase'
 import RequestActions from './RequestActions'
 import PricingSettings from './PricingSettings'
+import QuoteLink from './QuoteLink'
 import {kes} from './money'
 export const websiteEnabled = import.meta.env.VITE_WEBSITE_OPERATIONS === 'true'
 export function useWebsiteAccess(){
@@ -17,7 +18,7 @@ export function useWebsiteAccess(){
  return allowed
 }
 const METRIC_LABELS:Record<string,string>={new_enquiries:'New enquiries',pending_booking_requests:'Pending booking requests',quotations_awaiting_approval:'Quotations awaiting approval',approved_quotations:'Approved quotations',confirmed_online_reservations:'Confirmed online reservations',verified_online_payments:'Verified online payments',outstanding_payments:'Outstanding payments',failed_payments:'Failed payments',notification_failures:'Notification delivery failures'}
-type Detail={id:string;reference:number;status:string;version:number;created_at:string;pickup:string;return:string;destination:string|null;rental_type:string|null;requirements:string|null;vehicle_status:string|null;quote:{subtotal:number;tax:number;deposit:number;security_deposit:number;total:number;expires_at:string}|null;customer:{name:string;email:string;phone:string|null}|null;history:{at:string;type:string;detail:string|null}[]}
+type Detail={id:string;reference:number;status:string;version:number;created_at:string;pickup:string;return:string;destination:string|null;rental_type:string|null;requirements:string|null;vehicle_status:string|null;quote:{subtotal:number;tax:number;deposit:number;security_deposit:number;total:number;expires_at:string}|null;link:{expires_at:string;used_at:string|null}|null;payment_order:{amount_minor:number;status:string;expires_at:string}|null;customer:{name:string;email:string;phone:string|null}|null;history:{at:string;type:string;detail:string|null}[]}
 const REASONS:Record<string,string>={vehicle_not_available:'Vehicle is not available for hire',period_conflict:'Vehicle is already allocated for part of this period'}
 function RequestDetail({id,onClose,onChanged}:{id:string;onClose:()=>void;onChanged:()=>void}){
  const [d,setD]=useState<Detail|null>(null)
@@ -37,6 +38,7 @@ function RequestDetail({id,onClose,onChanged}:{id:string;onClose:()=>void;onChan
   <div>Destination: {d.destination||'Not provided'} · Rental type: {d.rental_type?d.rental_type.replace('_',' '):'Not provided'}</div>
   {d.requirements&&<div>Requirements: {d.requirements}</div>}
   {d.quote&&<div>Quotation: subtotal {kes(d.quote.subtotal)} · VAT {kes(d.quote.tax)} · total {kes(d.quote.total)} · booking deposit {kes(d.quote.deposit)} · refundable security deposit {kes(d.quote.security_deposit)} · held until {new Date(d.quote.expires_at).toLocaleString()}</div>}
+  {d.status==='approved'&&d.quote&&<QuoteLink id={d.id} version={d.version} link={d.link} order={d.payment_order} onChanged={load}/>}
   {d.status==='requested'&&<RequestActions id={d.id} version={d.version} onChanged={()=>{load();onChanged()}}/>}
   <div>Availability: {avail?(avail.available?<b>Vehicle is free for this period</b>:<b>{REASONS[avail.reason||'']||'Not available'}</b>):'Checking…'}</div>
   <div><b>History</b>{d.history.length?d.history.map((h,i)=><div key={i} className="text-sm">{new Date(h.at).toLocaleString()} · {h.type}{h.detail?': '+h.detail:''}</div>):<div className="text-sm opacity-70">No activity yet.</div>}</div>

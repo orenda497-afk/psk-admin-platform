@@ -15,6 +15,11 @@ const ERRORS:Record<string,string>={
  'Unknown extra':'One of the selected extras is no longer approved. Reload and try again.',
  'Stale request':'This request has changed since you opened it. Reload and try again.',
  'Reason required':'Please enter a reason.',
+ 'Quotation expired':'The quotation hold has expired. Reopen the request to quote again.',
+ 'Already accepted':'The customer has already accepted this quotation.',
+ 'Missing contact':'There are no customer contact details on this request.',
+ 'Invalid validity':'Choose a link validity between 5 minutes and 7 days.',
+ 'Not found':'This request could not be found.',
  'Invalid rate':'Enter a valid daily rate.',
  'Invalid extra':'Enter a valid extra.'}
 export const friendlyError=(m?:string)=>(m&&ERRORS[m])||'Something went wrong. Nothing was changed.'
