@@ -1,5 +1,5 @@
 # PSK Safaris — Website Operations: handover report
-Date: 1 December 2026 · Branch: `feature/reservation-engine` (last commit `42c2157`) · Status: **built and tested in staging; nothing deployed; production untouched**
+Date: 1 December 2026 · Branch: `feature/reservation-engine` (last code commit `42c2157`) · Status: **built and tested in staging; nothing deployed; production untouched**
 
 ## 1. In one paragraph
 Website Operations is an extension of the existing PSK dashboard, switched off by default (`VITE_WEBSITE_OPERATIONS`). Customers' website requests stay separate from real bookings until staff approve them. Only after approval can a customer accept a quotation and pay. A request becomes a confirmed booking only when the payment provider has verified payments that cover the full amount. Messages are queued and sent afterwards, reports show verified money only, and a restricted technical workspace (NEXORA8) can see system health but no customer or financial data. The work is complete up to the limit of what can be proven without your real database. Receipts and refunds are **not built** because they depend on your real finance tables, which I have not seen.
