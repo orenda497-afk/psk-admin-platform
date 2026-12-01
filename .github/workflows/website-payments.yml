@@ -1,0 +1,34 @@
+name: Website payments staging tests
+on:
+  push:
+    branches: [feature/reservation-engine]
+  pull_request:
+jobs:
+  payments:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Webhook unit tests
+        run: node --test reservation-engine/payments-webhook.test.mjs
+      - name: Database tests (fresh schema)
+        run: |
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/fixture.sql
+          psql -v ON_ERROR_STOP=1 -c 'create role service_role'
+          sed '/^create role /d' reservation-engine/staging/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/allocation.sql -f reservation-engine/staging/digital-auth.sql -f reservation-engine/staging/quotations.sql -f reservation-engine/staging/customer-lifecycle.sql -f reservation-engine/staging/website-overview-metrics.sql -f reservation-engine/staging/website-requests.sql -f reservation-engine/staging/website-pricing.sql -f reservation-engine/staging/website-quote-links.sql -f reservation-engine/staging/website-payments.sql -f reservation-engine/staging/website-payments.test.sql
+      - name: Concurrency (same database, test data from the step above is not reused)
+        run: bash reservation-engine/staging/website-payments.concurrency.sh
