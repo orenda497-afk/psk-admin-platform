@@ -31,6 +31,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/fixture.sql
           psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/allocation.sql
           psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/test.sql
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/conversion.sql
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/conversion.test.sql
       - name: Concurrent allocation
         shell: bash
         run: |

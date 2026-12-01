@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: node --test reservation-engine/availability.test.mjs
+      - run: node --test reservation-engine/*.test.mjs
