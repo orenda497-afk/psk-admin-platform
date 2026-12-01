@@ -1,0 +1,4 @@
+# Reservation engine — isolated foundation
+Run `node --test reservation-engine/availability.test.mjs` with Node 20+.
+This pure module is advisory, not a public API or transactional allocator. No production deployment or schema change is included. The existing Operations UI is untouched.
+Next gate: inspect staging schema and effective RLS; implement transactional allocation shared by staff and web, database-enforced conflict prevention, hold expiry, maintenance and turnaround scheduling, server-side pricing and payment verification. Test simultaneous requests against PostgreSQL before enabling checkout. Current availability is deliberately conservative: only explicitly opted-in vehicles with available status qualify. Corporate monthly billing remains unchanged. VAT, deposits, extras and cancellation rules await PSK confirmation; no prices are invented. Journey/gallery is out of scope.

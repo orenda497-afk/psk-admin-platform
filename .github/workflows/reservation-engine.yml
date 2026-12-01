@@ -1,0 +1,19 @@
+name: Reservation engine unit tests
+on:
+  push:
+    branches: [feature/reservation-engine]
+  pull_request:
+    paths:
+      - 'reservation-engine/**'
+      - '.github/workflows/reservation-engine.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --test reservation-engine/availability.test.mjs
