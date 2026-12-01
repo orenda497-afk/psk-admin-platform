@@ -1,0 +1,8 @@
+{
+  "name": "psk-website-ops-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser end-to-end tests for Website Operations against a mocked backend. Separate from the app so production installs are unaffected.",
+  "scripts": { "test": "node --test e2e.test.mjs" },
+  "devDependencies": { "playwright-core": "^1.50.0" }
+}
