@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {supabase} from '../lib/supabase'
 import {kes} from './money'
 import {toCsv,minorText} from './csv'
+import {Btn,Callout,panelStyle} from './ui'
 type Funnel={received:number;approved:number;rejected:number;expired:number;accepted_by_customer:number;confirmed:number;needs_staff:number;conversion_bps:number|null}
 type Money={received_minor:number;refunded_minor:number;disputed_count:number;unreconciled_minor:number;flagged_payments:number;outstanding_count:number;outstanding_minor:number;confirmed_quoted_tax_minor:number;daily:{day:string;received_minor:number}[];by_vehicle:{vehicle_id:string;confirmed:number;quoted_total_minor:number;received_minor:number}[]}
 const nairobi=(offsetDays:number)=>{const d=new Date(Date.now()+offsetDays*86400000);return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(d)}
@@ -33,27 +34,27 @@ export default function ReportsTab(){
    <label className="text-sm">To<input type="date" value={to} onChange={e=>setTo(e.target.value)} className="block border rounded p-2"/></label>
    <span className="text-sm opacity-70">Days are Nairobi time.</span>
   </div>
-  {err&&<p role="alert">{err}</p>}
-  {f&&<div className="rounded border p-3 grid gap-1">
+  {err&&<Callout tone="bad" role="alert">{err}</Callout>}
+  {f&&<div style={panelStyle(4)}>
    <b>Requests received in this period</b>
    <div>Received {f.received} · accepted by customer {f.accepted_by_customer} · approved {f.approved} · rejected {f.rejected} · expired {f.expired}</div>
    <div>Confirmed bookings <b>{f.confirmed}</b> ({pct(f.conversion_bps)} of received) · needs staff <b>{f.needs_staff}</b></div>
   </div>}
   {moneyDenied&&<p>Money reports are visible to finance and the owner only.</p>}
   {m&&<>
-   <div className="rounded border p-3 grid gap-1">
+   <div style={panelStyle(4)}>
     <b>Money (verified payments only)</b>
     <div>Received <b>{kes(m.received_minor)}</b> · refunded {kes(m.refunded_minor)} · disputed payments {m.disputed_count}</div>
     <div>Held but not counted (overpayments etc., needs review) <b>{kes(m.unreconciled_minor)}</b> across {m.flagged_payments} payment(s)</div>
     <div>Outstanding balances right now {kes(m.outstanding_minor)} across {m.outstanding_count} order(s)</div>
     <div className="text-sm opacity-70">Quoted tax on confirmed bookings {kes(m.confirmed_quoted_tax_minor)}. This is the quoted amount, not tax collected, and is not a tax return.</div>
    </div>
-   <div className="rounded border p-3 grid gap-1">
-    <div className="flex justify-between"><b>Received per day</b><button disabled={!m.daily.length} onClick={()=>download(`online-receipts_${from}_${to}.csv`,toCsv(['Day','Received (KES)'],m.daily.map(d=>[d.day,minorText(d.received_minor)])))}>Download CSV</button></div>
+   <div style={panelStyle(4)}>
+    <div className="flex justify-between"><b>Received per day</b><Btn disabled={!m.daily.length} onClick={()=>download(`online-receipts_${from}_${to}.csv`,toCsv(['Day','Received (KES)'],m.daily.map(d=>[d.day,minorText(d.received_minor)])))}>Download CSV</Btn></div>
     {m.daily.length===0?<div className="text-sm opacity-70">No verified payments in this period.</div>:m.daily.map(d=><div key={d.day} className="text-sm">{d.day} · {kes(d.received_minor)}</div>)}
    </div>
-   <div className="rounded border p-3 grid gap-1">
-    <div className="flex justify-between"><b>Confirmed bookings by vehicle</b><button disabled={!m.by_vehicle.length} onClick={()=>download(`online-bookings-by-vehicle_${from}_${to}.csv`,toCsv(['Vehicle','Confirmed bookings','Quoted total (KES)','Received (KES)'],m.by_vehicle.map(v=>[v.vehicle_id,v.confirmed,minorText(v.quoted_total_minor),minorText(v.received_minor)])))}>Download CSV</button></div>
+   <div style={panelStyle(4)}>
+    <div className="flex justify-between"><b>Confirmed bookings by vehicle</b><Btn disabled={!m.by_vehicle.length} onClick={()=>download(`online-bookings-by-vehicle_${from}_${to}.csv`,toCsv(['Vehicle','Confirmed bookings','Quoted total (KES)','Received (KES)'],m.by_vehicle.map(v=>[v.vehicle_id,v.confirmed,minorText(v.quoted_total_minor),minorText(v.received_minor)])))}>Download CSV</Btn></div>
     {m.by_vehicle.length===0?<div className="text-sm opacity-70">No confirmed bookings in this period.</div>:m.by_vehicle.map(v=><div key={v.vehicle_id} className="text-sm">{v.vehicle_id.slice(0,8)} · {v.confirmed} booking(s) · quoted {kes(v.quoted_total_minor)} · received {kes(v.received_minor)}</div>)}
    </div>
   </>}

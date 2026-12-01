@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {supabase} from '../lib/supabase'
 import {friendlyError} from './money'
+import {Btn,Callout,Pill,panelStyle,statusTone} from './ui'
 type C={id:string;event:string;channel:string;audience:string;status:string;attempts:number;created_at:string;sent_at:string|null;error:string|null}
 const EVENT:Record<string,string>={accepted:'Quotation accepted',booking_confirmed:'Booking confirmed'}
 const STATUS:Record<string,string>={pending:'Queued',sent:'Sent',failed:'Failed'}
@@ -28,14 +29,14 @@ export default function CommunicationsPanel({id,refresh}:{id:string;refresh:numb
  }
  if(err)return <div>Communications unavailable.</div>
  if(rows===undefined||rows.length===0)return null
- return <div className="rounded border p-3 grid gap-1">
+ return <div style={panelStyle(4)}>
   <b>Communications</b>
-  {rows.map(r=><div key={r.id} className="text-sm">
-   {EVENT[r.event]||r.event} · {r.audience==='customer'?'to customer':'to staff'} · {r.channel} · <b>{STATUS[r.status]||r.status}</b>
+  {rows.map(r=><div key={r.id} style={{fontSize:"12px",display:"flex",gap:"6px",alignItems:"center",flexWrap:"wrap"}}>
+   {EVENT[r.event]||r.event} · {r.audience==='customer'?'to customer':'to staff'} · {r.channel} · <Pill tone={statusTone(r.status)}>{STATUS[r.status]||r.status}</Pill>
    {r.sent_at&&` ${new Date(r.sent_at).toLocaleString()}`}
-   {r.status==='failed'&&<span role="alert"> — {ERROR[r.error||'']||'Delivery failed.'} <button disabled={busy===r.id} onClick={()=>retry(r.id)}>Try again</button></span>}
+   {r.status==='failed'&&<span role="alert" style={{color:"rgba(255,183,77,0.95)"}}> — {ERROR[r.error||'']||'Delivery failed.'} <Btn disabled={busy===r.id} onClick={()=>retry(r.id)}>Try again</Btn></span>}
    {r.status==='pending'&&r.error&&' (retrying)'}
   </div>)}
-  {msg&&<p role="alert">{msg}</p>}
+  {msg&&<Callout tone="bad" role="alert">{msg}</Callout>}
  </div>
 }

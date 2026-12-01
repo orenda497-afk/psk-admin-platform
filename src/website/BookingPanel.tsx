@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {supabase} from '../lib/supabase'
 import {friendlyError} from './money'
+import {Btn,Callout,Pill,panelStyle} from './ui'
 type B={state:'confirmed'|'needs_staff';booking_id:string|null;reason:string|null;review:string|null;confirmed_at:string|null}|null
 const REASON:Record<string,string>={
  vehicle_unavailable:'Paid in full, but the vehicle can no longer be allocated for these dates. Contact the customer: offer another vehicle or a refund.',
@@ -24,17 +25,17 @@ export default function BookingPanel({id,refresh,onChanged}:{id:string;refresh:n
  }
  if(err)return <div>Booking status unavailable.</div>
  if(b===undefined)return null
- if(b===null)return <div className="rounded border p-3 text-sm opacity-70">Booking: not confirmed yet. It is confirmed automatically once verified payments cover the full amount.</div>
- return <div className="rounded border p-3 grid gap-2">
+ if(b===null)return <div style={{...panelStyle(4),fontSize:"12px",opacity:0.8}}>Booking: not confirmed yet. It is confirmed automatically once verified payments cover the full amount.</div>
+ return <div style={panelStyle(6)}>
   <b>Booking</b>
   {b.state==='confirmed'
-   ?<div>Confirmed{b.confirmed_at?` on ${new Date(b.confirmed_at).toLocaleString()}`:''}.{b.review==='payment_reversed'&&<div role="alert"><b>Needs review:</b> a payment was refunded or disputed after confirmation. The booking has not been cancelled. Decide with finance.</div>}</div>
-   :<div role="alert"><b>Needs staff:</b> {REASON[b.reason||'']||'Needs attention.'}
-    <div className="mt-2">
+   ?<div><Pill tone="ok">Confirmed</Pill>{b.confirmed_at?` on ${new Date(b.confirmed_at).toLocaleString()}`:''}.{b.review==='payment_reversed'&&<Callout tone="warn" role="alert"><b>Needs review:</b> a payment was refunded or disputed after confirmation. The booking has not been cancelled. Decide with finance.</Callout>}</div>
+   :<Callout tone="warn" role="alert"><b>Needs staff:</b> {REASON[b.reason||'']||'Needs attention.'}
+    <div style={{marginTop:"8px",display:"flex",gap:"8px",alignItems:"center",flexWrap:"wrap"}}>
      {b.reason==='late_payment'
-      ?(step?<span>Honour this booking despite the late payment? <button disabled={busy} onClick={()=>run(true)}>Yes, honour</button> <button disabled={busy} onClick={()=>setStep(false)}>Cancel</button></span>:<button disabled={busy} onClick={()=>setStep(true)}>Honour late payment…</button>)
-      :<button disabled={busy} onClick={()=>run(false)}>Try again</button>}
-    </div></div>}
-  {msg&&<p role="status">{msg}</p>}
+      ?(step?<span>Honour this booking despite the late payment? <Btn disabled={busy} onClick={()=>run(true)}>Yes, honour</Btn> <Btn disabled={busy} onClick={()=>setStep(false)}>Cancel</Btn></span>:<Btn disabled={busy} onClick={()=>setStep(true)}>Honour late payment…</Btn>)
+      :<Btn disabled={busy} onClick={()=>run(false)}>Try again</Btn>}
+    </div></Callout>}
+  {msg&&<Callout tone="ok" role="status">{msg}</Callout>}
  </div>
 }

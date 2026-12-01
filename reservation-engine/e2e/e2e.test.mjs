@@ -27,7 +27,7 @@ before(async () => {
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${server.address().port}/`;
-  browser = await chromium.launch({executablePath: CHROME, args: ['--no-sandbox']});
+  browser = await chromium.launch({executablePath: CHROME, args: ['--no-sandbox', '--disable-background-networking', '--disable-sync', '--no-first-run']});
 });
 after(async () => { await browser?.close(); server?.close(); });
 
