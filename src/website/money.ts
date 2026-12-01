@@ -21,5 +21,6 @@ const ERRORS:Record<string,string>={
  'Invalid validity':'Choose a link validity between 5 minutes and 7 days.',
  'Not found':'This request could not be found.',
  'Invalid rate':'Enter a valid daily rate.',
- 'Invalid extra':'Enter a valid extra.'}
+ 'Invalid extra':'Enter a valid extra.',
+ 'Invalid recipient':'Enter a valid address or number.'}
 export const friendlyError=(m?:string)=>(m&&ERRORS[m])||'Something went wrong. Nothing was changed.'
