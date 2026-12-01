@@ -1,0 +1,29 @@
+name: Digital authorization staging tests
+on:
+  push:
+    branches: [feature/reservation-engine]
+permissions:
+  contents: read
+jobs:
+  authorization:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: digital_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: digital_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/digital-auth.fixture.sql
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/digital-auth.sql
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/digital-auth.test.sql
