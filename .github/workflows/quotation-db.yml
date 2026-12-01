@@ -1,0 +1,25 @@
+name: Quotation database staging tests
+on:
+  push:
+    branches: [feature/reservation-engine]
+  pull_request:
+jobs:
+  quotations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/fixture.sql
+          sed '/^create role /d' reservation-engine/staging/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/allocation.sql -f reservation-engine/staging/digital-auth.sql -f reservation-engine/staging/quotations.sql -f reservation-engine/staging/quotations.test.sql
