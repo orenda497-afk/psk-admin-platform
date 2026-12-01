@@ -1,0 +1,63 @@
+[
+ {
+  "name": "3 days + airport extra",
+  "start": "2099-07-01T08:00:00Z",
+  "end": "2099-07-04T07:00:00Z",
+  "daily": 800000,
+  "bps": 1600,
+  "extras": [
+   120000
+  ],
+  "expect": {
+   "days": 3,
+   "subtotal": 2520000,
+   "tax": 403200,
+   "total": 2923200
+  }
+ },
+ {
+  "name": "exact 2 days no extras",
+  "start": "2099-07-01T08:00:00Z",
+  "end": "2099-07-03T08:00:00Z",
+  "daily": 500000,
+  "bps": 1600,
+  "extras": [],
+  "expect": {
+   "days": 2,
+   "subtotal": 1000000,
+   "tax": 160000,
+   "total": 1160000
+  }
+ },
+ {
+  "name": "half-unit rounds up",
+  "start": "2099-07-01T08:00:00Z",
+  "end": "2099-07-02T08:00:00Z",
+  "daily": 5,
+  "bps": 1000,
+  "extras": [],
+  "expect": {
+   "days": 1,
+   "subtotal": 5,
+   "tax": 1,
+   "total": 6
+  }
+ },
+ {
+  "name": "zero tax rate",
+  "start": "2099-07-01T08:00:00Z",
+  "end": "2099-07-02T20:00:00Z",
+  "daily": 123457,
+  "bps": 0,
+  "extras": [
+   1,
+   2
+  ],
+  "expect": {
+   "days": 2,
+   "subtotal": 246917,
+   "tax": 0,
+   "total": 246917
+  }
+ }
+]
