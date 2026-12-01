@@ -1,0 +1,51 @@
+name: Reservation PostgreSQL staging tests
+on:
+  push:
+    branches: [feature/reservation-engine]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: reservation_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: reservation_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/fixture.sql
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/allocation.sql
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/test.sql
+      - name: Concurrent allocation
+        shell: bash
+        run: |
+          set -eu
+          q="select reservation_private.create_hold('00000000-0000-0000-0000-000000000001', '2099-01-01', '2099-01-02');"
+          psql -v ON_ERROR_STOP=1 -c "begin; $q select pg_sleep(3); commit;" > /tmp/first.log 2>&1 &
+          first=$!
+          sleep 1
+          set +e
+          psql -v ON_ERROR_STOP=1 -c "$q" > /tmp/second.log 2>&1
+          second_status=$?
+          wait "$first"
+          first_status=$?
+          set -e
+          cat /tmp/first.log /tmp/second.log
+          test "$first_status" -eq 0
+          test "$second_status" -ne 0
+          grep -q 'conflicting key value violates exclusion constraint' /tmp/second.log
