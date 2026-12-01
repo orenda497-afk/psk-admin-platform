@@ -5,6 +5,7 @@ const root = fileURLToPath(new URL('./harness', import.meta.url))
 export default defineConfig({
   root,
   plugins: [react()],
+  css: { postcss: fileURLToPath(new URL('../..', import.meta.url)) },
   define: {
     'import.meta.env.VITE_SUPABASE_URL': JSON.stringify('http://mock.invalid'),
     'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify('anon-test-key'),
