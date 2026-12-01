@@ -23,4 +23,4 @@ jobs:
       - run: |
           psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/fixture.sql
           sed '/^create role /d' reservation-engine/staging/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1
-          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/allocation.sql -f reservation-engine/staging/digital-auth.sql -f reservation-engine/staging/quotations.sql -f reservation-engine/staging/customer-lifecycle.sql -f reservation-engine/staging/website-pricing.sql -f reservation-engine/staging/website-pricing.test.sql
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/allocation.sql -f reservation-engine/staging/digital-auth.sql -f reservation-engine/staging/quotations.sql -f reservation-engine/staging/customer-lifecycle.sql -f reservation-engine/staging/website-requests.sql -f reservation-engine/staging/website-pricing.sql -f reservation-engine/staging/website-pricing.test.sql

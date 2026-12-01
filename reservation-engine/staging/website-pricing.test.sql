@@ -1,4 +1,4 @@
--- Run from the repository root on a fresh database after: digital-auth, allocation, quotations, customer-lifecycle, website-pricing.
+-- Run from the repository root on a fresh database after: allocation, digital-auth, quotations, customer-lifecycle, website-requests, website-pricing.
 \set vectors `cat reservation-engine/staging/pricing-vectors.json`
 -- 0. SQL arithmetic must equal the pricing.mjs vectors
 create temp table pricing_vectors as select :'vectors'::jsonb as j;
@@ -67,8 +67,28 @@ do $$ begin
  begin perform public.website_approve_request('bbbbbbbb-0000-0000-0000-000000000003',0,0); raise exception 'technical approved'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end;
  begin perform public.website_activate_policy(1,1,'x'); raise exception 'technical set policy'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end;
 end $$;
+-- 5b. Read endpoints: extras visible to booking readers, config owner-only, quote shown on approved request
+update digital_private.memberships set role='reservations',expires_at=null;
+do $$ declare d jsonb; begin
+ if (select count(*) from public.website_list_extras())<>1 then raise exception 'extras list wrong'; end if;
+ perform public.website_request_detail('bbbbbbbb-0000-0000-0000-000000000003');
+ d:=public.website_request_detail('bbbbbbbb-0000-0000-0000-000000000001');
+ if (d->'quote'->>'subtotal')::bigint<>2520000 or (d->'quote'->>'total')::bigint<>2923200 or (d->'quote'->>'deposit')::bigint<>500000 or d->>'status'<>'approved' then raise exception 'detail quote wrong: %',d->'quote'; end if;
+ if (public.website_request_detail('bbbbbbbb-0000-0000-0000-000000000003')->'quote') is distinct from 'null'::jsonb then raise exception 'unapproved request must have no quote'; end if;
+ begin perform public.website_pricing_config(); raise exception 'staff read config'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end;
+end $$;
+update digital_private.memberships set role='owner';
+do $$ declare c jsonb; begin
+ c:=public.website_pricing_config();
+ if (c->'policy'->>'tax_bps')::int<>1600 or (c->'policy'->>'security_minor')::bigint<>50000 or jsonb_array_length(c->'extras')<>1 then raise exception 'config wrong: %',c; end if;
+ if (select (x->>'daily_minor')::bigint from jsonb_array_elements(c->'vehicles') x where x->>'id'='00000000-0000-0000-0000-000000000001')<>800000 then raise exception 'vehicle rate missing'; end if;
+ if (select x->>'label' from jsonb_array_elements(c->'vehicles') x where x->>'id'='00000000-0000-0000-0000-000000000001')<>'00000000-0000-0000-0000-000000000001' then raise exception 'label fallback wrong'; end if;
+end $$;
+select set_config('test.aal','aal1',false) \gset
+do $$ begin begin perform public.website_pricing_config(); raise exception 'owner aal1 read config'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end; end $$;
+select set_config('test.aal','aal2',false) \gset
 -- 6. No anonymous access; config tables and internal functions not directly reachable
 do $$ begin
- if has_function_privilege('anon','public.website_approve_request(uuid,integer,bigint,text[])','EXECUTE') or has_function_privilege('anon','public.website_reject_request(uuid,integer,text)','EXECUTE') or has_function_privilege('anon','public.website_activate_policy(integer,bigint,text)','EXECUTE') then raise exception 'anon can execute'; end if;
+ if has_function_privilege('anon','public.website_approve_request(uuid,integer,bigint,text[])','EXECUTE') or has_function_privilege('anon','public.website_reject_request(uuid,integer,text)','EXECUTE') or has_function_privilege('anon','public.website_activate_policy(integer,bigint,text)','EXECUTE') or has_function_privilege('anon','public.website_pricing_config()','EXECUTE') or has_function_privilege('anon','public.website_list_extras()','EXECUTE') then raise exception 'anon can execute'; end if;
  if has_table_privilege('authenticated','reservation_private.pricing_policies','SELECT') or has_table_privilege('authenticated','reservation_private.vehicle_rates','SELECT') or has_function_privilege('authenticated','reservation_private.compute_quote(timestamptz,timestamptz,bigint,integer,bigint)','EXECUTE') then raise exception 'internals reachable'; end if;
 end $$;

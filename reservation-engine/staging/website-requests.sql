@@ -17,18 +17,20 @@ revoke all on reservation_private.request_notes from public,anon,authenticated;
 
 create function public.website_request_detail(p_id uuid) returns jsonb
 language plpgsql stable security definer set search_path=pg_catalog as $$
-declare r reservation_private.requests%rowtype; c reservation_private.contacts%rowtype; v public.vehicles%rowtype;
+declare r reservation_private.requests%rowtype; c reservation_private.contacts%rowtype; v public.vehicles%rowtype; q reservation_private.quotations%rowtype;
 begin
  if not public.digital_can('booking.read') then raise exception 'Forbidden'; end if;
  select * into r from reservation_private.requests where id=p_id;
  if not found then raise exception 'Not found'; end if;
  select * into c from reservation_private.contacts where request_id=p_id;
+ select * into q from reservation_private.quotations where request_id=p_id;
  select * into v from public.vehicles where id=r.vehicle_id;
  return jsonb_build_object(
   'id',r.id,'reference',r.reference,'status',r.status,'version',r.version,'created_at',r.created_at,
   'pickup',lower(r.period),'return',upper(r.period),
   'destination',r.destination,'rental_type',r.rental_type,'requirements',r.requirements,
   'vehicle_id',r.vehicle_id,'vehicle_status',v.status,
+  'quote',case when q.request_id is null then null else jsonb_build_object('subtotal',q.subtotal,'tax',q.tax,'deposit',q.deposit,'security_deposit',q.security_deposit,'total',q.subtotal+q.tax,'approved_at',q.approved_at,'expires_at',q.expires_at) end,
   'customer',case when c.request_id is null then null else jsonb_build_object('name',c.name,'email',c.email,'phone',c.phone) end,
   'history',coalesce((select jsonb_agg(h order by h->>'at') from (
      select jsonb_build_object('at',e.created_at,'type',e.event,'detail',e.reason) h from reservation_private.approval_events e where e.request_id=p_id

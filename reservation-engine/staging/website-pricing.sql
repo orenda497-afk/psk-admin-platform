@@ -90,6 +90,25 @@ begin
  perform reservation_private.reject_request(p_id,p_version,p_reason);
 end $$;
 
+create function public.website_list_extras() returns table(code text,label text,minor bigint)
+language plpgsql stable security definer set search_path=pg_catalog as $$
+begin
+ if not public.digital_can('booking.read') then raise exception 'Forbidden'; end if;
+ return query select e.code,e.label,e.minor from reservation_private.approved_extras e where e.active order by e.label;
+end $$;
+-- Owner-only view of the pricing configuration. Vehicle label uses whichever identifying column exists (registration/plate/name), else the id; only id, label and status are returned.
+create function public.website_pricing_config() returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $$
+begin
+ if not public.digital_can('staff.manage') then raise exception 'Forbidden'; end if;
+ return jsonb_build_object(
+  'policy',(select jsonb_build_object('tax_bps',p.tax_bps,'security_minor',p.security_minor,'conditions_version',p.conditions_version,'created_at',p.created_at) from reservation_private.pricing_policies p where p.active),
+  'extras',coalesce((select jsonb_agg(jsonb_build_object('code',e.code,'label',e.label,'minor',e.minor,'active',e.active) order by e.label) from reservation_private.approved_extras e),'[]'::jsonb),
+  'vehicles',coalesce((select jsonb_agg(jsonb_build_object('id',v.id,'label',coalesce(to_jsonb(v)->>'registration',to_jsonb(v)->>'reg_number',to_jsonb(v)->>'plate',to_jsonb(v)->>'name',v.id::text),'status',v.status,
+      'daily_minor',(select vr.daily_minor from reservation_private.vehicle_rates vr where vr.vehicle_id=v.id order by vr.set_at desc limit 1)) order by v.id) from public.vehicles v),'[]'::jsonb));
+end $$;
+revoke all on function public.website_list_extras(),public.website_pricing_config() from public,anon,authenticated;
+grant execute on function public.website_list_extras(),public.website_pricing_config() to authenticated;
 revoke all on function public.website_set_vehicle_rate(uuid,bigint),public.website_set_extra(text,text,bigint,boolean),public.website_activate_policy(integer,bigint,text),public.website_approve_request(uuid,integer,bigint,text[]),public.website_reject_request(uuid,integer,text) from public,anon,authenticated;
 grant execute on function public.website_set_vehicle_rate(uuid,bigint),public.website_set_extra(text,text,bigint,boolean),public.website_activate_policy(integer,bigint,text),public.website_approve_request(uuid,integer,bigint,text[]),public.website_reject_request(uuid,integer,text) to authenticated;
 commit;
