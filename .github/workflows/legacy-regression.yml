@@ -1,0 +1,17 @@
+name: Legacy source regression baseline
+on:
+  push:
+    branches: [feature/reservation-engine]
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git diff --exit-code b2fb5f74d47a02826715b6dbc51415faaadd8808 HEAD -- src/pages src/lib src/data supabase
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build

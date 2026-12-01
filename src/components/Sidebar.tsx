@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useWebsiteAccess } from '../website/WebsiteOperations'
 import ProfilePanel from './ProfilePanel'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { NAVIGATION_STRUCTURE } from '../data/navigation'
@@ -14,6 +15,7 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ userRole = 'owner', onLogout, userName = '', userEmail = '', userTitle = '', userBranch = 'eldoret' }: SidebarProps) {
+  const websiteAccess = useWebsiteAccess()
   const navigate = useNavigate()
   const location = useLocation()
   const [openCategory, setOpenCategory] = useState<string | null>('operations')
@@ -189,6 +191,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
             <span>Home</span>
           </button>
 
+          {websiteAccess && <button className="w-full text-left px-3 py-2 text-white" onClick={()=>navigate('/website-operations')}>Website Operations</button>}
           {/* Categories */}
           {NAVIGATION_STRUCTURE.filter(c => c.id !== 'home' && !(c.id === 'finance' && ['manager','intern','social_media'].includes(userRole))).map(category => {
             const isOpen = openCategory === category.id
