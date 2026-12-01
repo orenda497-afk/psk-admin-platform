@@ -4,6 +4,7 @@ import RequestActions from './RequestActions'
 import PricingSettings from './PricingSettings'
 import QuoteLink from './QuoteLink'
 import PaymentsPanel from './PaymentsPanel'
+import BookingPanel from './BookingPanel'
 import PaymentsTab from './PaymentsTab'
 import {kes} from './money'
 export const websiteEnabled = import.meta.env.VITE_WEBSITE_OPERATIONS === 'true'
@@ -44,6 +45,7 @@ function RequestDetail({id,onClose,onChanged}:{id:string;onClose:()=>void;onChan
   {d.status==='approved'&&d.quote&&<QuoteLink id={d.id} version={d.version} link={d.link} order={d.payment_order} onChanged={load}/>}
   {d.status==='requested'&&<RequestActions id={d.id} version={d.version} onChanged={()=>{load();onChanged()}}/>}
   {d.payment_order&&<PaymentsPanel id={d.id} refresh={reloads}/>}
+  {d.payment_order&&<BookingPanel id={d.id} refresh={reloads} onChanged={()=>{load();onChanged()}}/>}
   <div>Availability: {avail?(avail.available?<b>Vehicle is free for this period</b>:<b>{REASONS[avail.reason||'']||'Not available'}</b>):'Checking…'}</div>
   <div><b>History</b>{d.history.length?d.history.map((h,i)=><div key={i} className="text-sm">{new Date(h.at).toLocaleString()} · {h.type}{h.detail?': '+h.detail:''}</div>):<div className="text-sm opacity-70">No activity yet.</div>}</div>
   <div><textarea value={note} onChange={e=>setNote(e.target.value)} maxLength={2000} rows={2} className="w-full border rounded p-2" placeholder="Add an internal note (staff only)"/><button disabled={!note.trim()} onClick={addNote}>Add note</button> {noteMsg&&<span>{noteMsg}</span>}</div>
