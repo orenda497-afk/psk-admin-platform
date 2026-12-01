@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import LoginPage from './pages/LoginPage'
 import Layout from './components/Layout'
 import WebsiteOperations from './website/WebsiteOperations'
+import TechnicalConsole from './website/TechnicalConsole'
 import Home from './pages/Home'
 import RegistryBoard from './pages/RegistryBoard'
 import Bookings from './pages/Bookings'
@@ -362,6 +363,7 @@ function App() {
           {/* HOME */}
           <Route path="/" element={<Home />} />
           <Route path="/website-operations" element={<WebsiteOperations />} />
+          <Route path="/technical-console" element={<TechnicalConsole />} />
 
           {/* OPERATIONS */}
           <Route path="/registry" element={<RegistryBoard />} />
