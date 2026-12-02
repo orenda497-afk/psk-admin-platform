@@ -1,5 +1,5 @@
 #!/bin/bash
-# (1) Twelve simultaneous submissions with the SAME idempotency key create exactly one enquiry and all get its reference.
+# (1) Twelve simultaneous submissions with the SAME idempotency key (each from its own source and contact, so the abuse limits cannot interfere) create exactly one enquiry and all get its reference.
 # (2) Thirty simultaneous submissions with DIFFERENT keys get thirty distinct, gap-free sequential references.
 # Needs PG* env vars and a fresh database with the chain applied through website-enquiries.sql.
 set -u
@@ -7,13 +7,12 @@ rm -rf /tmp/enq_same /tmp/enq_diff; mkdir /tmp/enq_same /tmp/enq_diff
 sub() { # key ip-number contact-number
  psql -tA -c "select enquiry_private.enquiry_submit('$1','contact','Race $3','race$3@example.invalid',null,null,'{}'::jsonb,true,false,'v1',lpad('$2',64,'0'),null)->>'reference'"
 }
-# A client that could not even CONNECT (CI runners occasionally drop a connection) is re-run once, sequentially; any other error is a real failure and is printed.
-for i in $(seq 1 12); do sub same-key-0000000001 1 1 > /tmp/enq_same/$i.txt 2>/tmp/enq_same/$i.err & done
+# Client errors are kept and printed (a missing answer is never silent).
+for i in $(seq 1 12); do sub same-key-0000000001 $i $i > /tmp/enq_same/$i.txt 2>/tmp/enq_same/$i.err & done
 wait
 for i in $(seq 1 12); do
  if ! grep -q . /tmp/enq_same/$i.txt; then
-  if grep -qiE 'could not connect|connection to server|server closed the connection|too many clients|connection refused' /tmp/enq_same/$i.err; then echo "retrying client $i after a connection error"; sub same-key-0000000001 1 1 > /tmp/enq_same/$i.txt 2>/dev/null
-  else echo "client $i failed:"; cat /tmp/enq_same/$i.err; fi
+  echo "client $i failed:"; cat /tmp/enq_same/$i.err
  fi
 done
 rows=$(psql -tA -c "select count(*) from enquiry_private.enquiries where idempotency_key='same-key-0000000001'")
@@ -25,8 +24,7 @@ for i in $(seq 1 30); do sub "diff-key-$(printf %011d $i)" $((100+i)) $((100+i))
 wait
 for i in $(seq 1 30); do
  if ! grep -q . /tmp/enq_diff/$i.txt; then
-  if grep -qiE 'could not connect|connection to server|server closed the connection|too many clients|connection refused' /tmp/enq_diff/$i.err; then echo "retrying client $i after a connection error"; sub "diff-key-$(printf %011d $i)" $((100+i)) $((100+i)) > /tmp/enq_diff/$i.txt 2>/dev/null
-  else echo "client $i failed:"; cat /tmp/enq_diff/$i.err; fi
+  echo "client $i failed:"; cat /tmp/enq_diff/$i.err
  fi
 done
 got=$(cat /tmp/enq_diff/*.txt | grep -c .)
