@@ -26,5 +26,7 @@ jobs:
           sed '/^create role /d' reservation-engine/staging/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1
           S=reservation-engine/staging
           psql -v ON_ERROR_STOP=1 -f $S/allocation.sql -f $S/digital-auth.sql -f $S/quotations.sql -f $S/customer-lifecycle.sql -f $S/website-overview-metrics.sql -f $S/website-requests.sql -f $S/website-pricing.sql -f $S/website-quote-links.sql -f $S/website-payments.sql -f $S/website-booking-confirmation.sql -f $S/website-booking-confirmation.test.sql
-      - name: Racing payments confirm exactly once
-        run: bash reservation-engine/staging/website-booking-confirmation.concurrency.sh
+      - name: Racing payments confirm exactly once (own fresh database)
+        run: |
+          bash reservation-engine/staging/ci-fresh-db.sh conc_confirm allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql
+          PGDATABASE=conc_confirm bash reservation-engine/staging/website-booking-confirmation.concurrency.sh

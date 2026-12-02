@@ -16,4 +16,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Install pinned dependencies (csv.test.mjs compiles TypeScript)
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test reservation-engine/*.test.mjs

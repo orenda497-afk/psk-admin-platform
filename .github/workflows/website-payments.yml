@@ -30,5 +30,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -c 'create role service_role'
           sed '/^create role /d' reservation-engine/staging/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1
           psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/allocation.sql -f reservation-engine/staging/digital-auth.sql -f reservation-engine/staging/quotations.sql -f reservation-engine/staging/customer-lifecycle.sql -f reservation-engine/staging/website-overview-metrics.sql -f reservation-engine/staging/website-requests.sql -f reservation-engine/staging/website-pricing.sql -f reservation-engine/staging/website-quote-links.sql -f reservation-engine/staging/website-payments.sql -f reservation-engine/staging/website-payments.test.sql
-      - name: Concurrency (same database, test data from the step above is not reused)
-        run: bash reservation-engine/staging/website-payments.concurrency.sh
+      - name: Concurrency (own fresh database, independent of the SQL test data)
+        run: |
+          bash reservation-engine/staging/ci-fresh-db.sh conc_pay allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql
+          PGDATABASE=conc_pay bash reservation-engine/staging/website-payments.concurrency.sh

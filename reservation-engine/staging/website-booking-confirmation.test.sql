@@ -97,6 +97,8 @@ do $$ declare o uuid:=pg_temp.ordr('eeeeeeee-0000-0000-0000-000000000005'); r uu
  if public.website_confirm_booking(r) is distinct from 'not_paid' then raise exception 'refunded money counted on staff re-run'; end if;
 end $$;
 -- 6. an internal failure while creating the booking never loses the payment
+-- The real function is saved first and restored after this section, so later steps (and the concurrency test that runs in the same database) never see the stub.
+select pg_get_functiondef('reservation_private.insert_legacy_booking(uuid,timestamptz,timestamptz)'::regprocedure) as legacy_def \gset
 create or replace function reservation_private.insert_legacy_booking(p_vehicle uuid,p_start timestamptz,p_end timestamptz) returns uuid language plpgsql as $$ begin raise exception 'simulated legacy schema failure'; end $$;
 do $$ declare o uuid:=pg_temp.ordr('eeeeeeee-0000-0000-0000-000000000004'); r uuid:='eeeeeeee-0000-0000-0000-000000000004'; begin
  if public.payment_record_event('sandbox','b8',o,'BR-G',150000,'KES','succeeded',now()) is distinct from 'recorded_succeeded' then raise exception 'payment lost on internal failure'; end if;
@@ -104,6 +106,9 @@ do $$ declare o uuid:=pg_temp.ordr('eeeeeeee-0000-0000-0000-000000000004'); r uu
  if public.website_request_booking(r)->>'reason' is distinct from 'error' then raise exception 'failure not flagged'; end if;
  if exists(select 1 from reservation_private.allocations a join reservation_private.quotations q on q.allocation_id=a.id where q.request_id=r)=false then raise exception 'hold was lost on failed confirmation'; end if;
 end $$;
+:legacy_def
+;
+select 1/(case when pg_get_functiondef('reservation_private.insert_legacy_booking(uuid,timestamptz,timestamptz)'::regprocedure)=:'legacy_def' then 1 else 0 end) as legacy_function_restored;
 -- 7. permissions
 do $$ begin
  perform set_config('test.uid','00000000-0000-0000-0000-000000000001',false);

@@ -5,7 +5,7 @@ REQ=ffffffff-2222-0000-0000-000000000001
 psql -q -v ON_ERROR_STOP=1 <<SQL >/dev/null
 insert into reservation_private.requests(id,vehicle_id,period,status) values('$REQ','00000000-0000-0000-0000-000000000001','[2096-05-01 08:00+00,2096-05-03 08:00+00)','requested');
 insert into reservation_private.contacts(request_id,name,email) values('$REQ','Claim','c@example.invalid');
-insert into reservation_private.staff_recipients(channel,address,set_by) select 'email','ops@example.invalid',id from auth.users limit 1;
+insert into reservation_private.staff_recipients(channel,address,set_by) select 'email','ops@example.invalid',id from auth.users limit 1 on conflict (channel) do update set address=excluded.address;
 insert into reservation_private.notification_outbox(request_id,version,event,channel,audience) select '$REQ',1,'e'||g,'email','staff' from generate_series(1,30) g;
 SQL
 rm -rf /tmp/claims; mkdir /tmp/claims
