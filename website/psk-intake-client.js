@@ -106,14 +106,14 @@
     return h
   }
   // The single entry point. `build` returns {kind,name,email,phone,message,payload,whatsapp,consent}; returns a promise of {ok,reference,message}.
-  function send(host, build) {
+  function send(host, build, challengeHost) {
     if (sending.has(host)) return Promise.resolve({ ok: false, message: 'Your enquiry is already being sent.' })
     var b
     try { b = build() } catch (e) { return Promise.resolve({ ok: false, message: 'Please check your details and try again.' }) }
     if (!b.consent) return Promise.resolve({ ok: false, message: 'Please confirm that PSK may contact you about this enquiry.' })
     if (!host.__pskKey) host.__pskKey = newKey()
     sending.add(host)
-    return challengeToken(host).then(function (token) {
+    return challengeToken(challengeHost || host).then(function (token) {
       return post({
         key: host.__pskKey, kind: b.kind, name: clean(b.name, 120), email: b.email || undefined, phone: b.phone || undefined,
         message: b.message ? text(b.message) : undefined, payload: b.payload || {}, consent: true, whatsapp: b.whatsapp === true,
@@ -181,7 +181,7 @@
       say(form, 'Sending…', false)
       send(form, function () {
         var p = {}; put(p, 'from', vals[0]); put(p, 'to', vals[1]); put(p, 'moving_date', vals[2]); put(p, 'move_type', vals[3]); put(p, 'property_size', vals[4]); put(p, 'extra_services', vals[5])
-        return { kind: 'movers', name: inputs[0].value, email: clean(inputs[1].value, 254), phone: clean(inputs[2].value, 30), message: area ? area.value : '', payload: p, whatsapp: false, consent: boxes.length ? boxes[0].checked : true }
+        return { kind: 'movers', name: inputs[0].value, email: clean(inputs[1].value, 254), phone: clean(inputs[2].value, 30), message: area ? area.value : '', payload: p, whatsapp: !!(boxes[0] && boxes[0].checked), consent: true }
       }).then(function (r) {
         if (btn) btn.disabled = false
         if (r.ok) { if (ref) ref.textContent = 'Reference: ' + r.reference; if (grid) grid.hidden = true; if (ok) ok.hidden = false; say(form, '', false) }
@@ -198,7 +198,7 @@
         put(p, 'adults', j.get('adults')); put(p, 'children', j.get('children')); put(p, 'children_ages', j.get('ages')); put(p, 'pickup', j.get('pickup'))
         put(p, 'residency', j.get('residency')); put(p, 'budget', j.get('budget')); p.flexible = j.get('flexible') ? 'yes' : 'no'
         return { kind: 'safari', name: c.get('name'), email: clean(c.get('email'), 254), phone: clean(c.get('phone'), 30), message: c.get('wishes') || '', payload: p, whatsapp: !!(boxes[1] && boxes[1].checked), consent: !!(boxes[0] && boxes[0].checked) }
-      })
+      }, document.body)
     },
     submitCheckout: function (form, ctx) {
       var f = new FormData(form), btn = form.querySelector('.bwsubmit'), status = form.querySelector('#bwSubmitStatus')
@@ -228,6 +228,7 @@
       var form = document.getElementById(id)
       if (!form || form.querySelector('[data-psk-consent]')) return
       honeypot(form)
+      if (form.querySelector('input[type=checkbox][required]')) return // the form already carries its own consent tick-box
       var p = document.createElement('div')
       p.className = 'notice'; p.setAttribute('data-psk-consent', ''); p.textContent = CONSENT_TEXT
       var btn = form.querySelector('button:not([type=button])')
