@@ -22,5 +22,8 @@ const ERRORS:Record<string,string>={
  'Not found':'This request could not be found.',
  'Invalid rate':'Enter a valid daily rate.',
  'Invalid extra':'Enter a valid extra.',
- 'Invalid recipient':'Enter a valid address or number.'}
+ 'Invalid recipient':'Enter a valid address or number.',
+ 'Invalid status':'That status is not allowed.',
+ 'Invalid note':'Notes must be between 1 and 2000 characters.',
+ 'Invalid filter':'That filter is not available.'}
 export const friendlyError=(m?:string)=>(m&&ERRORS[m])||'Something went wrong. Nothing was changed.'

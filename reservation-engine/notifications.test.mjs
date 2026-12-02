@@ -91,3 +91,35 @@ test('worker: empty or malformed completion results are unreported, not counted 
   assert.equal(st.unreported,1);assert.equal(st.sent+st.retry+st.failed+st.stale,0);
  }
 });
+test('enquiry templates: customer and staff text for every kind, no promises, no personal data beyond the name',()=>{
+ for(const kind of ['car_rental','safari','movers','cross_border','service','contact']){
+  const c=render({event:'enquiry_received',audience:'customer',channel:'email',customerName:'Asha',enquiryReference:'ENQ-2026-000042',enquiryKind:kind});
+  assert.match(c.subject,/ENQ-2026-000042/);assert.match(c.text,/not a booking confirmation/);assert.match(c.text,/no payment is due/);
+  assert.ok(!/within|hours|days|price|KES/i.test(c.text),'no response-time or price promises');
+  const s=render({event:'enquiry_received',audience:'staff',channel:'email',customerName:'Asha',enquiryReference:'ENQ-2026-000042',enquiryKind:kind});
+  assert.match(s.subject,/ENQ-2026-000042/);assert.match(s.text,/Enquiries/);
+ }
+ const w=render({event:'enquiry_received',audience:'customer',channel:'whatsapp',customerName:'Asha',enquiryReference:'ENQ-2026-000042',enquiryKind:'safari'});
+ assert.ok(!w.subject);assert.match(w.text,/safari enquiry/);
+});
+test('enquiry templates: only a server-shaped reference is ever printed; unknown kinds are generic',()=>{
+ for(const bad of ['ENQ-2026-42','enq-2026-000042','ENQ-2026-000042\r\nBcc: x@evil.invalid','<script>',null,undefined,42,'ENQ-2026-000042 '])
+  assert.equal(render({event:'enquiry_received',audience:'customer',channel:'email',customerName:'A',enquiryReference:bad,enquiryKind:'safari'}),null,String(bad));
+ const m=render({event:'enquiry_received',audience:'customer',channel:'email',customerName:'A',enquiryReference:'ENQ-2026-000001',enquiryKind:'__proto__'});
+ assert.match(m.text,/your enquiry,/);
+ const n=render({event:'enquiry_received',audience:'staff',channel:'email',customerName:'Evil\r\nBcc: x@evil.invalid\u2028Cc: y',enquiryReference:'ENQ-2026-000001',enquiryKind:'safari'});
+ assert.ok(!/[\r\u2028]/.test(n.subject)&&!/[\r\u2028]/.test(n.text));assert.ok(!n.subject.includes('Evil'));
+});
+test('worker: an enquiry row is rendered from its enquiry fields and sent once',async()=>{
+ const s=createSandboxSender();
+ const r=row({event:'enquiry_received',enquiry_reference:'ENQ-2026-000007',enquiry_kind:'movers',reference:null,pickup:null,return_at:null});
+ const rpc=mkrpc([r],()=>({data:'sent',error:null}));
+ const st=await createWorker({rpc,senders:{email:s}})();
+ assert.equal(st.sent,1);assert.match(s.sent[0].subject,/ENQ-2026-000007/);assert.match(s.sent[0].text,/moving enquiry/);
+});
+test('worker: an enquiry row with a malformed reference is a permanent failure and never sends',async()=>{
+ const s=createSandboxSender();
+ const rpc=mkrpc([row({event:'enquiry_received',enquiry_reference:'bad',enquiry_kind:'safari'})],()=>({data:'failed',error:null}));
+ await createWorker({rpc,senders:{email:s}})();
+ assert.equal(rpc.calls[1][1].p_error,'unknown_event');assert.equal(rpc.calls[1][1].p_permanent,true);assert.equal(s.sent.length,0);
+});

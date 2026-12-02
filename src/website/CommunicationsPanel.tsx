@@ -3,7 +3,7 @@ import {supabase} from '../lib/supabase'
 import {friendlyError} from './money'
 import {Btn,Callout,Pill,panelStyle,statusTone} from './ui'
 type C={id:string;event:string;channel:string;audience:string;status:string;attempts:number;created_at:string;sent_at:string|null;error:string|null}
-const EVENT:Record<string,string>={accepted:'Quotation accepted',booking_confirmed:'Booking confirmed'}
+const EVENT:Record<string,string>={accepted:'Quotation accepted',booking_confirmed:'Booking confirmed',enquiry_received:'Enquiry received'}
 const STATUS:Record<string,string>={pending:'Queued',sent:'Sent',failed:'Failed'}
 const ERROR:Record<string,string>={
  no_recipient:'No address on file. Staff addresses are set by the owner.',

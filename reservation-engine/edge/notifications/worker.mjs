@@ -11,7 +11,7 @@ export function createWorker({rpc,senders,log=()=>{},batch=10,leaseSeconds=120})
   for(const n of claimed.data||[]){
    stats.claimed++;
    let ok=false,permanent=false,error='sender_exception',ref=null;
-   const msg=render({event:n.event,audience:n.audience,channel:n.channel,customerName:n.customer_name,reference:n.reference,pickup:n.pickup,returnAt:n.return_at});
+   const msg=render({event:n.event,audience:n.audience,channel:n.channel,customerName:n.customer_name,reference:n.reference,pickup:n.pickup,returnAt:n.return_at,enquiryReference:n.enquiry_reference,enquiryKind:n.enquiry_kind});
    const sender=Object.hasOwn(senders,n.channel)?senders[n.channel]:undefined;
    if(!msg){error='unknown_event';permanent=true;}
    else if(typeof sender!=='function'){error='no_sender';permanent=true;}

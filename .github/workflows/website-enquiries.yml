@@ -1,0 +1,42 @@
+name: Website enquiries staging tests
+on:
+  push:
+    branches: [feature/reservation-engine]
+  pull_request:
+jobs:
+  enquiries:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Handler and notification unit tests
+        run: node --test reservation-engine/enquiry-handler.test.mjs reservation-engine/notifications.test.mjs
+      - name: Build schema, run enquiry SQL tests (fresh database)
+        run: |
+          psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/fixture.sql
+          psql -v ON_ERROR_STOP=1 -c 'create role service_role'
+          sed '/^create role /d' reservation-engine/staging/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1
+          S=reservation-engine/staging
+          psql -v ON_ERROR_STOP=1 -f $S/allocation.sql -f $S/digital-auth.sql -f $S/quotations.sql -f $S/customer-lifecycle.sql -f $S/website-overview-metrics.sql -f $S/website-requests.sql -f $S/website-pricing.sql -f $S/website-quote-links.sql -f $S/website-payments.sql -f $S/website-booking-confirmation.sql -f $S/website-notifications.sql -f $S/website-enquiries.sql -f $S/website-enquiries.test.sql
+      - name: Notification tests still pass with enquiries installed (own fresh database)
+        run: |
+          bash reservation-engine/staging/ci-fresh-db.sh enq_compat allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql website-notifications.sql website-enquiries.sql
+          S=reservation-engine/staging
+          PGDATABASE=enq_compat psql -v ON_ERROR_STOP=1 -f $S/website-notifications.test.sql
+      - name: Same-key and distinct-key submissions under concurrency (own fresh database)
+        run: |
+          bash reservation-engine/staging/ci-fresh-db.sh enq_conc allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql website-notifications.sql website-enquiries.sql
+          PGDATABASE=enq_conc bash reservation-engine/staging/website-enquiries.concurrency.sh

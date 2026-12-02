@@ -10,6 +10,7 @@ import StaffRecipients from './StaffRecipients'
 import ReportsTab from './ReportsTab'
 import TechnicalAccess from './TechnicalAccess'
 import PaymentsTab from './PaymentsTab'
+import EnquiriesTab from './EnquiriesTab'
 import {kes} from './money'
 import {Btn,Callout,Pill,labelStyle,metricStyle,pageStyle,panelStyle,statusTone,subtitleStyle,titleStyle} from './ui'
 export const websiteEnabled = import.meta.env.VITE_WEBSITE_OPERATIONS === 'true'
@@ -64,7 +65,7 @@ export default function WebsiteOperations(){
  const [metrics,setMetrics]=useState<Metric[]>([])
  const [selected,setSelected]=useState<string|null>(null)
  const [tick,setTick]=useState(0)
- const [tab,setTab]=useState<'requests'|'payments'|'reports'|'pricing'>('requests')
+ const [tab,setTab]=useState<'requests'|'enquiries'|'payments'|'reports'|'pricing'>('requests')
  const [metricsError,setMetricsError]=useState(false)
  const [message,setMessage]=useState('Loading website requests…')
  useEffect(()=>{if(!allowed){setRows([]);return}let alive=true;supabase.rpc('website_request_list').then(({data,error})=>{if(!alive)return;setRows(error?[]:data||[]);setMessage(error?'Website records unavailable. Contact technical support.':'')});return()=>{alive=false}},[allowed,tick])
@@ -75,8 +76,8 @@ export default function WebsiteOperations(){
   <div style={subtitleStyle}>Online reservation requests · staging</div>
   {metricsError&&<Callout tone="warn">Overview metrics unavailable. Contact technical support.</Callout>}
   <div style={{display:'grid',gap:'12px',margin:'16px 0',gridTemplateColumns:'repeat(auto-fill,minmax(210px,1fr))'}}>{metrics.map(m=><div key={m.metric} style={metricStyle}><div style={labelStyle}>{METRIC_LABELS[m.metric]||m.metric}</div>{m.available&&m.value!==null?<div style={{fontSize:'28px',fontWeight:800,color:'#F1F5F9',marginTop:'6px'}}>{m.value}</div>:<div style={{fontSize:'12px',fontStyle:'italic',color:'rgba(255,255,255,0.40)',marginTop:'10px'}}>Not available yet</div>}</div>)}</div>
-  <div style={{display:'flex',gap:'8px',margin:'4px 0 16px',flexWrap:'wrap'}}><Btn tone={tab==='requests'?'gold':'ghost'} onClick={()=>setTab('requests')}>Requests</Btn><Btn tone={tab==='payments'?'gold':'ghost'} onClick={()=>setTab('payments')}>Payments</Btn><Btn tone={tab==='reports'?'gold':'ghost'} onClick={()=>setTab('reports')}>Reports</Btn><Btn tone={tab==='pricing'?'gold':'ghost'} onClick={()=>setTab('pricing')}>Pricing (owner)</Btn></div>
-  {tab==='pricing'?<><PricingSettings/><StaffRecipients/><TechnicalAccess/></>:tab==='payments'?<PaymentsTab/>:tab==='reports'?<ReportsTab/>:<>{message&&<Callout tone="warn">{message}</Callout>}{selected&&<RequestDetail id={selected} onClose={()=>setSelected(null)} onChanged={()=>setTick(t=>t+1)}/>}
+  <div style={{display:'flex',gap:'8px',margin:'4px 0 16px',flexWrap:'wrap'}}><Btn tone={tab==='requests'?'gold':'ghost'} onClick={()=>setTab('requests')}>Requests</Btn><Btn tone={tab==='enquiries'?'gold':'ghost'} onClick={()=>setTab('enquiries')}>Enquiries</Btn><Btn tone={tab==='payments'?'gold':'ghost'} onClick={()=>setTab('payments')}>Payments</Btn><Btn tone={tab==='reports'?'gold':'ghost'} onClick={()=>setTab('reports')}>Reports</Btn><Btn tone={tab==='pricing'?'gold':'ghost'} onClick={()=>setTab('pricing')}>Pricing (owner)</Btn></div>
+  {tab==='pricing'?<><PricingSettings/><StaffRecipients/><TechnicalAccess/></>:tab==='enquiries'?<EnquiriesTab onChanged={()=>setTick(t=>t+1)}/>:tab==='payments'?<PaymentsTab/>:tab==='reports'?<ReportsTab/>:<>{message&&<Callout tone="warn">{message}</Callout>}{selected&&<RequestDetail id={selected} onClose={()=>setSelected(null)} onChanged={()=>setTick(t=>t+1)}/>}
    <div style={panelStyle(0,18)}><table style={{width:'100%',textAlign:'left',borderCollapse:'collapse'}}><thead><tr style={{borderBottom:'1px solid rgba(255,255,255,0.08)'}}><th style={{padding:'0 12px 10px'}}>Reference</th><th style={{padding:'0 12px 10px'}}>Status</th><th style={{padding:'0 12px 10px'}}>Received</th></tr></thead><tbody>{rows.map(r=><tr key={r.reference} onClick={()=>setSelected(r.id)} style={{cursor:'pointer',borderBottom:'1px solid rgba(255,255,255,0.05)'}}><td style={{padding:'11px 12px',fontWeight:600,color:'rgba(255,215,0,0.80)'}}>{r.reference}</td><td style={{padding:'11px 12px'}}><Pill tone={statusTone(r.status)}>{r.status}</Pill></td><td style={{padding:'11px 12px'}}>{new Date(r.created_at).toLocaleString()}</td></tr>)}</tbody></table>{!message&&!rows.length&&<div style={{padding:'20px',textAlign:'center',color:'rgba(255,255,255,0.40)',fontSize:'12px'}}>No online requests.</div>}</div></>}
  </section>
 }

@@ -34,7 +34,7 @@ export function Pill({tone='mute',children}:{tone?:PillTone;children:React.React
  const p=PILL[tone]
  return <span style={{fontSize:'10px',fontWeight:600,padding:'2px 9px',borderRadius:'20px',color:p.color,background:p.bg,border:`1px solid ${p.border}`,whiteSpace:'nowrap'}}>{children}</span>
 }
-const STATUS_TONE:Record<string,PillTone>={requested:'warn',approved:'ok',rejected:'bad',expired:'mute',confirmed:'ok',needs_staff:'warn',succeeded:'ok',failed:'bad',pending:'warn',sent:'ok',refunded:'mute',disputed:'bad'}
+const STATUS_TONE:Record<string,PillTone>={requested:'warn',approved:'ok',rejected:'bad',expired:'mute',confirmed:'ok',needs_staff:'warn',succeeded:'ok',failed:'bad',pending:'warn',sent:'ok',refunded:'mute',disputed:'bad',new:'warn',in_progress:'info',answered:'ok',closed:'mute',spam:'bad'}
 export const statusTone=(s:string):PillTone=>Object.prototype.hasOwnProperty.call(STATUS_TONE,s)?STATUS_TONE[s]:'mute'
 
 export function Callout({tone='warn',children,...rest}:{tone?:'ok'|'warn'|'bad';children:React.ReactNode}&React.HTMLAttributes<HTMLDivElement>){

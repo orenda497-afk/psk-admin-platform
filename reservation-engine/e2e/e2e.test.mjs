@@ -208,3 +208,96 @@ test('owner grants technical access: invalid input is blocked in the browser, se
   assert.ok(!(await t.page.locator('body').innerText()).includes('User already has a role'));
   assert.deepEqual(t.errors, []); await t.close();
 });
+
+const ENQ_ROWS = [
+  {id: 'enq-1', reference: 'ENQ-2099-000002', kind: 'movers', status: 'new', name: 'Juma Test', created_at: '2099-01-02T08:00:00Z', failed_notifications: 1},
+  {id: 'enq-2', reference: 'ENQ-2099-000001', kind: 'safari', status: 'answered', name: 'Neema Test', created_at: '2099-01-01T08:00:00Z', failed_notifications: 0}];
+const enqDetail = (o = {}) => ({id: 'enq-1', reference: 'ENQ-2099-000002', kind: 'movers', status: 'new', name: 'Juma Test', email: 'juma@example.invalid', phone: '+254700000002', message: 'Third floor, no lift',
+  payload: {from: 'Eldoret', to: 'Kisumu', moving_date: '2099-04-01', extra_services: 'Packing and unpacking'}, whatsapp_consent: false, consent_version: 'v1', created_at: '2099-01-02T08:00:00Z',
+  events: [{action: 'received', detail: null, at: '2099-01-02T08:00:00Z', by_staff: false}],
+  communications: [{id: 'n-1', event: 'enquiry_received', channel: 'email', audience: 'staff', status: 'failed', attempts: 1, created_at: '2099-01-02T08:00:01Z', sent_at: null, error: 'no_recipient'},
+    {id: 'n-2', event: 'enquiry_received', channel: 'email', audience: 'customer', status: 'sent', attempts: 1, created_at: '2099-01-02T08:00:01Z', sent_at: '2099-01-02T08:00:05Z', error: null}], ...o});
+
+test('staff works the enquiries inbox: filters, reads, changes status, adds a note and retries a failed alert, all with exact arguments', async () => {
+  let status = 'new', notes = [], failed = true;
+  const t = await open(base_handlers({
+    digital_can: can('booking.read', 'booking.manage', 'dashboard.read'),
+    website_enquiries: ({p_status, p_kind}) => ENQ_ROWS.filter(r => (!p_status || r.status === p_status) && (!p_kind || r.kind === p_kind)),
+    website_enquiry_detail: () => enqDetail({status, events: [enqDetail().events[0], ...notes], communications: enqDetail().communications.map(c => c.id === 'n-1' && !failed ? {...c, status: 'pending', error: null} : c)}),
+    website_enquiry_set_status: ({p_status}) => { status = p_status; notes = [...notes, {action: 'status', detail: p_status, at: '2099-01-02T09:00:00Z', by_staff: true}]; return 'updated'; },
+    website_enquiry_add_note: ({p_note}) => { notes = [...notes, {action: 'note', detail: p_note.trim(), at: '2099-01-02T09:05:00Z', by_staff: true}]; },
+    website_retry_notification: () => { failed = false; return 'requeued'; }}));
+  await t.page.getByRole('button', {name: 'Enquiries'}).click();
+  await t.page.getByRole('cell', {name: 'ENQ-2099-000002'}).waitFor();
+  assert.equal(await t.page.getByRole('cell', {name: 'ENQ-2099-000001'}).count(), 1);
+  assert.ok((await t.page.locator('body').innerText()).includes('1 failed'));
+  await t.page.getByLabel('Filter by type').selectOption('safari');
+  await t.page.getByRole('cell', {name: 'ENQ-2099-000001'}).waitFor();
+  await t.page.waitForFunction(() => !document.body.innerText.includes('ENQ-2099-000002'));
+  assert.deepEqual(t.calls.filter(c => c.fn === 'website_enquiries').at(-1).args, {p_status: null, p_kind: 'safari', p_limit: 50, p_offset: 0});
+  await t.page.getByLabel('Filter by type').selectOption('');
+  await t.page.getByRole('cell', {name: 'ENQ-2099-000002'}).click();
+  await t.page.getByText('Third floor, no lift').waitFor();
+  const text = await t.page.locator('body').innerText();
+  for (const s of ['juma@example.invalid', '+254700000002', 'Moving date:', 'Extra services:', 'WhatsApp updates not requested', 'No address on file. Staff addresses are set by the owner.']) assert.ok(text.includes(s), s);
+  await t.page.getByRole('button', {name: 'Mark in progress'}).click();
+  await t.page.getByText('Status set to In progress').waitFor();
+  assert.deepEqual(t.calls.find(c => c.fn === 'website_enquiry_set_status').args, {p_id: 'enq-1', p_status: 'in_progress'});
+  assert.equal(await t.page.getByRole('button', {name: 'Mark in progress'}).count(), 0, 'current status has no button');
+  const add = t.page.getByRole('button', {name: 'Add note'});
+  assert.equal(await add.isDisabled(), true);
+  await t.page.getByLabel('Internal note').fill('  Called, will send a quote  ');
+  await add.click();
+  await t.page.getByText('Note (staff): Called, will send a quote').waitFor();
+  assert.deepEqual(t.calls.find(c => c.fn === 'website_enquiry_add_note').args, {p_id: 'enq-1', p_note: '  Called, will send a quote  '});
+  assert.equal(await t.page.getByLabel('Internal note').inputValue(), '', 'note box clears after saving');
+  await t.page.getByRole('button', {name: 'Try again'}).click();
+  await t.page.getByText('Queued', {exact: true}).waitFor();
+  assert.equal(await t.page.getByRole('button', {name: 'Try again'}).count(), 0, 'a re-queued alert has no retry button');
+  assert.deepEqual(t.calls.find(c => c.fn === 'website_retry_notification').args, {p_id: 'n-1'});
+  assert.deepEqual(t.errors, []); await t.close();
+});
+
+test('enquiry text from customers is shown as text and never executed', async () => {
+  const evil = '<img src=x onerror="window.__pwned=1"><script>window.__pwned=2</script>';
+  const t = await open(base_handlers({
+    website_enquiries: () => [{...ENQ_ROWS[0], name: evil}],
+    website_enquiry_detail: () => enqDetail({name: evil, message: evil, payload: {from: evil, destinations: [evil, 'Amboseli']}})}));
+  await t.page.getByRole('button', {name: 'Enquiries'}).click();
+  await t.page.getByRole('cell', {name: evil}).click();
+  await t.page.getByText('Message', {exact: true}).waitFor();
+  assert.equal(await t.page.evaluate(() => window.__pwned), undefined);
+  assert.equal(await t.page.locator('img[src="x"]').count(), 0);
+  assert.ok((await t.page.locator('body').innerText()).includes('<img src=x'));
+  assert.deepEqual(t.errors, []); await t.close();
+});
+
+test('enquiries: refusals and failures are explained plainly and never leak internals', async () => {
+  const denied = await open(base_handlers({website_enquiries: () => ({__error: 'permission denied for table enquiries', status: 403})}));
+  await denied.page.getByRole('button', {name: 'Enquiries'}).click();
+  await denied.page.getByText('Enquiries are unavailable to your account.').waitFor();
+  assert.ok(!/permission denied|table/.test(await denied.page.locator('body').innerText()));
+  assert.deepEqual(denied.errors, []); await denied.close();
+  const t = await open(base_handlers({
+    digital_can: can('booking.read', 'dashboard.read'),
+    website_enquiries: () => ENQ_ROWS, website_enquiry_detail: () => enqDetail(),
+    website_enquiry_set_status: () => ({__error: 'Forbidden'}), website_enquiry_add_note: () => ({__error: 'Invalid note'})}));
+  await t.page.getByRole('button', {name: 'Enquiries'}).click();
+  await t.page.getByRole('cell', {name: 'ENQ-2099-000002'}).click();
+  await t.page.getByRole('button', {name: 'Close', exact: true}).first().waitFor();
+  await t.page.getByRole('button', {name: 'Mark answered'}).click();
+  await t.page.getByText('You do not have permission to do this.').waitFor();
+  await t.page.getByLabel('Internal note').fill('x');
+  await t.page.getByRole('button', {name: 'Add note'}).click();
+  await t.page.getByText('Notes must be between 1 and 2000 characters.').waitFor();
+  assert.ok(!(await t.page.locator('body').innerText()).includes('Invalid note'));
+  assert.deepEqual(t.errors, []); await t.close();
+});
+
+test('the overview shows a real new-enquiries count once available', async () => {
+  const t = await open(base_handlers({website_overview_metrics: () => [{metric: 'new_enquiries', value: 7, available: true}]}));
+  await t.page.getByText('New enquiries').waitFor();
+  assert.ok(!(await t.page.locator('body').innerText()).includes('Not available yet'));
+  await t.page.getByText('7', {exact: true}).waitFor();
+  assert.deepEqual(t.errors, []); await t.close();
+});
