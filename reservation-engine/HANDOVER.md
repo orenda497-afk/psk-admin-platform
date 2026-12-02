@@ -96,3 +96,14 @@ Also unconfirmed: the repository's visibility, and that the earlier `submitted_b
 - JavaScript: `node --test reservation-engine/*.test.mjs`
 - Browser: `cd reservation-engine/e2e && npm ci && node --test e2e.test.mjs`
 - Database: each `.github/workflows/website-*.yml` lists the exact SQL order and test file for a fresh PostgreSQL 16.
+
+## 12. Website enquiry intake (staging; not deployed)
+- **Flow:** website form -> `edge/enquiries` handler (`POST .../enquiry`) -> `public.enquiry_submit` (service role only) -> `reservation_private.enquiries` -> notification outbox (customer email, customer WhatsApp if consented, staff email and WhatsApp) -> staff **Enquiries** tab (Website Operations).
+- **Reference:** `ENQ-YYYY-NNNNNN`, sequential per Africa/Nairobi year, gap-free, allocated under a row lock. Idempotent on the client key (retries and double clicks return the same reference).
+- **Kinds:** car_rental, safari, movers, cross_border, service, contact. The payload whitelist per kind is in `enquiry_clean_payload`; unknown keys are rejected, so a changed form is a deliberate SQL change.
+- **Protection:** exact-origin allow list (no wildcard); 16 KB body limit; honeypot; minimum fill time; server-verified bot challenge that fails closed (Turnstile or hCaptcha, provider not yet chosen); 10/hour and 30/day per IP-hash, 5/hour per contact; only keyed IP hashes stored; consent mandatory; WhatsApp consent separate.
+- **Access:** `booking.read` = owner, digital_admin, reservations; `booking.manage` = owner, reservations; MFA (aal2) required. Finance and technical_admin have no access.
+- **Edge environment variables:** SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ENQUIRY_ALLOWED_ORIGINS, ENQUIRY_IP_HASH_KEY, CAPTCHA_PROVIDER, CAPTCHA_SECRET, ENQUIRY_ALLOW_NO_CAPTCHA (staging only).
+- **Website wiring:** `website/integrate.mjs <master.html> <out.html> [config.json]` patches the approved master (20 listed regions, proven by the tool; screenshots identical to the master). `website/psk-intake-client.js` is the injected script. Config: endpoint, consentVersion, captcha {provider,siteKey}, payments {enabled,methods}. Payments stay hidden unless explicitly enabled.
+- **Tests:** `website-enquiries.yml` (SQL, notification compatibility, concurrency, handler); `MASTER=<file> node --test website/intake.e2e.test.mjs` drives the integrated page against the real handler and SQL (skipped in CI because the master is not in the repository).
+- **Open before go-live:** captcha provider and keys; real email and WhatsApp providers; staff notification addresses; enquiry retention period; confirm the platform's `x-forwarded-for` behaviour; deploy the handler to staging; PSK approval of the wording changes listed in the website report (Movers consent sentence, "Send rental enquiry" button, status messages).
