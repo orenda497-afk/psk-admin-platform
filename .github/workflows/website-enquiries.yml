@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 20
       - name: Handler and notification unit tests
-        run: node --test reservation-engine/enquiry-handler.test.mjs reservation-engine/notifications.test.mjs
+        run: node --test reservation-engine/enquiry-handler.test.mjs reservation-engine/notifications.test.mjs reservation-engine/resend.test.mjs
       - name: Build schema, run enquiry SQL tests (fresh database)
         run: |
           psql -v ON_ERROR_STOP=1 -f reservation-engine/staging/fixture.sql

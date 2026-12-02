@@ -1,0 +1,29 @@
+// Thin Deno wrapper that runs the notification worker once per call. NOT DEPLOYED. Invoke it from a schedule (for example every minute).
+// Secrets are set as platform secrets, never committed:
+//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+//   WORKER_SECRET        random string, 32+ characters; the caller must send it as "Authorization: Bearer <secret>"
+//   RESEND_API_KEY       the Resend API key (sending access only)
+//   EMAIL_FROM           for example "PSK Safaris <enquiries@psksafariskenya.com>" (the domain must be verified in Resend)
+//   EMAIL_REPLY_TO       optional
+// WhatsApp has no sender yet (deferred): the channel is switched off in the database, so nothing is queued for it.
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createWorker } from './worker.mjs'
+import { createResendSender } from './resend.mjs'
+
+const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } })
+const secret = Deno.env.get('WORKER_SECRET') ?? ''
+const email = createResendSender({ apiKey: Deno.env.get('RESEND_API_KEY') ?? '', from: Deno.env.get('EMAIL_FROM') ?? '', replyTo: Deno.env.get('EMAIL_REPLY_TO') || null })
+const run = createWorker({ rpc: (fn: string, args: Record<string, unknown>) => supabase.rpc(fn, args), senders: { email }, log: (e: unknown) => console.log(JSON.stringify(e)) })
+
+function same(a: string, b: string) { // constant-time comparison
+  if (a.length !== b.length) return false
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return d === 0
+}
+serve(async (req: Request) => {
+  const given = (req.headers.get('authorization') ?? '').replace(/^Bearer /, '')
+  if (secret.length < 32 || !same(given, secret)) return new Response('Forbidden', { status: 403 })
+  try { return new Response(JSON.stringify(await run()), { headers: { 'content-type': 'application/json' } }) }
+  catch { return new Response('error', { status: 500 }) } // counts and codes only; never content
+})

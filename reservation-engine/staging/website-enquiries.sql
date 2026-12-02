@@ -64,6 +64,13 @@ alter table reservation_private.notification_outbox
  add constraint notification_outbox_one_owner check((request_id is null)<>(enquiry_id is null));
 create unique index notification_outbox_enquiry_unique on reservation_private.notification_outbox(enquiry_id,event,channel,audience) where enquiry_id is not null;
 
+-- Delivery channels the platform may use. WhatsApp is deferred: it is off until the owner switches it on, so no WhatsApp rows are queued
+-- (and no permanently-failing alerts pile up). Consent is still recorded on the enquiry either way.
+create table reservation_private.notification_channels (channel text primary key check(channel in ('email','whatsapp')), enabled boolean not null);
+insert into reservation_private.notification_channels values ('email',true),('whatsapp',false);
+alter table reservation_private.notification_channels enable row level security;
+revoke all on reservation_private.notification_channels from public,anon,authenticated;
+
 -- Payload whitelist per kind. Unknown keys are rejected (not silently dropped): a changed website form must be a deliberate change here.
 create function reservation_private.enquiry_clean_payload(p_kind text,p_payload jsonb) returns jsonb
 language plpgsql immutable set search_path=pg_catalog as $$
@@ -155,8 +162,9 @@ begin
  insert into reservation_private.enquiry_events(enquiry_id,action) values(en,'received');
  -- Notifications are queued, never sent here. Staff rows are always queued so an unconfigured address shows up as a visible failure.
  if em is not null then insert into reservation_private.notification_outbox(enquiry_id,event,channel,audience) values(en,'enquiry_received','email','customer'); end if;
- if coalesce(p_whatsapp_consent,false) then insert into reservation_private.notification_outbox(enquiry_id,event,channel,audience) values(en,'enquiry_received','whatsapp','customer'); end if;
- insert into reservation_private.notification_outbox(enquiry_id,event,channel,audience) values(en,'enquiry_received','email','staff'),(en,'enquiry_received','whatsapp','staff');
+ if coalesce(p_whatsapp_consent,false) and (select enabled from reservation_private.notification_channels where channel='whatsapp') then insert into reservation_private.notification_outbox(enquiry_id,event,channel,audience) values(en,'enquiry_received','whatsapp','customer'); end if;
+ insert into reservation_private.notification_outbox(enquiry_id,event,channel,audience) values(en,'enquiry_received','email','staff');
+ if (select enabled from reservation_private.notification_channels where channel='whatsapp') then insert into reservation_private.notification_outbox(enquiry_id,event,channel,audience) values(en,'enquiry_received','whatsapp','staff'); end if;
  return jsonb_build_object('ok',true,'reference',ref,'duplicate',false);
 end $$;
 revoke all on function reservation_private.enquiry_year(timestamptz),reservation_private.enquiry_clean_payload(text,jsonb),reservation_private.enquiry_hit(text,timestamptz,integer),
@@ -303,3 +311,14 @@ begin
  ) as t(metric, value, available);
 end $$;
 commit;
+
+-- Owner (MFA) switches a delivery channel for NEW enquiries. Already-queued messages are not changed.
+create function public.website_set_channel_enabled(p_channel text,p_enabled boolean) returns void
+language plpgsql security definer set search_path=pg_catalog as $$
+begin
+ if not public.digital_can('staff.manage') then raise exception 'Forbidden'; end if;
+ if p_channel not in ('email','whatsapp') or p_enabled is null then raise exception 'Invalid channel'; end if;
+ update reservation_private.notification_channels set enabled=p_enabled where channel=p_channel;
+end $$;
+revoke all on function public.website_set_channel_enabled(text,boolean) from public,anon;
+grant execute on function public.website_set_channel_enabled(text,boolean) to authenticated;

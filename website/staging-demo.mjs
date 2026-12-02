@@ -20,7 +20,7 @@ const report = {steps: []}; const step = (name, data) => { report.steps.push({na
 
 // staff setup (owner with MFA): roles and where staff alerts go
 sql(`insert into auth.users values ('${FIN}') on conflict do nothing; delete from digital_private.memberships; insert into digital_private.memberships values ('${OWNER}','owner',true,null),('${FIN}','finance',true,null);`)
-asStaff(OWNER, 'aal2', `select public.website_set_staff_recipient('email','reservations-inbox@example.invalid'); select public.website_set_staff_recipient('whatsapp','+254700000999');`)
+asStaff(OWNER, 'aal2', `select public.website_set_staff_recipient('email','reservations-inbox@example.invalid');`)
 
 // website + handler
 const cfgFile = path.join(out, 'cfg.json'), siteFile = path.join(out, 'site.html')
@@ -70,13 +70,20 @@ const wrpc = async (fn, a) => {
 const worker = createWorker({senders: {email: sender('email'), whatsapp: sender('whatsapp')}, rpc: wrpc})
 const stats = []; for (let i = 0; i < 5; i++) { const s = await worker(); stats.push(s); if (!s.claimed) break }
 step('3 Notification worker run', {runs: stats, outbox: sql(`select e.reference||' | '||o.audience||' | '||o.channel||' | '||o.status from reservation_private.notification_outbox o join reservation_private.enquiries e on e.id=o.enquiry_id order by e.reference,o.audience,o.channel`).split('\n')})
-step('3b What the customer and PSK received (sandbox)', {customer_email_example: sentLog.find(m => m.channel === 'email' && m.to === 'amina.demo@example.invalid'), staff_email_example: sentLog.find(m => m.channel === 'email' && m.to === 'reservations-inbox@example.invalid' && m.text.includes(refs.rental)), whatsapp_to_customer_who_consented: sentLog.filter(m => m.channel === 'whatsapp' && m.to === '+254722000111').length, whatsapp_to_customer_who_did_not: sentLog.filter(m => m.channel === 'whatsapp' && m.to === '+254700000000').length, total_messages: sentLog.length})
+step('3b What the customer and PSK received (sandbox email)', {customer_email_example: sentLog.find(m => m.channel === 'email' && m.to === 'amina.demo@example.invalid'), staff_email_example: sentLog.find(m => m.channel === 'email' && m.to === 'reservations-inbox@example.invalid' && m.text.includes(refs.rental)), customer_emails: sentLog.filter(m => m.channel === 'email' && m.to.endsWith('.demo@example.invalid')).length, staff_emails: sentLog.filter(m => m.to === 'reservations-inbox@example.invalid').length,
+  whatsapp_deferred: {channel_enabled: sql(`select enabled::text from reservation_private.notification_channels where channel='whatsapp'`), whatsapp_rows_queued: sql(`select count(*) from reservation_private.notification_outbox where channel='whatsapp'`), safari_whatsapp_consent_still_recorded: sql(`select whatsapp_consent::text from reservation_private.enquiries where reference='${refs.safari}'`)}, total_messages: sentLog.length})
 
 // 4. failure keeps the record: break one recipient and show the enquiry survives with a visible failed alert
 const r4 = JSON.parse(sql(`select public.enquiry_submit('demo-failure-key-0000000001','contact','Fail Test (demo)','fail.demo@example.invalid',null,'Delivery failure demo','{}'::jsonb,true,false,'web-v1',lpad('77',64,'0'),null)`))
 const w2 = createWorker({senders: {email: async () => ({ok: false, error: 'provider_down'}), whatsapp: async () => ({ok: false, error: 'provider_down'})}, rpc: wrpc})
 const failStats = await w2()
 step('4 Delivery failure never loses the enquiry', {reference: r4.reference, stored: sql(`select count(*) from reservation_private.enquiries where reference='${r4.reference}'`) === '1', worker: failStats, outbox: sql(`select o.audience||' | '||o.channel||' | '||o.status||' | attempts='||o.attempts||' | error='||coalesce(o.last_error,'-') from reservation_private.notification_outbox o join reservation_private.enquiries e on e.id=o.enquiry_id where e.reference='${r4.reference}' order by 1`).split('\n')})
+
+// 6 (evidence only, before the staff view): bot protection behaviour of the same handler
+const body = JSON.stringify({key: 'bot-check-key-000000000001', kind: 'contact', name: 'Bot Check', email: 'bot@example.invalid', payload: {}, consent: true, consentVersion: 'web-v1', hp: '', startedAt: Date.now() - 5000})
+const call = (h, extra = {}) => h({method: 'POST', pathname: '/enquiry', origin: siteUrl, ip: '203.0.113.50', bodyText: JSON.stringify({...JSON.parse(body), ...extra})}).then(r => r.status)
+const mkH = o => createHandler({allowedOrigins: [siteUrl], ipHashKey: 'staging-demo-key-0123456789-abcdefghijklmnop', rpc: async () => ({data: {ok: true, reference: 'ENQ-2026-999999', duplicate: false}, error: null}), ...o})
+step('6 Bot protection', {production_without_captcha_configured: await call(mkH({})), challenge_missing: await call(mkH({captcha: async t => t === 'good'})), challenge_wrong: await call(mkH({captcha: async t => t === 'good'}), {captchaToken: 'bad'}), challenge_valid: await call(mkH({captcha: async t => t === 'good'}), {captchaToken: 'good'}), honeypot_filled: await call(mkH({allowNoCaptcha: true}), {hp: 'x'}), submitted_too_fast: await call(mkH({allowNoCaptcha: true}), {startedAt: Date.now()}), foreign_origin: await mkH({allowNoCaptcha: true})({method: 'POST', pathname: '/enquiry', origin: 'https://evil.example', ip: '203.0.113.51', bodyText: body}).then(r => r.status)})
 
 // 5. staff view: real data from the real staff functions; access control proven
 const list = JSON.parse(asStaff(OWNER, 'aal2', `select coalesce(jsonb_agg(to_jsonb(t)),'[]') from public.website_enquiries(null,null,50,0) t`))

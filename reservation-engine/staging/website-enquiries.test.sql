@@ -8,6 +8,7 @@ delete from digital_private.memberships;
 insert into digital_private.memberships values ('00000000-0000-0000-0000-000000000001','owner',true,null);
 select set_config('test.uid','00000000-0000-0000-0000-000000000001',false) \gset
 select set_config('test.aal','aal2',false) \gset
+update reservation_private.notification_channels set enabled=true where channel='whatsapp'; -- sections 1-9 exercise the WhatsApp path; section 10 covers the deferred (default) state
 
 -- 1. each kind is stored; references are sequential ENQ-YYYY-NNNNNN with no gaps; outbox rows match consent and contact details
 do $$ declare r jsonb; n int; begin
@@ -244,4 +245,25 @@ do $$ declare v bigint; a boolean; r record; v2 bigint; ref uuid; begin
  begin insert into reservation_private.enquiries(reference,kind,idempotency_key,name,contact_consent,consent_version) values('ENQ-2099-000002','safari','key-direct-0000002','A',true,'v1'); raise exception 'contactless row accepted'; exception when check_violation then null; end;
  -- no row stores IP addresses or the raw idempotency key outside its own column
  if exists(select 1 from information_schema.columns where table_schema='reservation_private' and table_name='enquiries' and column_name ~ 'ip|address|agent') then raise exception 'enquiries table must not store IP or user agent'; end if;
+end $$;
+
+-- 10. WhatsApp is deferred: off by default, nothing queued for it, consent still recorded; only an MFA owner can switch it
+update reservation_private.notification_channels set enabled=false where channel='whatsapp';
+do $$ declare r jsonb; n int; w int; begin
+ if (select enabled from reservation_private.notification_channels where channel='email') is not true then raise exception 'email must stay on'; end if;
+ r:=reservation_private.enquiry_submit('key-deferred-0000001','safari','Deferred Test','deferred@example.invalid','+254700000777',null,'{}'::jsonb,true,true,'v1',lpad('777',64,'0'),null);
+ if r->>'ok' is distinct from 'true' then raise exception 'rejected: %',r; end if;
+ select count(*) filter (where channel='email'),count(*) filter (where channel='whatsapp') into n,w from reservation_private.notification_outbox o join reservation_private.enquiries e on e.id=o.enquiry_id where e.reference=r->>'reference';
+ if n is distinct from 2 or w is distinct from 0 then raise exception 'expected customer+staff email and no whatsapp, got % email % whatsapp',n,w; end if;
+ if (select whatsapp_consent from reservation_private.enquiries where reference=r->>'reference') is not true then raise exception 'consent must still be recorded'; end if;
+end $$;
+do $$ begin
+ perform set_config('test.aal','aal1',false);
+ begin perform public.website_set_channel_enabled('whatsapp',true); raise exception 'switch allowed without MFA'; exception when others then if sqlerrm not like 'Forbidden' then raise; end if; end;
+ perform set_config('test.aal','aal2',false);
+ begin perform public.website_set_channel_enabled('sms',true); raise exception 'bad channel accepted'; exception when others then if sqlerrm not like 'Invalid channel' then raise; end if; end;
+ perform public.website_set_channel_enabled('whatsapp',true);
+ if (select enabled from reservation_private.notification_channels where channel='whatsapp') is not true then raise exception 'owner could not enable'; end if;
+ perform public.website_set_channel_enabled('whatsapp',false);
+ if has_table_privilege('authenticated','reservation_private.notification_channels','select') then raise exception 'channels table exposed'; end if;
 end $$;
