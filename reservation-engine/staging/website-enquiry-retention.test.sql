@@ -13,7 +13,17 @@ do $$ declare r jsonb; i int; begin
  update reservation_private.enquiries set status='closed' where idempotency_key='ret-key-0000000003';
  update reservation_private.enquiries set status='spam' where idempotency_key='ret-key-0000000004';
  update reservation_private.enquiries set status='in_progress' where idempotency_key='ret-key-0000000005';
- update reservation_private.enquiries set created_at=clock_timestamp()-interval '800 days' where idempotency_key<>'ret-key-0000000004';
+ update reservation_private.enquiries set created_at=clock_timestamp()-interval '800 days',updated_at=clock_timestamp()-interval '800 days' where idempotency_key<>'ret-key-0000000004';
+ update reservation_private.enquiry_events set at=clock_timestamp()-interval '800 days' where enquiry_id in (select id from reservation_private.enquiries where idempotency_key<>'ret-key-0000000004');
+end $$;
+-- 1b. age is measured from LAST ACTIVITY, not creation: two more finished enquiries created 800 days ago, one updated recently, one with a recent staff note
+do $$ declare r jsonb; id2 uuid; id3 uuid; begin
+ r:=reservation_private.enquiry_submit('ret-key-0000000006','contact','Ret 6','ret6@example.invalid',null,'hello','{}'::jsonb,true,false,'v1',lpad('906',64,'0'),null);
+ r:=reservation_private.enquiry_submit('ret-key-0000000007','contact','Ret 7','ret7@example.invalid',null,'hello','{}'::jsonb,true,false,'v1',lpad('907',64,'0'),null);
+ update reservation_private.enquiries set status='answered',created_at=clock_timestamp()-interval '800 days',updated_at=clock_timestamp()-interval '10 days' where idempotency_key='ret-key-0000000006';
+ update reservation_private.enquiries set status='closed',created_at=clock_timestamp()-interval '800 days',updated_at=clock_timestamp()-interval '800 days' where idempotency_key='ret-key-0000000007';
+ update reservation_private.enquiry_events set at=clock_timestamp()-interval '800 days' where enquiry_id in (select id from reservation_private.enquiries where idempotency_key in ('ret-key-0000000006','ret-key-0000000007'));
+ insert into reservation_private.enquiry_events(enquiry_id,actor,action,detail) select id,null,'note','recent follow-up' from reservation_private.enquiries where idempotency_key='ret-key-0000000007';
 end $$;
 -- 1. refuses a dangerous or malformed request
 do $$ begin
@@ -21,13 +31,13 @@ do $$ begin
  begin perform reservation_private.enquiry_retention_purge(null); raise exception 'accepted null'; exception when others then if sqlerrm<>'Invalid period' then raise; end if; end;
  begin perform reservation_private.enquiry_retention_purge(interval '100 days',array['new']); raise exception 'accepted new'; exception when others then if sqlerrm<>'Invalid status' then raise; end if; end;
  begin perform reservation_private.enquiry_retention_purge(interval '100 days','{}'); raise exception 'accepted empty'; exception when others then if sqlerrm<>'Invalid status' then raise; end if; end;
- if (select count(*) from reservation_private.enquiries)<>5 then raise exception 'a refused call deleted data'; end if;
+ if (select count(*) from reservation_private.enquiries)<>7 then raise exception 'a refused call deleted data'; end if;
 end $$;
 -- 2. deletes only finished AND old enquiries, with everything attached; new/in-progress/recent survive
 do $$ declare n int; begin
  n:=reservation_private.enquiry_retention_purge(interval '730 days');
  if n<>2 then raise exception 'expected 2 deleted (answered,closed), got %',n; end if;
- if (select string_agg(idempotency_key,',' order by idempotency_key) from reservation_private.enquiries)<>'ret-key-0000000001,ret-key-0000000004,ret-key-0000000005' then raise exception 'wrong survivors'; end if;
+ if (select string_agg(idempotency_key,',' order by idempotency_key) from reservation_private.enquiries)<>'ret-key-0000000001,ret-key-0000000004,ret-key-0000000005,ret-key-0000000006,ret-key-0000000007' then raise exception 'wrong survivors'; end if;
  if exists(select 1 from reservation_private.notification_outbox o where o.enquiry_id is not null and not exists(select 1 from reservation_private.enquiries e where e.id=o.enquiry_id)) then raise exception 'orphan outbox rows'; end if;
  if exists(select 1 from reservation_private.enquiry_events v where not exists(select 1 from reservation_private.enquiries e where e.id=v.enquiry_id)) then raise exception 'orphan events'; end if;
  -- running it again finds nothing
@@ -38,9 +48,10 @@ do $$ declare n int; begin
 end $$;
 -- 3. the spam row can be purged when asked, only that status
 do $$ begin
- update reservation_private.enquiries set created_at=clock_timestamp()-interval '400 days' where idempotency_key='ret-key-0000000004';
+ update reservation_private.enquiries set created_at=clock_timestamp()-interval '400 days',updated_at=clock_timestamp()-interval '400 days' where idempotency_key='ret-key-0000000004';
+ update reservation_private.enquiry_events set at=clock_timestamp()-interval '400 days' where enquiry_id=(select id from reservation_private.enquiries where idempotency_key='ret-key-0000000004');
  if reservation_private.enquiry_retention_purge(interval '365 days',array['spam'])<>1 then raise exception 'spam purge'; end if;
- if (select count(*) from reservation_private.enquiries)<>2 then raise exception 'wrong count after spam purge'; end if;
+ if (select count(*) from reservation_private.enquiries)<>4 then raise exception 'wrong count after spam purge'; end if;
 end $$;
 -- 4. erasure on request: owner with MFA only; removes everything for that enquiry; audit keeps the reference only
 do $$ declare id1 uuid; ref text; begin

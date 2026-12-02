@@ -2,7 +2,7 @@
 // Never logs addresses, names or message text: only ids' counts and outcome codes.
 import {render} from './templates.mjs';
 const CODE=/^[a-z_]{1,40}$/;
-export function createWorker({rpc,senders,log=()=>{},batch=10,leaseSeconds=120}){
+export function createWorker({rpc,senders,log=()=>{},batch=10,leaseSeconds=120,recipientPolicy=null}){
  if(typeof rpc!=='function'||!senders)throw Error('rpc and senders required');
  return async function runOnce(){
   const claimed=await rpc('notification_claim',{p_limit:batch,p_lease_seconds:leaseSeconds});
@@ -15,6 +15,7 @@ export function createWorker({rpc,senders,log=()=>{},batch=10,leaseSeconds=120})
    const sender=Object.hasOwn(senders,n.channel)?senders[n.channel]:undefined;
    if(!msg){error='unknown_event';permanent=true;}
    else if(typeof sender!=='function'){error='no_sender';permanent=true;}
+   else if(recipientPolicy&&!recipientPolicy.allows(n.recipient)){error='recipient_blocked';permanent=true;} // never contacted; the message is not sent
    else{
     try{
      const r=await sender({to:n.recipient,idempotencyKey:n.id,...msg});

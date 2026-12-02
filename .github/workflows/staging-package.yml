@@ -27,7 +27,9 @@ jobs:
           for r in anon authenticated service_role; do psql -v ON_ERROR_STOP=1 -d postgres -c "create role $r"; done
       - name: Build package and self-test (apply, verify, rollback, re-apply)
         run: bash deploy/supabase-staging/build.sh
-      - name: Committed package equals generated package
+      - name: Build and prove the enquiry-only production package (local databases only)
+        run: bash deploy/supabase-production-enquiry/build.sh
+      - name: Committed packages equal generated packages
         run: git diff --exit-code -- deploy/
       - name: Retention and erasure SQL tests (full chain, fresh database)
         run: |
