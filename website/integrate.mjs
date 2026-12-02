@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Applies secure enquiry submission to the approved master website without touching its design.
 // Usage: node integrate.mjs <master.html> <out.html> [config.json]
-//   config.json: { "endpoint": "https://…/enquiries", "consentVersion": "web-v1", "captcha": {"provider":"turnstile","siteKey":"…"}, "payments": {"enabled":false,"methods":[]} }
+//   config.json: { "whatsappUpdates": false (default: tick-boxes hidden), "endpoint": "https://…/enquiries", "consentVersion": "web-v1", "captcha": {"provider":"turnstile","siteKey":"…"}, "payments": {"enabled":false,"methods":[]} }
 // Safety: (1) every replacement must match EXACTLY once; (2) the change list is printed; (3) the tool REVERSES its own
 // edits on the output and requires the result to equal the input byte for byte, proving nothing else changed;
 // (4) styles, images, and every tag outside the listed regions are therefore unchanged.
@@ -45,6 +45,12 @@ const FRAME = [
    "document.getElementById('contact').addEventListener('submit',e=>{e.preventDefault();const f=e.target,b=f.querySelector('.primary');let m=f.querySelector('[data-err]');if(!m){m=document.createElement('p');m.setAttribute('data-err','');m.setAttribute('role','alert');m.style.cssText='color:#8a1f11;font-weight:600;margin:8px 0';f.insertBefore(m,b)}m.textContent='';b.disabled=true;parent.PSKIntake.submitSafariFrame(journey,f).then(r=>{b.disabled=false;if(r.ok){document.getElementById('doneRef').textContent='Reference: '+r.reference;quote.close();done.showModal();f.reset()}else m.textContent=r.message})});"],
   ['journey success wording', '<p>Online enquiry submission is not yet available.</p>', '<p id="doneRef"></p><p>This is an enquiry, not a booking. PSK will reply with a personalised quotation; nothing has been charged.</p>'],
 ]
+
+// Automated WhatsApp updates are deferred: their tick-boxes are removed unless the config says whatsappUpdates:true. The direct "WhatsApp us" contact links are never touched.
+if (cfg.whatsappUpdates !== true) {
+  PAGE.push(['hide WhatsApp-updates tick-box (movers)', '<label class="check"><input type="checkbox"> I would like to receive updates about this enquiry via WhatsApp.</label>', ''])
+  FRAME.push(['hide WhatsApp-updates tick-box (safari builder)', '<label class="check"><input type="checkbox"> I would like updates via WhatsApp.</label>', ''])
+}
 
 function once(text, label, a, b) {
   const n = text.split(a).length - 1

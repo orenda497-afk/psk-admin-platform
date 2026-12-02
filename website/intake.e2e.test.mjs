@@ -9,6 +9,7 @@ import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
 import {chromium} from 'playwright-core'
+import {buildHeaders} from './make-netlify.mjs'
 import {createHandler} from '../reservation-engine/edge/enquiries/handler.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -22,7 +23,7 @@ const psql = (sql, vars = {}) => execFileSync('psql', ['-tA', '-q', '-v', 'ON_ER
 before(async () => {
   if (skip) return
   const origin = await new Promise(r => { api = http.createServer(); api.listen(0, '127.0.0.1', () => r(api.address().port)) })
-  site = http.createServer((req, res) => { res.writeHead(200, {'content-type': 'text/html; charset=utf-8'}); res.end(fs.readFileSync(outFile)) })
+  site = http.createServer((req, res) => { const html = fs.readFileSync(outFile, 'utf8'); const hdr = {'content-type': 'text/html; charset=utf-8'}; if (!process.env.NO_CSP) hdr['content-security-policy'] = buildHeaders(html, {functionOrigin: `http://127.0.0.1:${origin}`, turnstile: true, allowLocalHttp: true}).csp; res.writeHead(200, hdr); res.end(html) })
   await new Promise(r => site.listen(0, '127.0.0.1', r))
   siteUrl = `http://127.0.0.1:${site.address().port}`
   const cfg = path.join(here, '.tmp-cfg.json'); outFile = path.join(here, '.tmp-site.html')
@@ -44,7 +45,7 @@ after(async () => { await browser?.close(); site?.close(); api?.close(); for (co
 
 async function page() {
   const p = await (await browser.newContext()).newPage()
-  const errors = []; p.on('pageerror', e => errors.push(String(e))); p.errors = errors
+  const errors = []; p.on('pageerror', e => errors.push(String(e))); p.on('console', m => { if (/Content Security Policy|Refused to (execute|load|connect|apply|frame)/i.test(m.text())) errors.push('CSP: ' + m.text().slice(0, 200)) }); p.errors = errors
   await p.goto(siteUrl); await p.waitForTimeout(1700) // the endpoint refuses submissions faster than a human could fill a form
   return p
 }
@@ -93,7 +94,7 @@ test('safari, cross-border, service and movers forms all reach the inbox with th
   ids.push([(await sv.locator('[data-psk-status]').textContent()).match(/ENQ-\d{4}-\d{6}/)[0], 'service'])
 
   await p.evaluate(() => { const i = [...document.querySelectorAll('#moving .fields input')]; i[0].value = 'Karen'; i[1].value = 'Kilimani'; i[2].value = '2027-02-01'; openMovingQuote() })
-  const mq = p.locator('#mqForm'); await mq.locator('input').nth(0).fill('Mover Mo'); await mq.locator('input').nth(1).fill('mo.test@example.invalid'); await mq.locator('input').nth(2).fill('+254711000000'); await mq.locator('button[type=submit]').click()
+  const mq = p.locator('#mqForm'); await mq.locator('input').nth(0).fill('Mover Mo'); await mq.locator('input').nth(1).fill('mo.test@example.invalid'); assert.equal(await mq.locator('input[type=checkbox]').count(), 0, 'no WhatsApp-updates tick-box on movers'); await mq.locator('input').nth(2).fill('+254711000000'); await mq.locator('button[type=submit]').click()
   await p.waitForFunction(() => /ENQ-/.test(document.getElementById('mqRef').textContent))
   ids.push([(await p.locator('#mqRef').textContent()).match(/ENQ-\d{4}-\d{6}/)[0], 'movers'])
   for (const [ref, kind] of ids) { assert.equal(row(ref).split('|')[0], kind); assert.equal(row(ref).split('|')[1], 'new') }
@@ -106,11 +107,11 @@ test('Safari Journey Builder (framed) submits and shows the real reference', {sk
   const fr = p.frameLocator('#pskSafariInner')
   await fr.locator('#journey [name=destination]').first().check(); await fr.locator('button[form=journey]').first().click()
   await fr.locator('#contact [name=name]').fill('Frame Fiona'); await fr.locator('#contact [name=email]').fill('fiona.test@example.invalid'); await fr.locator('#contact [name=phone]').fill('+254722000000')
-  await fr.locator('#contact input[type=checkbox]').nth(0).check(); await fr.locator('#contact input[type=checkbox]').nth(1).check()
+  assert.equal(await fr.locator('#contact input[type=checkbox]').count(), 1, 'only the contact-consent tick-box remains'); await fr.locator('#contact input[type=checkbox]').nth(0).check()
   await fr.locator('#contact .primary').click()
   await fr.locator('#doneRef').filter({hasText: 'ENQ-'}).waitFor()
   const ref = (await fr.locator('#doneRef').textContent()).match(/ENQ-\d{4}-\d{6}/)[0]
-  assert.match(row(ref), /^safari\|new\|true\|true$/)
+  assert.match(row(ref), /^safari\|new\|true\|false$/)
 })
 
 test('failure keeps the form filled and never claims success', {skip}, async () => {
@@ -149,4 +150,24 @@ test('checkout: only the request method shows and a reservation request is store
   assert.match(row(ref), /^car_rental\|new\|true\|false$/)
   assert.equal(psql(`select (payload ? 'vehicle')::text||(payload->>'payment_choice') from reservation_private.enquiries where reference='${ref}'`), 'truerequest')
   assert.deepEqual(p.errors, [])
+})
+
+test('direct WhatsApp contact links are untouched and no automated-updates wording remains', {skip}, async () => {
+  const p = await page(); const html = await p.content()
+  assert.ok(/wa\.me\/254741186538/.test(html), 'direct contact link kept')
+  assert.ok(html.includes('WhatsApp us'), 'WhatsApp us button kept')
+  assert.doesNotMatch(html, /updates (about this enquiry )?via WhatsApp/)
+  assert.equal(await p.locator('a[href*="wa.me"]').count() > 0, true)
+})
+
+test('the content security policy is really enforced: injected inline script and handlers do not run, foreign connections are refused', {skip: skip || (process.env.NO_CSP ? 'CSP disabled' : false)}, async () => {
+  const p = await page()
+  const r = await p.evaluate(async () => {
+    document.body.insertAdjacentHTML('beforeend', '<img src="x" onerror="window.__pwn=1">'); await new Promise(r => setTimeout(r, 300))
+    const s = document.createElement('script'); s.textContent = 'window.__pwn2=1'; document.body.appendChild(s)
+    let foreign = 'allowed'; try { await fetch('https://example.invalid/x', {mode: 'no-cors'}); } catch { foreign = 'refused' }
+    return {pwn: window.__pwn, pwn2: window.__pwn2, foreign}
+  })
+  assert.equal(r.pwn, undefined); assert.equal(r.pwn2, undefined); assert.equal(r.foreign, 'refused')
+  assert.ok(p.errors.some(e => e.startsWith('CSP:')), 'the browser reported the blocked attempts')
 })

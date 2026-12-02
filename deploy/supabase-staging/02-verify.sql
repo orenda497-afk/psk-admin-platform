@@ -1,0 +1,33 @@
+-- PSK website operations + enquiries: post-migration verification (read-only). Safe to run any time. Prints VERIFY OK, or raises with the first problem.
+do $$
+declare bad text; svc text[]:=array['customer_accept_quote','customer_quote_view','enquiry_rate_purge','enquiry_retention_purge','enquiry_submit','notification_claim','notification_complete','payment_record_event'];
+begin
+ if not exists(select 1 from pg_namespace where nspname='reservation_private') or not exists(select 1 from pg_namespace where nspname='digital_private') then raise exception 'VERIFY FAILED: schemas are not installed'; end if;
+ -- 1. nobody anonymous can run anything we created in public (the private schemas are closed by schema permission, checked in section 3)
+ select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  where n.nspname='public' and not exists(select 1 from pg_depend d where d.objid=p.oid and d.deptype='e') and p.prokind='f'
+    and (has_function_privilege('anon',p.oid,'execute') or exists(select 1 from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a where a.grantee=0 and a.privilege_type='EXECUTE'));
+ if bad is not null then raise exception 'VERIFY FAILED: anon can execute: %',bad; end if;
+ select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  where n.nspname in ('reservation_private','digital_private') and p.prokind='f' and has_function_privilege('authenticated',p.oid,'execute');
+ if bad is not null then raise exception 'VERIFY FAILED: signed-in users can execute private functions: %',bad; end if;
+ -- 2. server-only functions are not callable by signed-in users; everything else public.* is staff-checked inside and callable by authenticated only
+ select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  where n.nspname='public' and p.proname=any(svc) and has_function_privilege('authenticated',p.oid,'execute');
+ if bad is not null then raise exception 'VERIFY FAILED: server-only functions exposed to signed-in users: %',bad; end if;
+ select string_agg(p.proname,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname=any(svc) and not has_function_privilege('service_role',p.oid,'execute');
+ if bad is not null then raise exception 'VERIFY FAILED: service role cannot run: %',bad; end if;
+ -- 3. private schemas and tables are closed
+ if has_schema_privilege('anon','reservation_private','usage') or has_schema_privilege('authenticated','reservation_private','usage') or has_schema_privilege('anon','digital_private','usage') or has_schema_privilege('authenticated','digital_private','usage') then raise exception 'VERIFY FAILED: a private schema is open to API roles'; end if;
+ select string_agg(n.nspname||'.'||c.relname,', ') into bad from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('reservation_private','digital_private') and c.relkind='r' and not c.relrowsecurity;
+ if bad is not null then raise exception 'VERIFY FAILED: row level security is off on: %',bad; end if;
+ select string_agg(n.nspname||'.'||c.relname,', ') into bad from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('reservation_private','digital_private') and c.relkind in ('r','v','S') and (has_table_privilege('anon',c.oid,'select,insert,update,delete') or has_table_privilege('authenticated',c.oid,'select,insert,update,delete'));
+ if bad is not null then raise exception 'VERIFY FAILED: API roles hold table privileges on: %',bad; end if;
+ -- 4. launch settings: email on, WhatsApp off, no staff recipient or access invented
+ if (select enabled from reservation_private.notification_channels where channel='email') is not true then raise exception 'VERIFY FAILED: email channel is not enabled'; end if;
+ if (select enabled from reservation_private.notification_channels where channel='whatsapp') is not false then raise exception 'VERIFY FAILED: WhatsApp channel must be off'; end if;
+ -- 5. the legacy tables carry only the documented booking trigger
+ select string_agg(tg.tgname,', ') into bad from pg_trigger tg where tg.tgrelid in ('public.bookings'::regclass,'public.vehicles'::regclass) and not tg.tgisinternal and tg.tgname<>'reservation_sync_booking';
+ if bad is not null then raise exception 'VERIFY FAILED: unexpected trigger on legacy tables: %',bad; end if;
+end $$;
+select 'VERIFY OK' as result;

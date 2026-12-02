@@ -3,8 +3,8 @@
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 //   WORKER_SECRET        random string, 32+ characters; the caller must send it as "Authorization: Bearer <secret>"
 //   RESEND_API_KEY       the Resend API key (sending access only)
-//   EMAIL_FROM           for example "PSK Safaris <enquiries@psksafariskenya.com>" (the domain must be verified in Resend)
-//   EMAIL_REPLY_TO       optional
+//   EMAIL_FROM           proposed: "PSK Safaris & Car Rentals <enquiries@mail.psksafariskenya.com>" (the sending domain must be verified in Resend; address pending client confirmation)
+//   EMAIL_REPLY_TO       proposed: info@psksafaris.com (pending client confirmation)
 // WhatsApp has no sender yet (deferred): the channel is switched off in the database, so nothing is queued for it.
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'

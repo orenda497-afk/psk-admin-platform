@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useWebsiteAccess } from '../website/WebsiteOperations'
+import { useWebsiteAccess, websiteEnabled } from '../website/WebsiteOperations'
 import { useTechnicalAccess } from '../website/TechnicalConsole'
 import ProfilePanel from './ProfilePanel'
 import { useNavigate, useLocation } from 'react-router-dom'
@@ -193,7 +193,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
             <span>Home</span>
           </button>
 
-          {websiteAccess && <button className="w-full text-left px-3 py-2 text-white" onClick={()=>navigate('/website-operations')}>Website Operations</button>}
+          {(websiteAccess || websiteEnabled) && <button className="w-full text-left px-3 py-2 text-white" onClick={()=>navigate('/website-operations')}>Website Operations</button>}
           {technicalAccess && <button className="w-full text-left px-3 py-2 text-white" onClick={()=>navigate('/technical-console')}>Technical console</button>}
           {/* Categories */}
           {NAVIGATION_STRUCTURE.filter(c => c.id !== 'home' && !(c.id === 'finance' && ['manager','intern','social_media'].includes(userRole))).map(category => {

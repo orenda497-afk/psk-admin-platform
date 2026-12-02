@@ -16,6 +16,7 @@ alter table digital_private.audit_log enable row level security;
 revoke all on digital_private.audit_log from public,anon,authenticated;
 create function digital_private.audit_immutable() returns trigger language plpgsql set search_path=pg_catalog as $$
 begin raise exception 'Audit log is append-only'; end $$;
+revoke all on function digital_private.audit_immutable() from public,anon,authenticated;
 create trigger audit_no_change before update or delete on digital_private.audit_log for each row execute function digital_private.audit_immutable();
 create trigger audit_no_truncate before truncate on digital_private.audit_log for each statement execute function digital_private.audit_immutable();
 -- Callers pass counts and ids only, never names, addresses or amounts.

@@ -6,6 +6,7 @@ begin;
 alter table reservation_private.payments add column status_changed_at timestamptz not null default clock_timestamp();
 create function reservation_private.payments_touch_status() returns trigger language plpgsql set search_path=pg_catalog as $$
 begin if new.status is distinct from old.status then new.status_changed_at:=clock_timestamp(); end if; return new; end $$;
+revoke all on function reservation_private.payments_touch_status() from public,anon,authenticated;
 create trigger payments_status_changed before update of status on reservation_private.payments for each row execute function reservation_private.payments_touch_status();
 
 -- Request funnel for requests RECEIVED in the range (a cohort), so every step uses the same denominator.

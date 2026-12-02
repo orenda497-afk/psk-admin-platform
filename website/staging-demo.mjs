@@ -48,7 +48,7 @@ await p.locator('#quoteDialog').screenshot({path: path.join(out, '1-rental-confi
 p = await newPage(); await p.evaluate(() => window.safari())
 let fr = p.frameLocator('#pskSafariInner'); await fr.locator('#journey [name=destination]').first().check(); await fr.locator('button[form=journey]').click()
 await fr.locator('#contact [name=name]').fill('Brian Otieno (demo)'); await fr.locator('#contact [name=email]').fill('brian.demo@example.invalid'); await fr.locator('#contact [name=phone]').fill('+254722000111')
-await fr.locator('#contact input[type=checkbox]').nth(0).check(); await fr.locator('#contact input[type=checkbox]').nth(1).check(); await fr.locator('#contact .primary').click()
+await fr.locator('#contact input[type=checkbox]').nth(0).check(); await fr.locator('#contact .primary').click()
 await fr.locator('#doneRef').filter({hasText: 'ENQ-'}).waitFor(); refs.safari = (await fr.locator('#doneRef').textContent()).match(/ENQ-\d{4}-\d{6}/)[0]
 await p.screenshot({path: path.join(out, '2-safari-confirmation.png')})
 p = await newPage(); await p.evaluate(() => { const i = [...document.querySelectorAll('#moving .fields input')]; i[0].value = 'Eldoret'; i[1].value = 'Kisumu'; i[2].value = '2027-02-01'; openMovingQuote() })

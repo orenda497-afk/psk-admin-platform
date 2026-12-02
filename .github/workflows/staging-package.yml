@@ -1,0 +1,43 @@
+name: Staging migration package
+on:
+  push:
+    branches: [feature/reservation-engine]
+  pull_request:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Create Supabase-style roles
+        run: |
+          for r in anon authenticated service_role; do psql -v ON_ERROR_STOP=1 -d postgres -c "create role $r"; done
+      - name: Build package and self-test (apply, verify, rollback, re-apply)
+        run: bash deploy/supabase-staging/build.sh
+      - name: Committed package equals generated package
+        run: git diff --exit-code -- deploy/
+      - name: Retention and erasure SQL tests (full chain, fresh database)
+        run: |
+          S=reservation-engine/staging
+          psql -v ON_ERROR_STOP=1 -d postgres -c 'create database ret'
+          export PGDATABASE=ret
+          sed '/^create role /d' $S/digital-auth.fixture.sql | psql -q -v ON_ERROR_STOP=1 >/dev/null
+          sed '/^create role /d' $S/fixture.sql | psql -q -v ON_ERROR_STOP=1 >/dev/null
+          for f in allocation digital-auth quotations customer-lifecycle website-overview-metrics website-requests website-pricing website-quote-links website-payments website-booking-confirmation website-notifications website-enquiries website-reports website-technical website-enquiry-retention; do psql -q -v ON_ERROR_STOP=1 -f $S/$f.sql >/dev/null; done
+          psql -v ON_ERROR_STOP=1 -f $S/website-enquiry-retention.test.sql
+      - name: Website security headers and secret scan
+        run: |
+          node --check website/make-netlify.mjs && node --check website/scan-secrets.mjs

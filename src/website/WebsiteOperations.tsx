@@ -11,6 +11,7 @@ import ReportsTab from './ReportsTab'
 import TechnicalAccess from './TechnicalAccess'
 import PaymentsTab from './PaymentsTab'
 import EnquiriesTab from './EnquiriesTab'
+import MfaGate from './MfaGate'
 import {kes} from './money'
 import {Btn,Callout,Pill,labelStyle,metricStyle,pageStyle,panelStyle,statusTone,subtitleStyle,titleStyle} from './ui'
 export const websiteEnabled = import.meta.env.VITE_WEBSITE_OPERATIONS === 'true'
@@ -70,7 +71,7 @@ export default function WebsiteOperations(){
  const [message,setMessage]=useState('Loading website requests…')
  useEffect(()=>{if(!allowed){setRows([]);return}let alive=true;supabase.rpc('website_request_list').then(({data,error})=>{if(!alive)return;setRows(error?[]:data||[]);setMessage(error?'Website records unavailable. Contact technical support.':'')});return()=>{alive=false}},[allowed,tick])
  useEffect(()=>{if(!allowed){setMetrics([]);return}let alive=true;supabase.rpc('website_overview_metrics').then(({data,error})=>{if(!alive)return;setMetricsError(!!error);setMetrics(error?[]:data||[])});return()=>{alive=false}},[allowed,tick])
- if(!allowed)return <div className="p-8">Website Operations unavailable.</div>
+ if(!allowed)return <MfaGate/>
  return <section style={pageStyle}>
   <div style={titleStyle}>Website Operations</div>
   <div style={subtitleStyle}>Online reservation requests · staging</div>
