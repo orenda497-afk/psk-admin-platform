@@ -130,7 +130,7 @@ export default function LoginPage({ onLogin }: Props) {
 
   const inputStyle = {
     width:'100%', padding:'12px 14px', borderRadius:'10px', fontSize:'13px',
-    background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)',
+    background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)',
     color:'#1F3A32', outline:'none', fontFamily:'inherit',
   }
   const btnPrimary = {
@@ -154,7 +154,7 @@ export default function LoginPage({ onLogin }: Props) {
       <div style={{ position:'absolute', inset:0, backgroundImage:'url(/branding/registry-landrover-bg.jpg)', backgroundSize:'cover', backgroundPosition:'center', filter:'brightness(1.0) saturate(1.3) contrast(1.05)' }} />
       <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07),rgba(11,57,47,0.07))' }} />
 
-      <div style={{ position:'relative', zIndex:10, width:'100%', maxWidth:'420px', margin:'0 20px', background:'rgba(11,57,47,0.07)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'20px', backdropFilter:'blur(32px)', boxShadow:'0 32px 80px rgba(11,57,47,0.21)', padding:'40px 36px' }}>
+      <div style={{ position:'relative', zIndex:10, width:'100%', maxWidth:'420px', margin:'0 20px', background:'rgba(255,255,255,0.8)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'20px', backdropFilter:'blur(32px)', boxShadow:'0 32px 80px rgba(11,57,47,0.21)', padding:'40px 36px' }}>
 
         {/* Logo — always visible */}
         <div style={{ textAlign:'center', marginBottom:'28px' }}>

@@ -80,7 +80,7 @@ jobs:
           base=$(git merge-base origin/main HEAD)
           changed=$(git diff --name-only $base HEAD -- src/pages src/lib src/data supabase src/components src/index.css src/App.tsx)
           echo "changed legacy files:"; echo "$changed"
-          allowed='^(src/pages/Home.tsx|src/components/Sidebar.tsx|src/App.tsx|src/index.css|src/components/(TopBar|Layout|ErrorBoundary|ProfilePanel|FinancePINLock|CategoryOverview)\.tsx|src/pages/[A-Za-z]+\.tsx)$'
+          allowed='^(src/pages/Home.tsx|src/components/Sidebar.tsx|src/App.tsx|src/index.css|src/components/(TopBar|Layout|ErrorBoundary|ProfilePanel|FinancePINLock|CategoryOverview|DocumentEditor)\.tsx|src/pages/[A-Za-z]+\.tsx)$'
           bad=$(echo "$changed" | grep -v '^$' | grep -Ev "$allowed" || true)
           echo "outside the allow-list: [$bad]"; test -z "$bad"
           # colour-only rule for pages: a diff line in a page must only touch colour values

@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 const MASTER_KEY = 'PSK-KEVIN-2026-SUPER'
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   lbl: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -109,12 +109,12 @@ export default function SuperAdmin() {
 
   const inp = (val: any, set: any, type='text', placeholder='') => (
     <input type={type} value={val} placeholder={placeholder} onChange={e=>set(e.target.value)}
-      style={{ width:'100%', padding:'9px 12px', borderRadius:'8px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
+      style={{ width:'100%', padding:'9px 12px', borderRadius:'8px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
   )
 
   const sel = (val: any, set: any) => (
     <select value={val} onChange={e=>set(e.target.value)}
-      style={{ width:'100%', padding:'9px 12px', borderRadius:'8px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+      style={{ width:'100%', padding:'9px 12px', borderRadius:'8px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
       <option value="owner">Owner (full access)</option>
       <option value="finance">Finance Manager</option>
       <option value="manager">Branch Manager</option>
@@ -138,7 +138,7 @@ export default function SuperAdmin() {
           type="password" value={key} placeholder="Enter master key"
           onChange={e=>setKey(e.target.value)}
           onKeyDown={e=>e.key==='Enter'&&unlock()}
-          style={{ width:'100%', padding:'12px 14px', borderRadius:'10px', fontSize:'13px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', marginBottom:'12px', textAlign:'center', letterSpacing:'4px' }}
+          style={{ width:'100%', padding:'12px 14px', borderRadius:'10px', fontSize:'13px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', marginBottom:'12px', textAlign:'center', letterSpacing:'4px' }}
         />
         {error && <div style={{ fontSize:'11px', color:'#9B2C2C', marginBottom:'12px' }}>{error}</div>}
         <button onClick={unlock} style={{ width:'100%', padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.38)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>Unlock</button>
@@ -160,7 +160,7 @@ export default function SuperAdmin() {
         </div>
         <div style={{ display:'flex', gap:'8px', alignItems:'center' }}>
           {saved && <span style={{ fontSize:'12px', color:'#166534', fontWeight:600 }}>{saved}</span>}
-          <button onClick={()=>window.open('/','_blank')} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>↗ Open platform</button>
+          <button onClick={()=>window.open('/','_blank')} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>↗ Open platform</button>
         </div>
       </div>
 
@@ -194,7 +194,7 @@ export default function SuperAdmin() {
                     </div>
                     <div style={{ display:'flex', gap:'8px' }}>
                       <button onClick={saveEdit} style={{ padding:'8px 18px', borderRadius:'8px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(129,199,132,0.16),rgba(45,95,63,0.09))', border:'1px solid rgba(129,199,132,0.30)', color:'#166534', cursor:'pointer', fontFamily:'inherit' }}>Save changes</button>
-                      <button onClick={()=>setEditing(null)} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                      <button onClick={()=>setEditing(null)} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
                     </div>
                   </div>
                 ) : (
@@ -244,7 +244,7 @@ export default function SuperAdmin() {
               </div>
               <div style={{ display:'flex', gap:'8px' }}>
                 <button onClick={addUser} style={{ padding:'8px 18px', borderRadius:'8px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>Add user</button>
-                <button onClick={()=>setNewUser(false)} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                <button onClick={()=>setNewUser(false)} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
               </div>
             </div>
           )}
@@ -260,7 +260,7 @@ export default function SuperAdmin() {
               { role:'owner', name:'Ken Mulanya', digits:4 },
               { role:'finance', name:'Miriam Wanjiku', digits:6 },
             ].map((u,i)=>(
-              <div key={i} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px', background:'rgba(11,57,47,0.07)', borderRadius:'10px', marginBottom:'10px', border:'1px solid rgba(11,57,47,0.14)' }}>
+              <div key={i} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px', background:'rgba(255,255,255,0.8)', borderRadius:'10px', marginBottom:'10px', border:'1px solid rgba(11,57,47,0.14)' }}>
                 <div>
                   <div style={{ fontSize:'13px', fontWeight:700, color:'#1F3A32', marginBottom:'3px' }}>{u.name}</div>
                   <div style={{ fontSize:'11px', color:'#66766E' }}>{u.digits}-digit PIN · stored hashed, cannot be displayed</div>

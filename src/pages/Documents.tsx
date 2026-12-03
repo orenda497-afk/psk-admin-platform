@@ -37,7 +37,7 @@ interface PSKDocument {
 }
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -229,7 +229,7 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
   const inp = (key: string, type = 'text', placeholder = '') => (
     <input type={type} placeholder={placeholder} value={(form as any)[key]}
       onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
+      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
   )
 
   // ── PSK DOCUMENT PREVIEW (Concept B Warm Safari) ──────────────────────────
@@ -354,7 +354,7 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
               {doc.status === 'draft' && <button onClick={async()=>{ await updateStatus(doc.id,'sent'); setPreviewDoc({...doc,status:'sent'}) }} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'#1E4E79', cursor:'pointer', fontFamily:'inherit' }}>📤 Mark as Sent</button>}
               {doc.doc_type === 'invoice' && doc.status !== 'paid' && <button onClick={async()=>{ await updateStatus(doc.id,'paid'); setPreviewDoc({...doc,status:'paid'}) }} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(129,199,132,0.12)', border:'1px solid rgba(129,199,132,0.30)', color:'#166534', cursor:'pointer', fontFamily:'inherit' }}>✓ Mark Paid</button>}
             </div>
-            <button onClick={() => setPreviewDoc(null)} style={{ padding:'8px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>✕ Close</button>
+            <button onClick={() => setPreviewDoc(null)} style={{ padding:'8px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>✕ Close</button>
           </div>
 
           {/* ── THE DOCUMENT ── */}
@@ -672,8 +672,8 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
       {/* NEW DOCUMENT MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.70)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'660px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.24)' }}>
-            <div style={{ padding:'22px 28px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(11,57,47,0.07)', zIndex:1 }}>
+          <div style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'660px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.24)' }}>
+            <div style={{ padding:'22px 28px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(255,255,255,0.8)', zIndex:1 }}>
               <div>
                 <div style={{ fontSize:'16px', fontWeight:700, color:'#1F3A32' }}>New {DOC_CONFIG[form.doc_type].label}</div>
                 <div style={{ fontSize:'11px', color:'#66766E', marginTop:'2px' }}>Total: KES {total.toLocaleString()}</div>
@@ -689,13 +689,13 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
                     }}>{cfg.label}</button>
                   ))}
                 </div>
-                <button onClick={() => setShowAdd(false)} style={{ width:'30px', height:'30px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit', fontSize:'16px' }}>✕</button>
+                <button onClick={() => setShowAdd(false)} style={{ width:'30px', height:'30px', borderRadius:'8px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit', fontSize:'16px' }}>✕</button>
               </div>
             </div>
 
             <div style={{ padding:'24px 28px' }}>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
-                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
+                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
                 {fld('Issue date', inp('issue_date','date'))}
                 {form.doc_type === 'invoice' && fld('Due date', inp('due_date','date'))}
                 {form.doc_type === 'quotation' && fld('Valid until', inp('valid_until','date'))}
@@ -703,7 +703,7 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
 
               <div style={{ ...gl.label, margin:'8px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Client</div>
               {fld('Select existing client',
-                <select value={form.client_id} onChange={e=>onClientSelect(e.target.value)} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                <select value={form.client_id} onChange={e=>onClientSelect(e.target.value)} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                   <option value="">Select client or fill manually...</option>
                   {clients.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
@@ -725,7 +725,7 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
                   <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                     {fld('Received From *', inp('rec_received_from','text','Full name of payer'), true)}
                     {fld('Amount in Words *', inp('rec_amount_words','text','e.g. Four thousand shillings only'), true)}
-                    {fld('Vehicle Model', <select value={(form as any).rec_vehicle_model} onChange={e=>setForm(f=>({...f,rec_vehicle_model:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                    {fld('Vehicle Model', <select value={(form as any).rec_vehicle_model} onChange={e=>setForm(f=>({...f,rec_vehicle_model:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                       <option value="">Select model...</option>
                       <option>Toyota Fielder</option>
                       <option>Toyota Prado</option>
@@ -740,7 +740,7 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
                       <option>Other</option>
                     </select>)}
                     {fld('Plate Number', inp('rec_vehicle_plate','text','e.g. KCX 493X'))}
-                    {fld('Payment Method', <select value={(form as any).rec_payment_method} onChange={e=>setForm(f=>({...f,rec_payment_method:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                    {fld('Payment Method', <select value={(form as any).rec_payment_method} onChange={e=>setForm(f=>({...f,rec_payment_method:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                       <option>M-Pesa</option>
                       <option>Cash</option>
                       <option>Bank Transfer</option>
@@ -759,7 +759,7 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
                   <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)', color:'#8A5200', fontSize:'11px' }}>Trip Details</div>
                   <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                     {fld('Purpose of Trip', inp('trip_purpose','text','e.g. Corporate staff transfers'))}
-                    {fld('Vehicle Type', <select value={(form as any).trip_vehicle_type} onChange={e=>setForm(f=>({...f,trip_vehicle_type:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                    {fld('Vehicle Type', <select value={(form as any).trip_vehicle_type} onChange={e=>setForm(f=>({...f,trip_vehicle_type:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                       <option value="">Select vehicle type...</option>
                       <option>Saloon — Chauffeured</option>
                       <option>Saloon — Self Drive</option>
@@ -783,7 +783,7 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
                     {fld('Number of Days', inp('trip_days','text','e.g. 3 Days'))}
                     {fld('Number of Passengers', inp('trip_passengers','text','e.g. 4 Passengers'))}
                   </div>
-                  {fld('Special Instructions (optional)', <textarea value={(form as any).trip_instructions} onChange={e=>setForm(f=>({...f,trip_instructions:e.target.value}))} placeholder="e.g. Driver to pick up at hotel. Fuel and accommodation for driver included." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'64px', resize:'none' }} />)}
+                  {fld('Special Instructions (optional)', <textarea value={(form as any).trip_instructions} onChange={e=>setForm(f=>({...f,trip_instructions:e.target.value}))} placeholder="e.g. Driver to pick up at hotel. Fuel and accommodation for driver included." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'64px', resize:'none' }} />)}
                 </>
               )}
 
@@ -802,13 +802,13 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
                   {form.line_items.map((item, idx) => (
                     <tr key={idx}>
                       <td style={{ padding:'4px 8px 4px 0' }}>
-                        <input value={item.description} onChange={e=>updateItem(idx,'description',e.target.value)} placeholder="e.g. Prado hire — Chauffeur — 2 days" style={{ width:'100%', padding:'8px 10px', borderRadius:'7px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
+                        <input value={item.description} onChange={e=>updateItem(idx,'description',e.target.value)} placeholder="e.g. Prado hire — Chauffeur — 2 days" style={{ width:'100%', padding:'8px 10px', borderRadius:'7px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
                       </td>
                       <td style={{ padding:'4px 6px', width:'60px' }}>
-                        <input type="number" value={item.qty} onChange={e=>updateItem(idx,'qty',e.target.value)} style={{ width:'100%', padding:'8px 6px', borderRadius:'7px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', textAlign:'center' }} />
+                        <input type="number" value={item.qty} onChange={e=>updateItem(idx,'qty',e.target.value)} style={{ width:'100%', padding:'8px 6px', borderRadius:'7px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', textAlign:'center' }} />
                       </td>
                       <td style={{ padding:'4px 6px', width:'130px' }}>
-                        <input type="number" value={item.unitPrice} onChange={e=>updateItem(idx,'unitPrice',e.target.value)} style={{ width:'100%', padding:'8px 8px', borderRadius:'7px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', textAlign:'right' }} />
+                        <input type="number" value={item.unitPrice} onChange={e=>updateItem(idx,'unitPrice',e.target.value)} style={{ width:'100%', padding:'8px 8px', borderRadius:'7px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', textAlign:'right' }} />
                       </td>
                       <td style={{ padding:'4px 6px', width:'110px', textAlign:'right', fontSize:'13px', fontWeight:700, color:'#8A5200' }}>
                         {(item.qty * item.unitPrice).toLocaleString()}
@@ -822,19 +822,19 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
                   ))}
                 </tbody>
               </table>
-              <button onClick={()=>setForm(f=>({...f,line_items:[...f.line_items,emptyItem()]}))} style={{ padding:'6px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px dashed rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit', marginBottom:'16px' }}>+ Add line item</button>
+              <button onClick={()=>setForm(f=>({...f,line_items:[...f.line_items,emptyItem()]}))} style={{ padding:'6px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px dashed rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit', marginBottom:'16px' }}>+ Add line item</button>
 
               {/* Totals */}
               <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:'16px' }}>
                 <div style={{ minWidth:'240px' }}>
-                  <div style={{ display:'flex', justifyContent:'space-between', padding:'6px 12px', background:'rgba(11,57,47,0.07)', borderRadius:'6px 6px 0 0', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
+                  <div style={{ display:'flex', justifyContent:'space-between', padding:'6px 12px', background:'rgba(255,255,255,0.8)', borderRadius:'6px 6px 0 0', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
                     <span style={{ fontSize:'11px', color:'#66766E' }}>Subtotal</span>
                     <span style={{ fontSize:'12px', fontWeight:600, color:'#4A5D55' }}>KES {subtotal.toLocaleString()}</span>
                   </div>
-                  <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 12px', background:'rgba(11,57,47,0.07)', borderBottom:'1px solid rgba(11,57,47,0.14)', gap:'8px' }}>
+                  <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 12px', background:'rgba(255,255,255,0.8)', borderBottom:'1px solid rgba(11,57,47,0.14)', gap:'8px' }}>
                     <span style={{ fontSize:'11px', color:'#66766E' }}>VAT</span>
                     <div style={{ display:'flex', alignItems:'center', gap:'6px' }}>
-                      <select value={form.vat_rate} onChange={e=>setForm(f=>({...f,vat_rate:Number(e.target.value)}))} style={{ padding:'4px 8px', borderRadius:'6px', fontSize:'11px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                      <select value={form.vat_rate} onChange={e=>setForm(f=>({...f,vat_rate:Number(e.target.value)}))} style={{ padding:'4px 8px', borderRadius:'6px', fontSize:'11px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                         <option value={0}>0% (no VAT)</option>
                         <option value={16}>16%</option>
                       </select>
@@ -849,11 +849,11 @@ export default function Documents({ defaultTab }: { defaultTab?: string }) {
               </div>
 
               {fld('Notes / payment instructions',
-                <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Payment due within 7 days. M-Pesa: +254 751 855 180..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'64px', resize:'none' }} />
+                <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Payment due within 7 days. M-Pesa: +254 751 855 180..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'64px', resize:'none' }} />
               )}
 
               <div style={{ display:'flex', gap:'12px', marginTop:'20px' }}>
-                <button onClick={() => setShowAdd(false)} style={{ flex:1, padding:'13px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                <button onClick={() => setShowAdd(false)} style={{ flex:1, padding:'13px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
                 <button onClick={saveDoc} disabled={saving} style={{ flex:2, padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'#8A5200', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>
                   {saving ? 'Saving...' : `Create ${DOC_CONFIG[form.doc_type].label}`}
                 </button>

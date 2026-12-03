@@ -175,7 +175,7 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
               disabled={!!lockedUntil}
               className="py-3 rounded-lg font-semibold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
               style={{
-                background: 'rgba(11,57,47,0.07)',
+                background:'rgba(255,255,255,0.8)',
                 border: '1px solid rgba(11,57,47,0.14)',
                 color:'#1F3A32',
               }}
@@ -193,7 +193,7 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
             disabled={!!lockedUntil}
             className="py-3 rounded-lg font-semibold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
             style={{
-              background: 'rgba(11,57,47,0.07)',
+              background:'rgba(255,255,255,0.8)',
               border: '1px solid rgba(11,57,47,0.14)',
               color:'#1F3A32',
             }}
@@ -205,7 +205,7 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
             disabled={!!lockedUntil}
             className="py-3 rounded-lg font-semibold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
             style={{
-              background: 'rgba(11,57,47,0.07)',
+              background:'rgba(255,255,255,0.8)',
               border: '1px solid rgba(11,57,47,0.14)',
               color:'#1F3A32',
             }}

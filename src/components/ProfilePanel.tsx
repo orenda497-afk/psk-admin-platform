@@ -177,7 +177,7 @@ export default function ProfilePanel({
   // Shared input style
   const inpStyle: React.CSSProperties = {
     width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'13px',
-    background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)',
+    background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)',
     color:'#1F3A32', outline:'none', fontFamily:'inherit',
     marginBottom:'10px', boxSizing:'border-box',
   }
@@ -218,7 +218,7 @@ export default function ProfilePanel({
         background:'rgba(0,0,0,0.45)', backdropFilter:'blur(2px)' }} />
 
       <div style={{ position:'fixed', top:0, left:0, bottom:0, width:'310px', zIndex:201,
-        background:'rgba(11,57,47,0.07)', borderRight:'1.5px solid rgba(242,154,19,0.15)',
+        background:'rgba(255,255,255,0.8)', borderRight:'1.5px solid rgba(242,154,19,0.15)',
         boxShadow:'6px 0 40px rgba(11,57,47,0.21)', display:'flex', flexDirection:'column',
         backdropFilter:'blur(24px)', overflowY:'auto' }}>
 
@@ -267,7 +267,7 @@ export default function ProfilePanel({
                   {ROLE_LABEL[userRole] || userRole}
                 </span>
                 <span style={{ fontSize:'10px', fontWeight:600, padding:'2px 8px', borderRadius:'20px',
-                  background:'rgba(11,57,47,0.07)', color:'#66766E',
+                  background:'rgba(255,255,255,0.8)', color:'#66766E',
                   border:'1px solid rgba(11,57,47,0.14)', textTransform:'capitalize' }}>
                   📍 {userBranch}
                 </span>
@@ -278,7 +278,7 @@ export default function ProfilePanel({
           {/* Avatar picker */}
           {showAvatarPicker && (
             <div style={{ marginTop:'14px', padding:'14px', borderRadius:'12px',
-              background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)' }}>
+              background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)' }}>
               <div style={{ fontSize:'11px', color:'#66766E', marginBottom:'10px',
                 fontWeight:600, textTransform:'uppercase', letterSpacing:'0.5px' }}>Choose avatar</div>
               <div style={{ display:'grid', gridTemplateColumns:'repeat(5,1fr)', gap:'8px', marginBottom:'10px' }}>
@@ -295,7 +295,7 @@ export default function ProfilePanel({
                 onChange={e => e.target.files?.[0] && handlePhoto(e.target.files[0])} />
               <button onClick={()=>fileRef.current?.click()}
                 style={{ width:'100%', padding:'8px', borderRadius:'8px', fontSize:'12px',
-                  fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)',
+                  fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)',
                   color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>
                 📷 Upload a photo instead
               </button>
@@ -346,7 +346,7 @@ export default function ProfilePanel({
                       placeholder="e.g. Platform Developer"
                       autoFocus
                       style={{ width:'100%', padding:'9px 12px', borderRadius:'9px', fontSize:'13px',
-                        background:'rgba(11,57,47,0.07)', border:'1px solid rgba(242,154,19,0.40)',
+                        background:'rgba(255,255,255,0.8)', border:'1px solid rgba(242,154,19,0.40)',
                         color:'#1F3A32', outline:'none', fontFamily:'inherit',
                         boxSizing:'border-box', marginBottom:'8px' }} />
                     <div style={{ display:'flex', gap:'8px' }}>
@@ -367,7 +367,7 @@ export default function ProfilePanel({
                 ) : (
                   <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between',
                     padding:'9px 12px', borderRadius:'9px',
-                    background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)' }}>
+                    background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)' }}>
                     <span style={{ fontSize:'13px', color:'#1F3A32' }}>
                       {titleVal || <span style={{ color:'#66766E' }}>Not set</span>}
                     </span>
@@ -379,7 +379,7 @@ export default function ProfilePanel({
                 )}
               </div>
 
-              <div style={{ padding:'12px', borderRadius:'10px', background:'rgba(11,57,47,0.07)',
+              <div style={{ padding:'12px', borderRadius:'10px', background:'rgba(255,255,255,0.8)',
                 border:'1px solid rgba(11,57,47,0.14)', fontSize:'11px',
                 color:'#66766E', lineHeight:'1.6' }}>
                 To change your name, role or branch contact Kevin.

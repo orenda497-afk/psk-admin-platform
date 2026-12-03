@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   lbl: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -135,7 +135,7 @@ export default function Settings() {
                   <div style={{ fontSize:'14px', fontWeight:700, color:'#1F3A32' }}>{r.name}</div>
                   <div style={{ fontSize:'11px', color:r.c, marginTop:'2px' }}>{r.title}</div>
                 </div>
-                <span style={{ fontSize:'10px', fontWeight:600, padding:'4px 10px', borderRadius:'20px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', alignSelf:'flex-start' }}>{r.pin}</span>
+                <span style={{ fontSize:'10px', fontWeight:600, padding:'4px 10px', borderRadius:'20px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', alignSelf:'flex-start' }}>{r.pin}</span>
               </div>
               <div style={{ fontSize:'12px', color:'#4A5D55', lineHeight:'1.6' }}>{r.access}</div>
             </div>

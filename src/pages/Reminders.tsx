@@ -18,7 +18,7 @@ interface Reminder {
 }
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -243,11 +243,11 @@ export default function Reminders() {
           </div>
         </div>
         <div style={{ display:'flex', gap:'8px', flexWrap:'wrap' }}>
-          <button onClick={() => setShowResolved(!showResolved)} style={{ padding:'6px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E' }}>
+          <button onClick={() => setShowResolved(!showResolved)} style={{ padding:'6px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E' }}>
             {showResolved ? 'Show pending' : 'Show resolved'}
           </button>
           {reminders.length > 0 && !showResolved && <button onClick={resolveAll} style={{ padding:'6px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(129,199,132,0.08)', border:'1px solid rgba(129,199,132,0.22)', color:'#166534' }}>✓ Resolve all</button>}
-          <button onClick={() => load()} style={{ padding:'6px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E' }}>🔄 Refresh</button>
+          <button onClick={() => load()} style={{ padding:'6px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E' }}>🔄 Refresh</button>
           <button onClick={() => { setEditRId(null); setShowAdd(true) }} style={{ padding:'6px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>+ Add reminder</button>
         </div>
       </div>
@@ -316,7 +316,7 @@ export default function Reminders() {
                 {((r as any).car_plate || (r as any).company_name || (r as any).car_type) && (
                   <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', marginTop:'5px' }}>
                     {(r as any).car_plate && <span style={{ fontSize:'10px', fontWeight:700, padding:'2px 8px', borderRadius:'6px', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.22)', color:'#8A5200' }}>{(r as any).car_plate}</span>}
-                    {(r as any).car_type && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(11,57,47,0.07)', color:'#4A5D55' }}>{(r as any).car_type}</span>}
+                    {(r as any).car_type && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(255,255,255,0.8)', color:'#4A5D55' }}>{(r as any).car_type}</span>}
                     {(r as any).company_name && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(100,181,246,0.08)', color:'#1E4E79' }}>{(r as any).company_name}</span>}
                     {(r as any).pickup_time && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(129,199,132,0.08)', color:'#166534' }}>🕐 Pick: {(r as any).pickup_time}</span>}
                     {(r as any).drop_off_time && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(242,154,19,0.08)', color:'#8A5200' }}>🕐 Drop: {(r as any).drop_off_time}</span>}
@@ -326,7 +326,7 @@ export default function Reminders() {
               </div>
               <div style={{ display:'flex', gap:'8px', flexShrink:0 }}>
                 {r.entity_type && (
-                  <button onClick={() => navigateTo(r)} style={{ padding:'6px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>View →</button>
+                  <button onClick={() => navigateTo(r)} style={{ padding:'6px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>View →</button>
                 )}
                 {!showResolved && (<>
                   <button onClick={() => resolve(r.id)} style={{ padding:'6px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(129,199,132,0.10)', border:'1px solid rgba(129,199,132,0.28)', color:'#166534' }}>✓ Resolve</button>
@@ -344,10 +344,10 @@ export default function Reminders() {
       {/* ADD MANUAL REMINDER MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'480px', boxShadow:'0 24px 80px rgba(11,57,47,0.23)', padding:'24px 28px' }}>
+          <div style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'480px', boxShadow:'0 24px 80px rgba(11,57,47,0.23)', padding:'24px 28px' }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'20px' }}>
               <div style={{ fontSize:'15px', fontWeight:700, color:'#1F3A32' }}>{editRId ? 'Edit Reminder' : 'Add Reminder'}</div>
-              <button onClick={() => { setShowAdd(false); setEditRId(null) }} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
+              <button onClick={() => { setShowAdd(false); setEditRId(null) }} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
             </div>
 
             {/* Priority */}
@@ -367,13 +367,13 @@ export default function Reminders() {
             {/* Title */}
             <div style={{ marginBottom:'13px' }}>
               <div style={{ ...gl.label, marginBottom:'6px' }}>Reminder *</div>
-              <input value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} placeholder="e.g. Call Equity Bank about LPO renewal" style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
+              <input value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} placeholder="e.g. Call Equity Bank about LPO renewal" style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
             </div>
 
             {/* Detail */}
             <div style={{ marginBottom:'13px' }}>
               <div style={{ ...gl.label, marginBottom:'6px' }}>Details (optional)</div>
-              <textarea value={form.detail} onChange={e=>setForm(f=>({...f,detail:e.target.value}))} placeholder="Additional notes..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'64px', resize:'none' }} />
+              <textarea value={form.detail} onChange={e=>setForm(f=>({...f,detail:e.target.value}))} placeholder="Additional notes..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'64px', resize:'none' }} />
             </div>
 
             {/* Trip/Booking details */}
@@ -390,7 +390,7 @@ export default function Reminders() {
                 <div key={key}>
                   <div style={{ ...gl.label, marginBottom:'5px' }}>{label}</div>
                   <input type={type} value={(form as any)[key]} onChange={e=>setForm((f:any)=>({...f,[key]:e.target.value}))} placeholder={ph}
-                    style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' as any }} />
+                    style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' as any }} />
                 </div>
               ))}
             </div>
@@ -398,7 +398,7 @@ export default function Reminders() {
               <div>
                 <div style={{ ...gl.label, marginBottom:'5px' }}>Car Type</div>
                 <select value={form.car_type} onChange={e=>setForm(f=>({...f,car_type:e.target.value}))}
-                  style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                  style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                   <option value="">Select...</option>
                   <option>Saloon</option>
                   <option>SUV</option>
@@ -414,12 +414,12 @@ export default function Reminders() {
               <div>
                 <div style={{ ...gl.label, marginBottom:'5px' }}>Start Location</div>
                 <input value={form.start_location} onChange={e=>setForm(f=>({...f,start_location:e.target.value}))} placeholder="e.g. PSK Office"
-                  style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' as any }} />
+                  style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' as any }} />
               </div>
               <div>
                 <div style={{ ...gl.label, marginBottom:'5px' }}>Drop Location</div>
                 <input value={form.drop_location} onChange={e=>setForm(f=>({...f,drop_location:e.target.value}))} placeholder="e.g. Nakuru"
-                  style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' as any }} />
+                  style={{ width:'100%', padding:'9px 11px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' as any }} />
               </div>
             </div>
 
@@ -427,7 +427,7 @@ export default function Reminders() {
               <div>
                 <div style={{ ...gl.label, marginBottom:'6px' }}>Priority</div>
                 <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))}
-                  style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                  style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                   <option value="eldoret">Eldoret HQ</option>
                   <option value="kisumu">Kisumu Branch</option>
                   <option value="">Both branches</option>
@@ -436,7 +436,7 @@ export default function Reminders() {
               <div>
                 <div style={{ ...gl.label, marginBottom:'6px' }}>Branch</div>
                 <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))}
-                  style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                  style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                   <option value="eldoret">Eldoret HQ</option>
                   <option value="kisumu">Kisumu Branch</option>
                   <option value="">Both branches</option>
@@ -445,7 +445,7 @@ export default function Reminders() {
             </div>
 
             <div style={{ display:'flex', gap:'10px' }}>
-              <button onClick={() => { setShowAdd(false); setEditRId(null) }} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+              <button onClick={() => { setShowAdd(false); setEditRId(null) }} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
               <button onClick={saveManual} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.38)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>{editRId ? 'Save Changes' : 'Save Reminder'}</button>
             </div>
           </div>

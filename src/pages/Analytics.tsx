@@ -4,11 +4,11 @@ import { supabase } from '../lib/supabase'
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts'
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
-const TIP = { contentStyle:{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', fontSize:'11px' }, labelStyle:{ color:'#1F3A32' }, itemStyle:{ color:'#4A5D55' } }
+const TIP = { contentStyle:{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', fontSize:'11px' }, labelStyle:{ color:'#1F3A32' }, itemStyle:{ color:'#4A5D55' } }
 
 export default function Analytics() {
   const navigate = useNavigate()
@@ -218,7 +218,7 @@ export default function Analytics() {
                         <span style={{fontSize:'11px',color:'#4A5D55'}}>{c.name}</span>
                         <span style={{fontSize:'11px',fontWeight:600,color:'#8A5200'}}>KES {c.value.toLocaleString()}</span>
                       </div>
-                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(11,57,47,0.07)'}}>
+                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(255,255,255,0.8)'}}>
                         <div style={{height:'100%',borderRadius:'2px',background:`rgba(255,183,77,${0.4+pct/200})`,width:`${pct}%`,transition:'width 0.5s'}} />
                       </div>
                     </div>
@@ -241,7 +241,7 @@ export default function Analytics() {
                         <span style={{fontSize:'11px',color:'#4A5D55'}}>{c.name}</span>
                         <span style={{fontSize:'11px',fontWeight:600,color:'#8A5200'}}>{c.value} ({pct}%)</span>
                       </div>
-                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(11,57,47,0.07)'}}>
+                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(255,255,255,0.8)'}}>
                         <div style={{height:'100%',borderRadius:'2px',background:PIE_COLORS[i],width:`${pct}%`,transition:'width 0.5s'}} />
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export default function Analytics() {
                         <td style={{padding:'11px 12px',textAlign:'right',fontSize:'12px',color:'#8A5200'}}>{v.services}</td>
                         <td style={{padding:'11px 12px'}}>
                           <div style={{display:'flex',alignItems:'center',gap:'8px',justifyContent:'flex-end'}}>
-                            <div style={{width:'80px',height:'4px',borderRadius:'2px',background:'rgba(11,57,47,0.07)'}}>
+                            <div style={{width:'80px',height:'4px',borderRadius:'2px',background:'rgba(255,255,255,0.8)'}}>
                               <div style={{height:'100%',borderRadius:'2px',background:'rgba(129,199,132,0.70)',width:`${bar}%`}} />
                             </div>
                             <span style={{fontSize:'10px',color:'#66766E',width:'28px',textAlign:'right'}}>{bar}%</span>

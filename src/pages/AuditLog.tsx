@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -107,7 +107,7 @@ export default function AuditLog() {
         ) : (
           <div style={{ display:'flex', flexDirection:'column', gap:'6px' }}>
             {liveActivity.slice(0,15).map((a,i)=>(
-              <div key={i} style={{ display:'flex', alignItems:'center', gap:'12px', padding:'10px 14px', background:'rgba(11,57,47,0.07)', borderRadius:'9px', borderLeft:`3px solid ${a.color}` }}>
+              <div key={i} style={{ display:'flex', alignItems:'center', gap:'12px', padding:'10px 14px', background:'rgba(255,255,255,0.8)', borderRadius:'9px', borderLeft:`3px solid ${a.color}` }}>
                 <span style={{ fontSize:'16px', flexShrink:0 }}>{a.icon}</span>
                 <div style={{ flex:1, minWidth:0 }}>
                   <div style={{ fontSize:'12px', fontWeight:600, color:'#1F3A32' }}>{a.action}</div>
@@ -129,8 +129,8 @@ export default function AuditLog() {
           <span style={{ fontSize:'10px', fontWeight:400, color:'#66766E', marginLeft:'8px' }}>Stores in audit_log table — run SQL below to enable</span>
         </div>
         <div style={{ display:'flex', gap:'8px' }}>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search action, ref, user..." style={{ padding:'7px 12px', borderRadius:'9px', fontSize:'11px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'200px' }} />
-          <button onClick={loadAudit} style={{ padding:'7px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>🔄 Refresh</button>
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search action, ref, user..." style={{ padding:'7px 12px', borderRadius:'9px', fontSize:'11px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'200px' }} />
+          <button onClick={loadAudit} style={{ padding:'7px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>🔄 Refresh</button>
         </div>
       </div>
 

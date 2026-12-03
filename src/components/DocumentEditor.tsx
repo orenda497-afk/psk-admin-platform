@@ -143,7 +143,7 @@ export default function DocumentEditor({ fileUrl, fileName = 'document', onSave,
     document.body.appendChild(a); a.click(); document.body.removeChild(a)
   }
 
-  const btn: React.CSSProperties = { padding:'9px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', border:'1px solid rgba(11,57,47,0.14)', background:'rgba(11,57,47,0.07)', color:'#4A5D55' }
+  const btn: React.CSSProperties = { padding:'9px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', border:'1px solid rgba(11,57,47,0.14)', background:'rgba(255,255,255,0.8)', color:'#4A5D55' }
   const btnGold: React.CSSProperties = { ...btn, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'#8A5200', fontWeight:700 }
 
   return (
@@ -152,7 +152,7 @@ export default function DocumentEditor({ fileUrl, fileName = 'document', onSave,
 
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'18px 22px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
           <div style={{ fontSize:'14px', fontWeight:700, color:'#1F3A32' }}>{pdf ? '📄 Document' : '🖼️ Edit Image'}</div>
-          <button onClick={onClose} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer' }}>✕</button>
+          <button onClick={onClose} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer' }}>✕</button>
         </div>
 
         <div style={{ padding:'20px 22px' }}>
@@ -192,7 +192,7 @@ export default function DocumentEditor({ fileUrl, fileName = 'document', onSave,
             <div style={{ fontSize:'12px', color:'#9B2C2C', marginTop:'14px', padding:'10px 13px', background:'rgba(231,76,60,0.10)', borderRadius:'8px', lineHeight:1.5 }}>
               {error}
               <div style={{ marginTop:'8px' }}>
-                <button onClick={handleSaveOriginal} style={{ padding:'6px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32' }}>Save original (no edits)</button>
+                <button onClick={handleSaveOriginal} style={{ padding:'6px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32' }}>Save original (no edits)</button>
               </div>
             </div>
           )}

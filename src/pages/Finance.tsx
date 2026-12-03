@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import DocumentEditor from '../components/DocumentEditor'
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   lbl: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -223,8 +223,8 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       {children}
     </div>
   )
-  const I = (v:any,s:any,t='text',p='') => <input type={t} value={v} placeholder={p} onChange={e=>s(t==='number'?Number(e.target.value):e.target.value)} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit'}} />
-  const S = (v:any,s:any,opts:{value:string;label:string}[]) => <select value={v} onChange={e=>s(e.target.value)} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',cursor:'pointer'}}>{opts.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>
+  const I = (v:any,s:any,t='text',p='') => <input type={t} value={v} placeholder={p} onChange={e=>s(t==='number'?Number(e.target.value):e.target.value)} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit'}} />
+  const S = (v:any,s:any,opts:{value:string;label:string}[]) => <select value={v} onChange={e=>s(e.target.value)} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',cursor:'pointer'}}>{opts.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>
 
   const TABS = [{id:'dashboard',label:'Dashboard'},{id:'documents',label:'Documents',go:'/finance/documents'},{id:'mpesa',label:'M-Pesa Recon'},{id:'expenses',label:'Expenses'},{id:'pl',label:'P&L by Vehicle'},{id:'receivables',label:'Receivables'},...(userRole==='owner'?[{id:'payouts',label:'Owner Payouts'}]:[]  ),{id:'monthly',label:'Monthly Summary'},{id:'reports',label:'Reports'}]
 
@@ -287,7 +287,7 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
                   {dot:'rgba(242,154,19,0.80)',label:`${unmatched} unmatched M-Pesa`,sub:'Need matching to invoices',go:()=>setTab('mpesa')},
                   {dot:'rgba(255,183,77,0.85)',label:`KES ${monExp.toLocaleString()} expenses`,sub:'This month',go:()=>setTab('expenses')},
                 ].map((a,i)=>(
-                  <div key={i} onClick={a.go} style={{display:'flex',alignItems:'center',gap:'10px',padding:'10px 12px',background:'rgba(11,57,47,0.07)',borderRadius:'9px',marginBottom:'8px',cursor:'pointer',border:'1px solid rgba(11,57,47,0.14)'}}>
+                  <div key={i} onClick={a.go} style={{display:'flex',alignItems:'center',gap:'10px',padding:'10px 12px',background:'rgba(255,255,255,0.8)',borderRadius:'9px',marginBottom:'8px',cursor:'pointer',border:'1px solid rgba(11,57,47,0.14)'}}>
                     <div style={{width:'8px',height:'8px',borderRadius:'50%',background:a.dot,flexShrink:0}} />
                     <div style={{flex:1}}>
                       <div style={{fontSize:'12px',fontWeight:600,color:'#1F3A32'}}>{a.label}</div>
@@ -564,10 +564,10 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
                 </div>
 
                 {/* Monthly table */}
-                <div style={{background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'12px',overflow:'hidden'}}>
+                <div style={{background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'12px',overflow:'hidden'}}>
                   <table style={{width:'100%',borderCollapse:'collapse'}}>
                     <thead>
-                      <tr style={{background:'rgba(11,57,47,0.07)'}}>
+                      <tr style={{background:'rgba(255,255,255,0.8)'}}>
                         {['Month','Income','Expenses','Net Profit','Margin'].map(h=>(
                           <th key={h} style={{padding:'12px 16px',textAlign:h==='Month'?'left':'right',fontSize:'10px',fontWeight:700,color:'#66766E',textTransform:'uppercase',letterSpacing:'0.6px'}}>{h}</th>
                         ))}
@@ -598,12 +598,12 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
                   const sorted = Object.entries(catTotals).sort((a,b)=>b[1]-a[1])
                   const total = sorted.reduce((s,[,v])=>s+v,0)
                   return (
-                    <div style={{marginTop:'20px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'12px',padding:'16px',marginBottom:'14px'}}>
+                    <div style={{marginTop:'20px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'12px',padding:'16px',marginBottom:'14px'}}>
                       <div style={{fontSize:'12px',fontWeight:700,color:'#4A5D55',marginBottom:'14px',textTransform:'uppercase',letterSpacing:'0.5px'}}>Expenses by Category</div>
                       {sorted.map(([cat,amt])=>(
                         <div key={cat} style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'10px'}}>
                           <div style={{fontSize:'12px',color:'#4A5D55',width:'200px',flexShrink:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{cat}</div>
-                          <div style={{flex:1,height:'6px',borderRadius:'3px',background:'rgba(11,57,47,0.07)',overflow:'hidden'}}>
+                          <div style={{flex:1,height:'6px',borderRadius:'3px',background:'rgba(255,255,255,0.8)',overflow:'hidden'}}>
                             <div style={{height:'100%',borderRadius:'3px',background:'linear-gradient(90deg,rgba(239,154,154,0.70),rgba(231,76,60,0.50))',width:`${Math.round((amt/total)*100)}%`}}/>
                           </div>
                           <div style={{fontSize:'12px',fontWeight:600,color:'#9B2C2C',width:'90px',textAlign:'right'}}>KES {amt.toLocaleString()}</div>
@@ -644,10 +644,10 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       {/* EXPENSE MODAL */}
       {showExp && (
         <div style={{position:'fixed',inset:0,zIndex:100,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.65)',backdropFilter:'blur(8px)'}}>
-          <div style={{background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(11,57,47,0.23)'}}>
+          <div style={{background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(11,57,47,0.23)'}}>
             <div style={{padding:'20px 26px',borderBottom:'1px solid rgba(11,57,47,0.14)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <div style={{fontSize:'15px',fontWeight:700,color:'#1F3A32'}}>{editExpId ? '✏️ Edit Expense' : '💸 Log Expense'}</div>
-              <button onClick={()=>{setShowExp(false);setReceipt('');setEditExpId(null)}} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#66766E',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
+              <button onClick={()=>{setShowExp(false);setReceipt('');setEditExpId(null)}} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#66766E',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
             </div>
             <div style={{padding:'22px 26px'}}>
               {F('Your Name *',I(ef.name,(v:string)=>setEf(f=>({...f,name:v})),'text','e.g. Miriam Wanjiku'),true)}
@@ -666,15 +666,15 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
                 <input type="file" accept="image/*,application/pdf" ref={uplRef} onChange={e=>{if(e.target.files?.[0]){const r=new FileReader();r.onload=ev=>{setReceipt(ev.target?.result as string);setEditingReceipt(true)};r.readAsDataURL(e.target.files![0])}}} style={{display:'none'}} />
                 <div style={{display:'flex',gap:'8px',alignItems:'center'}}>
                   <button type="button" onClick={()=>camRef.current?.click()} style={{padding:'7px 14px',borderRadius:'8px',fontSize:'11px',fontWeight:600,cursor:'pointer',fontFamily:'inherit',background:'rgba(242,154,19,0.08)',border:'1px solid rgba(242,154,19,0.22)',color:'#8A5200'}}>📷 Camera</button>
-                  <button type="button" onClick={()=>uplRef.current?.click()} style={{padding:'7px 14px',borderRadius:'8px',fontSize:'11px',fontWeight:600,cursor:'pointer',fontFamily:'inherit',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55'}}>📁 Upload</button>
+                  <button type="button" onClick={()=>uplRef.current?.click()} style={{padding:'7px 14px',borderRadius:'8px',fontSize:'11px',fontWeight:600,cursor:'pointer',fontFamily:'inherit',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55'}}>📁 Upload</button>
                   {receipt&&<button type="button" onClick={()=>setEditingReceipt(true)} style={{padding:'7px 14px',borderRadius:'8px',fontSize:'11px',fontWeight:600,cursor:'pointer',fontFamily:'inherit',background:'rgba(242,154,19,0.08)',border:'1px solid rgba(242,154,19,0.20)',color:'#8A5200'}}>✏️ Edit</button>}
                   {receipt&&<span style={{fontSize:'11px',color:'#166534'}}>✓ Receipt attached</span>}
                 </div>
                 {receipt&&<img src={receipt} alt="Receipt" onClick={()=>setEditingReceipt(true)} style={{width:'100%',maxHeight:'120px',objectFit:'cover',borderRadius:'8px',marginTop:'10px',border:'1px solid rgba(11,57,47,0.14)',cursor:'pointer'}} />}
               </div>
-              {F('Notes',<textarea value={ef.notes} onChange={e=>setEf(f=>({...f,notes:e.target.value}))} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',height:'56px',resize:'none'}} />)}
+              {F('Notes',<textarea value={ef.notes} onChange={e=>setEf(f=>({...f,notes:e.target.value}))} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',height:'56px',resize:'none'}} />)}
               <div style={{display:'flex',gap:'10px',marginTop:'20px'}}>
-                <button onClick={()=>{setShowExp(false);setReceipt('');setEditExpId(null)}} style={{flex:1,padding:'12px',borderRadius:'10px',fontSize:'12px',fontWeight:600,background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',cursor:'pointer',fontFamily:'inherit'}}>Cancel</button>
+                <button onClick={()=>{setShowExp(false);setReceipt('');setEditExpId(null)}} style={{flex:1,padding:'12px',borderRadius:'10px',fontSize:'12px',fontWeight:600,background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',cursor:'pointer',fontFamily:'inherit'}}>Cancel</button>
                 <button onClick={saveExp} disabled={saving} style={{flex:2,padding:'12px',borderRadius:'10px',fontSize:'13px',fontWeight:700,background:'linear-gradient(135deg,rgba(255,183,77,0.18),rgba(242,154,19,0.10))',border:'1.5px solid rgba(255,183,77,0.38)',color:'#8A5200',cursor:saving?'not-allowed':'pointer',fontFamily:'inherit',opacity:saving?0.7:1}}>{saving?'Saving...':'Save Expense'}</button>
               </div>
             </div>
@@ -685,10 +685,10 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       {/* M-PESA MODAL */}
       {showMp && (
         <div style={{position:'fixed',inset:0,zIndex:100,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.65)',backdropFilter:'blur(8px)'}}>
-          <div style={{background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(11,57,47,0.23)'}}>
+          <div style={{background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(11,57,47,0.23)'}}>
             <div style={{padding:'20px 26px',borderBottom:'1px solid rgba(11,57,47,0.14)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <div><div style={{fontSize:'15px',fontWeight:700,color:'#1F3A32'}}>📱 Log M-Pesa Transaction</div><div style={{fontSize:'11px',color:'#166534',marginTop:'2px'}}>Match to invoice → receipt auto-created → WhatsApp sent to client</div></div>
-              <button onClick={()=>setShowMp(false)} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#66766E',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
+              <button onClick={()=>setShowMp(false)} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#66766E',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
             </div>
             <div style={{padding:'22px 26px'}}>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px'}}>
@@ -701,10 +701,10 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
               </div>
               {F('Match to invoice (triggers receipt + WhatsApp)',S(mf.invoice_ref,(v:string)=>setMf(f=>({...f,invoice_ref:v})),[{value:'',label:'Not matched yet'},...docs.filter(d=>d.doc_type==='invoice'&&d.status!=='paid').map(d=>({value:d.doc_ref,label:`${d.doc_ref} — ${d.client_name} — KES ${d.total?.toLocaleString()}`}))]))}
               {F('Branch',S(mf.branch,(v:string)=>setMf(f=>({...f,branch:v})),[{value:'eldoret',label:'Eldoret HQ'},{value:'kisumu',label:'Kisumu Branch'}]))}
-              {F('Notes',<textarea value={mf.notes} onChange={e=>setMf(f=>({...f,notes:e.target.value}))} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',height:'56px',resize:'none'}} />)}
+              {F('Notes',<textarea value={mf.notes} onChange={e=>setMf(f=>({...f,notes:e.target.value}))} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',height:'56px',resize:'none'}} />)}
               {mf.invoice_ref&&<div style={{padding:'10px 14px',background:'rgba(129,199,132,0.06)',border:'1px solid rgba(129,199,132,0.20)',borderRadius:'9px',fontSize:'11px',color:'#166534',marginBottom:'14px'}}>✓ Will mark invoice paid, create receipt, and open WhatsApp to client</div>}
               <div style={{display:'flex',gap:'10px',marginTop:'20px'}}>
-                <button onClick={()=>setShowMp(false)} style={{flex:1,padding:'12px',borderRadius:'10px',fontSize:'12px',fontWeight:600,background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',cursor:'pointer',fontFamily:'inherit'}}>Cancel</button>
+                <button onClick={()=>setShowMp(false)} style={{flex:1,padding:'12px',borderRadius:'10px',fontSize:'12px',fontWeight:600,background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',cursor:'pointer',fontFamily:'inherit'}}>Cancel</button>
                 <button onClick={saveMp} disabled={saving} style={{flex:2,padding:'12px',borderRadius:'10px',fontSize:'13px',fontWeight:700,background:'linear-gradient(135deg,rgba(129,199,132,0.18),rgba(45,95,63,0.10))',border:'1.5px solid rgba(129,199,132,0.38)',color:'#166534',cursor:saving?'not-allowed':'pointer',fontFamily:'inherit',opacity:saving?0.7:1}}>{saving?'Saving...':'Log M-Pesa Transaction'}</button>
               </div>
             </div>
@@ -715,10 +715,10 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       {/* PAYOUT MODAL */}
       {showPo && (
         <div style={{position:'fixed',inset:0,zIndex:100,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.65)',backdropFilter:'blur(8px)'}}>
-          <div style={{background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'18px',width:'460px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(11,57,47,0.23)'}}>
+          <div style={{background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',borderRadius:'18px',width:'460px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(11,57,47,0.23)'}}>
             <div style={{padding:'20px 26px',borderBottom:'1px solid rgba(11,57,47,0.14)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <div><div style={{fontSize:'15px',fontWeight:700,color:'#1F3A32'}}>💵 Calculate Owner Payout</div><div style={{fontSize:'11px',color:'#8A5200',marginTop:'2px'}}>Owner receives 70% of net revenue</div></div>
-              <button onClick={()=>setShowPo(false)} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#66766E',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
+              <button onClick={()=>setShowPo(false)} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#66766E',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
             </div>
             <div style={{padding:'22px 26px'}}>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px'}}>
@@ -741,9 +741,9 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
                   ].map((r,i,arr)=><div key={i} style={{display:'flex',justifyContent:'space-between',padding:'6px 0',borderBottom:i<arr.length-1?'1px solid rgba(255,255,255,0.07)':'none'}}><span style={{fontSize:'11px',color:'#66766E'}}>{r.label}</span><span style={{fontSize:'12px',fontWeight:(r as any).gold?800:600,color:(r as any).gold?'rgba(242,154,19,0.95)':'rgba(255,255,255,0.75)'}}>{r.value}</span></div>)}
                 </div>
               )}
-              {F('Notes',<textarea value={pf.notes} onChange={e=>setPf(f=>({...f,notes:e.target.value}))} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',height:'56px',resize:'none'}} />)}
+              {F('Notes',<textarea value={pf.notes} onChange={e=>setPf(f=>({...f,notes:e.target.value}))} style={{width:'100%',padding:'10px 12px',borderRadius:'9px',fontSize:'12px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#1F3A32',outline:'none',fontFamily:'inherit',height:'56px',resize:'none'}} />)}
               <div style={{display:'flex',gap:'10px',marginTop:'20px'}}>
-                <button onClick={()=>setShowPo(false)} style={{flex:1,padding:'12px',borderRadius:'10px',fontSize:'12px',fontWeight:600,background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',cursor:'pointer',fontFamily:'inherit'}}>Cancel</button>
+                <button onClick={()=>setShowPo(false)} style={{flex:1,padding:'12px',borderRadius:'10px',fontSize:'12px',fontWeight:600,background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',cursor:'pointer',fontFamily:'inherit'}}>Cancel</button>
                 <button onClick={savePo} disabled={saving} style={{flex:2,padding:'12px',borderRadius:'10px',fontSize:'13px',fontWeight:700,background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))',border:'1.5px solid rgba(242,154,19,0.38)',color:'#8A5200',cursor:saving?'not-allowed':'pointer',fontFamily:'inherit',opacity:saving?0.7:1}}>{saving?'Saving...':'Save Payout Record'}</button>
               </div>
             </div>
@@ -767,7 +767,7 @@ function MpesaMatch({txn,docs,onMatch}:{txn:any;docs:any[];onMatch:(t:any,r:stri
   const [sel,setSel]=useState('')
   const unpaid=docs.filter(d=>d.doc_type==='invoice'&&d.status!=='paid')
   return <div style={{display:'flex',gap:'5px'}}>
-    <select value={sel} onChange={e=>setSel(e.target.value)} style={{padding:'4px 8px',borderRadius:'7px',fontSize:'10px',background:'rgba(11,57,47,0.07)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',outline:'none',fontFamily:'inherit',cursor:'pointer',maxWidth:'120px'}}>
+    <select value={sel} onChange={e=>setSel(e.target.value)} style={{padding:'4px 8px',borderRadius:'7px',fontSize:'10px',background:'rgba(255,255,255,0.8)',border:'1px solid rgba(11,57,47,0.14)',color:'#4A5D55',outline:'none',fontFamily:'inherit',cursor:'pointer',maxWidth:'120px'}}>
       <option value="">Match to...</option>
       {unpaid.map(d=><option key={d.id} value={d.doc_ref}>{d.doc_ref}</option>)}
     </select>

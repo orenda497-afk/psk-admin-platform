@@ -34,7 +34,7 @@ const STATUS: Record<VehicleStatus, { label: string; color: string; bg: string; 
 }
 
 const gl = {
-  panel: { background: 'rgba(11,57,47,0.07)', border: '1.5px solid rgba(11,57,47,0.14)', borderRadius: '14px', backdropFilter: 'blur(14px)', boxShadow: '0 4px 24px rgba(11,57,47,0.08)' } as React.CSSProperties,
+  panel: { background:'rgba(255,255,255,0.8)', border: '1.5px solid rgba(11,57,47,0.14)', borderRadius: '14px', backdropFilter: 'blur(14px)', boxShadow: '0 4px 24px rgba(11,57,47,0.08)' } as React.CSSProperties,
   label: { fontSize: '9px', fontWeight: 600, letterSpacing: '1.2px', textTransform: 'uppercase' as const, color:'#66766E' },
 }
 
@@ -151,12 +151,12 @@ export default function RegistryBoard() {
       <div style={{ fontSize: '10px', fontWeight: 600, color:'#66766E', letterSpacing: '0.5px', marginBottom: '6px', textTransform: 'uppercase' }}>{label}</div>
       {opts ? (
         <select value={form[key] as string} onChange={e => setForm(f => ({...f, [key]: e.target.value}))}
-          style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+          style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
           {opts.map(o => <option key={o} value={o.toLowerCase().includes('eldoret') ? 'eldoret' : o.toLowerCase().includes('kisumu') ? 'kisumu' : o}>{o}</option>)}
         </select>
       ) : (
         <input type={type} value={form[key] as string|number} onChange={e => setForm(f => ({...f, [key]: type==='number' ? Number(e.target.value) : e.target.value}))}
-          style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
+          style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
       )}
     </div>
   )
@@ -192,11 +192,11 @@ export default function RegistryBoard() {
         <div style={{ ...gl.panel, padding:'18px' }}>
           <div style={{ ...gl.label, marginBottom:'14px' }}>Needs Action</div>
           {[
-            { label:'Overdue returns',          count: attention, c:'rgba(239,154,154,0.95)', bg:'rgba(231,76,60,0.10)',  b:'rgba(231,76,60,0.22)'  },
-            { label:'Vehicles in service',      count: inService, c:'rgba(255,183,77,0.95)',  bg:'rgba(242,154,19,0.08)',  b:'rgba(242,154,19,0.20)'  },
-            { label:'Documents expiring (30d)', count: 0,         c:'rgba(255,183,77,0.95)',  bg:'rgba(242,154,19,0.08)',  b:'rgba(242,154,19,0.20)'  },
-            { label:'Deposits outstanding',     count: 0,         c:'rgba(255,183,77,0.95)',  bg:'rgba(242,154,19,0.08)',  b:'rgba(242,154,19,0.20)'  },
-            { label:'Vehicles idle 7+ days',    count: 0,         c:'rgba(150,150,150,0.85)', bg:'rgba(150,150,150,0.07)',b:'rgba(150,150,150,0.18)' },
+            { label:'Overdue returns',          count: attention, c:'#9B2C2C', bg:'rgba(231,76,60,0.10)',  b:'rgba(231,76,60,0.22)'  },
+            { label:'Vehicles in service',      count: inService, c:'#8A5200',  bg:'rgba(242,154,19,0.08)',  b:'rgba(242,154,19,0.20)'  },
+            { label:'Documents expiring (30d)', count: 0,         c:'#8A5200',  bg:'rgba(242,154,19,0.08)',  b:'rgba(242,154,19,0.20)'  },
+            { label:'Deposits outstanding',     count: 0,         c:'#8A5200',  bg:'rgba(242,154,19,0.08)',  b:'rgba(242,154,19,0.20)'  },
+            { label:'Vehicles idle 7+ days',    count: 0,         c:'#4A5D55', bg:'rgba(150,150,150,0.07)',b:'rgba(150,150,150,0.18)' },
           ].map((item, i) => (
             <div key={i} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'9px 12px', borderRadius:'9px', background:item.bg, border:`1px solid ${item.b}`, marginBottom:'7px', cursor:'pointer' }}>
               <span style={{ fontSize:'12px', color:'#4A5D55' }}>{item.label}</span>
@@ -212,7 +212,7 @@ export default function RegistryBoard() {
           <div style={{ ...gl.panel, padding:'18px', flex:1 }}>
             <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'14px' }}>
               <div style={gl.label}>Returning Today</div>
-              <div style={{ fontSize:'10px', fontWeight:700, padding:'2px 8px', borderRadius:'20px', background:'rgba(128,222,234,0.12)', border:'1px solid rgba(128,222,234,0.25)', color:'rgba(128,222,234,0.95)' }}>0</div>
+              <div style={{ fontSize:'10px', fontWeight:700, padding:'2px 8px', borderRadius:'20px', background:'rgba(128,222,234,0.12)', border:'1px solid rgba(128,222,234,0.25)', color:'#1E4E79' }}>0</div>
             </div>
             <div style={{ textAlign:'center', padding:'20px 0', color:'#66766E', fontSize:'12px' }}>No vehicles returning today</div>
           </div>
@@ -233,13 +233,13 @@ export default function RegistryBoard() {
           <div style={{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap' }}>
             <div style={gl.label}>Fleet Inventory</div>
             {(['all','available','chauffeured','service','overdue'] as const).map(f => (
-              <button key={f} onClick={() => setFilter(f)} style={{ padding:'4px 11px', borderRadius:'20px', fontSize:'10px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background: filter===f ? 'rgba(242,154,19,0.12)' : 'rgba(255,255,255,0.05)', border:`1px solid ${filter===f ? 'rgba(242,154,19,0.35)' : 'rgba(255,255,255,0.10)'}`, color: filter===f ? 'rgba(242,154,19,0.90)' : 'rgba(255,255,255,0.40)' }}>
+              <button key={f} onClick={() => setFilter(f)} style={{ padding:'4px 11px', borderRadius:'20px', fontSize:'10px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background: filter===f ? 'rgba(242,154,19,0.12)' : 'rgba(255,255,255,0.05)', border:`1px solid ${filter===f ? 'rgba(242,154,19,0.35)' : 'rgba(11,57,47,0.14)'}`, color: filter===f ? '#8A5200' : '#4A5D55' }}>
                 {f === 'all' ? `All (${total})` : STATUS[f as VehicleStatus]?.label || f}
               </button>
             ))}
           </div>
           <div style={{ display:'flex', gap:'10px', alignItems:'center' }}>
-            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search reg, model..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'200px' }} />
+            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search reg, model..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'200px' }} />
             <button onClick={() => setShowAdd(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>+ Add vehicle</button>
           </div>
         </div>
@@ -289,7 +289,7 @@ export default function RegistryBoard() {
                       <div style={{ fontSize:'11px', color:'#66766E' }}>{v.odometer ? v.odometer.toLocaleString()+' km' : '—'}</div>
                     </td>
                     <td style={{ padding:'12px' }}>
-                      <button onClick={e => { e.stopPropagation(); setSelected(v) }} style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:500, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>View</button>
+                      <button onClick={e => { e.stopPropagation(); setSelected(v) }} style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:500, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>View</button>
                     </td>
                   </tr>
                 )
@@ -303,10 +303,10 @@ export default function RegistryBoard() {
       {selected && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={() => setSelected(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'420px', height:'100vh', background:'rgba(11,57,47,0.07)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', boxShadow:'-12px 0 60px rgba(11,57,47,0.17)', overflowY:'auto', zIndex:1 }}>
+          <div style={{ position:'relative', width:'420px', height:'100vh', background:'rgba(255,255,255,0.8)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', boxShadow:'-12px 0 60px rgba(11,57,47,0.17)', overflowY:'auto', zIndex:1 }}>
             <div style={{ padding:'24px' }}>
               <div style={{ display:'flex', gap:'8px', marginBottom:'20px' }}>
-                <button onClick={() => setSelected(null)} style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit' }}>✕ Close</button>
+                <button onClick={() => setSelected(null)} style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit' }}>✕ Close</button>
                 <button onClick={() => startEdit(selected!)} style={{ background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.30)', borderRadius:'8px', padding:'6px 14px', color:'#8A5200', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', fontWeight:600 }}>✏️ Edit Vehicle</button>
               </div>
               <span style={{ fontSize:'10px', fontWeight:600, padding:'3px 10px', borderRadius:'20px', color:STATUS[selected.status].color, background:STATUS[selected.status].bg, border:`1px solid ${STATUS[selected.status].border}` }}>{STATUS[selected.status].label}</span>
@@ -324,7 +324,7 @@ export default function RegistryBoard() {
                 ].map((row, i) => (
                   <div key={i} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'9px 0', borderBottom: i<6 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
                     <span style={{ fontSize:'11px', color:'#66766E' }}>{row.label}</span>
-                    <span style={{ fontSize:'12px', fontWeight:500, color: (row as any).gold ? 'rgba(242,154,19,0.80)' : 'rgba(255,255,255,0.78)' }}>{row.value}</span>
+                    <span style={{ fontSize:'12px', fontWeight:500, color: (row as any).gold ? '#8A5200' : '#1F3A32' }}>{row.value}</span>
                   </div>
                 ))}
               </div>
@@ -344,10 +344,10 @@ export default function RegistryBoard() {
       {/* ADD VEHICLE MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.60)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'540px', maxHeight:'88vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.21)' }}>
+          <div style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'540px', maxHeight:'88vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.21)' }}>
             <div style={{ padding:'22px 26px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div style={{ fontSize:'15px', fontWeight:700, color:'#1F3A32' }}>Register New Vehicle</div>
-              <button onClick={() => setShowAdd(false)} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
+              <button onClick={() => setShowAdd(false)} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
             </div>
             <div style={{ padding:'22px 26px' }}>
               <div style={{ ...gl.label, marginBottom:'12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Vehicle Identity</div>
@@ -369,10 +369,10 @@ export default function RegistryBoard() {
               {F('Odometer at registration (km)','odometer','number')}
               <div style={{ marginBottom:'14px' }}>
                 <div style={{ fontSize:'10px', fontWeight:600, color:'#66766E', letterSpacing:'0.5px', marginBottom:'6px', textTransform:'uppercase' }}>Condition notes</div>
-                <textarea value={form.condition_notes} onChange={e => setForm(f=>({...f,condition_notes:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'72px', resize:'none' }} />
+                <textarea value={form.condition_notes} onChange={e => setForm(f=>({...f,condition_notes:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'72px', resize:'none' }} />
               </div>
               <div style={{ display:'flex', gap:'10px', marginTop:'24px' }}>
-                <button onClick={() => setShowAdd(false)} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                <button onClick={() => setShowAdd(false)} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
                 <button onClick={editingId ? saveVehicleEdit : saveVehicle} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'#8A5200', cursor: saving ? 'not-allowed' : 'pointer', fontFamily:'inherit', opacity: saving ? 0.7 : 1 }}>
                   {saving ? 'Saving...' : 'Register Vehicle'}
                 </button>

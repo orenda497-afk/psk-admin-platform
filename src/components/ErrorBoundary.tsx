@@ -18,7 +18,7 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       return (
         <div style={{ minHeight:'60vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'40px 20px' }}>
-          <div style={{ maxWidth:'440px', textAlign:'center', background:'rgba(11,57,47,0.07)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'16px', padding:'32px 28px' }}>
+          <div style={{ maxWidth:'440px', textAlign:'center', background:'rgba(255,255,255,0.8)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'16px', padding:'32px 28px' }}>
             <div style={{ fontSize:'32px', marginBottom:'12px' }}>⚠️</div>
             <div style={{ fontSize:'15px', fontWeight:700, color:'#1F3A32', marginBottom:'8px' }}>Something went wrong on this page</div>
             <div style={{ fontSize:'12px', color:'#4A5D55', marginBottom:'20px', lineHeight:1.5 }}>
@@ -26,7 +26,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             </div>
             <div style={{ display:'flex', gap:'10px', justifyContent:'center' }}>
               <button onClick={() => { this.setState({ error: null }); window.history.back() }}
-                style={{ padding:'10px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>← Go back</button>
+                style={{ padding:'10px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>← Go back</button>
               <button onClick={() => window.location.reload()}
                 style={{ padding:'10px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:700, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.38)', color:'#8A5200' }}>Reload page</button>
             </div>

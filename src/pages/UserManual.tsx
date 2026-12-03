@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const gl = {
-  panel: { background:'rgba(11,57,47,0.07)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'14px', backdropFilter:'blur(14px)' } as React.CSSProperties,
+  panel: { background:'rgba(255,255,255,0.8)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'14px', backdropFilter:'blur(14px)' } as React.CSSProperties,
 }
 
 const SECTIONS = [
@@ -51,7 +51,7 @@ const Good = ({ children }: { children: React.ReactNode }) => (
 
 const Screen = ({ title, color='rgba(242,154,19,0.80)', children }: { title:string; color?:string; children:React.ReactNode }) => (
   <div style={{ background:'rgba(6,14,24,0.80)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'12px', overflow:'hidden', marginBottom:'20px' }}>
-    <div style={{ background:'rgba(11,57,47,0.07)', padding:'10px 16px', borderBottom:'1px solid rgba(11,57,47,0.14)', fontSize:'12px', fontWeight:600, color }}>
+    <div style={{ background:'rgba(255,255,255,0.8)', padding:'10px 16px', borderBottom:'1px solid rgba(11,57,47,0.14)', fontSize:'12px', fontWeight:600, color }}>
       📺 {title}
     </div>
     <div style={{ padding:'16px' }}>{children}</div>
@@ -187,7 +187,7 @@ export default function UserManual() {
               { label:'Out on hire',        color:'#1E4E79' },
               { label:'In service',         color:'#8A5200' },
             ].map((s,i)=>(
-              <div key={i} style={{ background:'rgba(11,57,47,0.07)', borderRadius:'8px', padding:'12px', textAlign:'center' }}>
+              <div key={i} style={{ background:'rgba(255,255,255,0.8)', borderRadius:'8px', padding:'12px', textAlign:'center' }}>
                 <div style={{ fontSize:'20px', fontWeight:800, color:s.color }}>—</div>
                 <div style={{ fontSize:'10px', color:'#66766E', marginTop:'3px' }}>{s.label}</div>
               </div>
@@ -195,7 +195,7 @@ export default function UserManual() {
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(5,1fr)', gap:'6px' }}>
             {['📅 Pickups today','🔄 Returns today','📄 Quotes pending','📱 Unmatched M-Pesa','🔔 Reminders'].map((s,i)=>(
-              <div key={i} style={{ background:'rgba(11,57,47,0.07)', borderRadius:'7px', padding:'8px', textAlign:'center', fontSize:'10px', color:'#66766E' }}>{s}</div>
+              <div key={i} style={{ background:'rgba(255,255,255,0.8)', borderRadius:'7px', padding:'8px', textAlign:'center', fontSize:'10px', color:'#66766E' }}>{s}</div>
             ))}
           </div>
         </Screen>
@@ -297,7 +297,7 @@ export default function UserManual() {
               { type:'Agency',     emoji:'🤝', c:'rgba(206,147,216,0.90)', desc:'Tour operators, travel agents' },
               { type:'Government', emoji:'🏛️', c:'rgba(255,183,77,0.90)',  desc:'Government ministries' },
             ].map((t,i)=>(
-              <div key={i} style={{ background:'rgba(11,57,47,0.07)', borderRadius:'9px', padding:'12px', textAlign:'center' }}>
+              <div key={i} style={{ background:'rgba(255,255,255,0.8)', borderRadius:'9px', padding:'12px', textAlign:'center' }}>
                 <div style={{ fontSize:'24px', marginBottom:'6px' }}>{t.emoji}</div>
                 <div style={{ fontSize:'12px', fontWeight:600, color:t.c, marginBottom:'4px' }}>{t.type}</div>
                 <div style={{ fontSize:'10px', color:'#66766E' }}>{t.desc}</div>
@@ -350,7 +350,7 @@ export default function UserManual() {
               { tab:'Fuel Log',    emoji:'⛽', desc:'All refuels and consumption tracking' },
               { tab:'Compliance',  emoji:'📅', desc:'Insurance, NTSA and document expiry' },
             ].map((t,i)=>(
-              <div key={i} style={{ background:'rgba(11,57,47,0.07)', borderRadius:'9px', padding:'12px', textAlign:'center' }}>
+              <div key={i} style={{ background:'rgba(255,255,255,0.8)', borderRadius:'9px', padding:'12px', textAlign:'center' }}>
                 <div style={{ fontSize:'22px', marginBottom:'5px' }}>{t.emoji}</div>
                 <div style={{ fontSize:'11px', fontWeight:600, color:'#8A5200', marginBottom:'3px' }}>{t.tab}</div>
                 <div style={{ fontSize:'10px', color:'#66766E' }}>{t.desc}</div>
@@ -367,7 +367,7 @@ export default function UserManual() {
             { s:'In service',   c:'rgba(255,183,77,0.90)',  desc:'Vehicle is at the garage' },
             { s:'Grounded',     c:'rgba(150,150,150,0.85)', desc:'Vehicle is off the road' },
           ].map((s,i)=>(
-            <div key={i} style={{ display:'flex', alignItems:'center', gap:'10px', padding:'10px 14px', background:'rgba(11,57,47,0.07)', borderRadius:'9px' }}>
+            <div key={i} style={{ display:'flex', alignItems:'center', gap:'10px', padding:'10px 14px', background:'rgba(255,255,255,0.8)', borderRadius:'9px' }}>
               <div style={{ width:'10px', height:'10px', borderRadius:'50%', background:s.c, flexShrink:0 }} />
               <div>
                 <div style={{ fontSize:'12px', fontWeight:600, color:s.c }}>{s.s}</div>
@@ -411,7 +411,7 @@ export default function UserManual() {
               { t:'Credit Note', e:'🔵', c:'rgba(206,147,216,0.90)' },
               { t:'Debit Note',  e:'🔴', c:'rgba(255,183,77,0.90)' },
             ].map((d,i)=>(
-              <div key={i} style={{ background:'rgba(11,57,47,0.07)', borderRadius:'8px', padding:'10px', textAlign:'center' }}>
+              <div key={i} style={{ background:'rgba(255,255,255,0.8)', borderRadius:'8px', padding:'10px', textAlign:'center' }}>
                 <div style={{ fontSize:'18px', marginBottom:'5px' }}>{d.e}</div>
                 <div style={{ fontSize:'10px', fontWeight:600, color:d.c }}>{d.t}</div>
               </div>
@@ -629,7 +629,7 @@ export default function UserManual() {
             { s:'On safari', c:'rgba(206,147,216,0.90)' },
             { s:'Off duty',  c:'rgba(150,150,150,0.85)' },
           ].map((s,i)=>(
-            <div key={i} style={{ background:'rgba(11,57,47,0.07)', borderRadius:'8px', padding:'10px', textAlign:'center', fontSize:'11px', fontWeight:600, color:s.c }}>{s.s}</div>
+            <div key={i} style={{ background:'rgba(255,255,255,0.8)', borderRadius:'8px', padding:'10px', textAlign:'center', fontSize:'11px', fontWeight:600, color:s.c }}>{s.s}</div>
           ))}
         </div>
 
@@ -657,7 +657,7 @@ export default function UserManual() {
               { t:'Documents',    e:'📄', desc:'All invoices and receipts' },
               { t:'Reports',      e:'📋', desc:'CSV exports' },
             ].map((t,i)=>(
-              <div key={i} style={{ background:'rgba(11,57,47,0.07)', borderRadius:'8px', padding:'10px', textAlign:'center' }}>
+              <div key={i} style={{ background:'rgba(255,255,255,0.8)', borderRadius:'8px', padding:'10px', textAlign:'center' }}>
                 <div style={{ fontSize:'18px', marginBottom:'4px' }}>{t.e}</div>
                 <div style={{ fontSize:'10px', fontWeight:600, color:'#8A5200', marginBottom:'3px' }}>{t.t}</div>
                 <div style={{ fontSize:'9px', color:'#66766E' }}>{t.desc}</div>

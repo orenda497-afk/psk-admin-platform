@@ -21,7 +21,7 @@ const STATUS: Record<string,{label:string;color:string;bg:string;border:string}>
   off_duty:  { label:'Off duty',   color:'rgba(150,150,150,0.85)', bg:'rgba(150,150,150,0.07)', border:'rgba(150,150,150,0.20)' },
 }
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -144,7 +144,7 @@ export default function Drivers() {
   const inp = (key:string, type='text', placeholder='') => (
     <input type={type} placeholder={placeholder} value={(form as any)[key]}
       onChange={e=>setForm(f=>({...f,[key]:e.target.value}))}
-      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
+      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
   )
 
   return (
@@ -159,7 +159,7 @@ export default function Drivers() {
           ))}
         </div>
         <div style={{ display:'flex', gap:'8px' }}>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, phone..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'190px' }} />
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, phone..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'190px' }} />
           <button onClick={()=>setShowAdd(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>+ Add driver</button>
         </div>
       </div>
@@ -230,8 +230,8 @@ export default function Drivers() {
       {selected && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={()=>setSelected(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(11,57,47,0.07)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', overflowY:'auto', zIndex:1, padding:'24px' }}>
-            <button onClick={()=>setSelected(null)} style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', marginBottom:'20px' }}>✕ Close</button>
+          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(255,255,255,0.8)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', overflowY:'auto', zIndex:1, padding:'24px' }}>
+            <button onClick={()=>setSelected(null)} style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', marginBottom:'20px' }}>✕ Close</button>
 
             {/* Photo + name */}
             <div style={{ display:'flex', alignItems:'center', gap:'16px', marginBottom:'20px' }}>
@@ -273,7 +273,7 @@ export default function Drivers() {
                   <div key={key} style={{ marginBottom:'8px' }}>
                     <div style={{ fontSize:'10px', color:'#66766E', marginBottom:'3px', textTransform:'uppercase', letterSpacing:'0.5px' }}>{label}</div>
                     <input value={editDForm[key]} onChange={e=>setEditDForm((f:any)=>({...f,[key]:e.target.value}))}
-                      style={{ width:'100%', padding:'8px 10px', borderRadius:'8px', fontSize:'13px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' }} />
+                      style={{ width:'100%', padding:'8px 10px', borderRadius:'8px', fontSize:'13px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' }} />
                   </div>
                 ))}
                 <div style={{ display:'flex', gap:'8px', marginTop:'12px' }}>
@@ -329,15 +329,15 @@ export default function Drivers() {
       {/* ADD DRIVER MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'580px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.23)' }}>
-            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(11,57,47,0.07)', zIndex:1 }}>
+          <div style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'580px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.23)' }}>
+            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(255,255,255,0.8)', zIndex:1 }}>
               <div style={{ fontSize:'15px', fontWeight:700, color:'#1F3A32' }}>🧑‍✈️ Add Driver</div>
-              <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
+              <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
             </div>
             <div style={{ padding:'22px 26px' }}>
               {/* Photo */}
               <div style={{ marginBottom:'20px', display:'flex', alignItems:'center', gap:'16px' }}>
-                <div style={{ width:'72px', height:'72px', borderRadius:'50%', overflow:'hidden', background:'rgba(11,57,47,0.07)', border:'2px solid rgba(242,154,19,0.20)', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>
+                <div style={{ width:'72px', height:'72px', borderRadius:'50%', overflow:'hidden', background:'rgba(255,255,255,0.8)', border:'2px solid rgba(242,154,19,0.20)', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>
                   {photo ? <img src={photo} style={{ width:'100%', height:'100%', objectFit:'cover' }} /> : '🧑‍✈️'}
                 </div>
                 <div>
@@ -346,7 +346,7 @@ export default function Drivers() {
                   <input type="file" accept="image/*" ref={uplRef} onChange={e=>{if(e.target.files?.[0]){const r=new FileReader();r.onload=ev=>{setPhoto(ev.target?.result as string);setEditingPhoto(true)};r.readAsDataURL(e.target.files![0])}}} style={{ display:'none' }} />
                   <div style={{ display:'flex', gap:'8px' }}>
                     <button type="button" onClick={()=>camRef.current?.click()} style={{ padding:'6px 12px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'#8A5200' }}>📷 Camera</button>
-                    <button type="button" onClick={()=>uplRef.current?.click()} style={{ padding:'6px 12px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>📁 Upload</button>
+                    <button type="button" onClick={()=>uplRef.current?.click()} style={{ padding:'6px 12px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>📁 Upload</button>
                     {photo && <button type="button" onClick={()=>setEditingPhoto(true)} style={{ padding:'6px 10px', borderRadius:'8px', fontSize:'11px', cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.20)', color:'#8A5200' }}>✏️ Edit</button>}
                     {photo && <button type="button" onClick={()=>setPhoto('')} style={{ padding:'6px 10px', borderRadius:'8px', fontSize:'11px', cursor:'pointer', fontFamily:'inherit', background:'rgba(231,76,60,0.08)', border:'1px solid rgba(231,76,60,0.20)', color:'#9B2C2C' }}>✕</button>}
                   </div>
@@ -356,7 +356,7 @@ export default function Drivers() {
               <div style={{ ...gl.label, marginBottom:'12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Basic Info</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                 {fld('Full name *', inp('name','text','e.g. James Kipchoge'), true)}
-                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
+                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
                 {fld('Phone *', inp('phone','tel','+254...'), true)}
                 {fld('Email (optional)', inp('email','email',''))}
                 {fld('National ID', inp('national_id','text','e.g. 12345678'))}
@@ -366,7 +366,7 @@ export default function Drivers() {
               <div style={{ ...gl.label, margin:'14px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Driving Documents</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                 {fld('Licence number', inp('licence_number','text','e.g. DL123456'))}
-                {fld('Licence class', <select value={form.licence_class} onChange={e=>setForm(f=>({...f,licence_class:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option>BCE</option><option>B</option><option>C</option><option>D</option><option>E</option></select>)}
+                {fld('Licence class', <select value={form.licence_class} onChange={e=>setForm(f=>({...f,licence_class:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option>BCE</option><option>B</option><option>C</option><option>D</option><option>E</option></select>)}
                 {fld('Licence expiry', inp('licence_expiry','date'))}
                 {fld('PSV badge number', inp('psv_badge_number','text','e.g. PSV12345'))}
                 {fld('PSV expiry', inp('psv_expiry','date'))}
@@ -380,10 +380,10 @@ export default function Drivers() {
                 {fld('Emergency phone', inp('emergency_phone','tel','+254...'))}
               </div>
 
-              {fld('Notes', <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Any notes about this driver..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'60px', resize:'none' }} />)}
+              {fld('Notes', <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Any notes about this driver..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'60px', resize:'none' }} />)}
 
               <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
-                <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
                 <button onClick={save} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'#8A5200', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Driver'}</button>
               </div>
             </div>

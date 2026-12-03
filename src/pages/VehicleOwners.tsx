@@ -13,7 +13,7 @@ interface Owner {
 }
 
 const gl = {
-  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  panel: { background:'linear-gradient(150deg,rgba(255,255,255,0.97),rgba(255,255,255,0.74))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
@@ -127,7 +127,7 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
   const inp = (key:string, type='text', placeholder='') => (
     <input type={type} placeholder={placeholder} value={(form as any)[key]}
       onChange={e=>setForm(f=>({...f,[key]:e.target.value}))}
-      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
+      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
   )
 
   return (
@@ -138,8 +138,8 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
           <button key={id} onClick={()=>setTab(id)} style={{ padding:'7px 16px', borderRadius:'20px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:tab===id?'rgba(242,154,19,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${tab===id?'rgba(242,154,19,0.35)':'rgba(255,255,255,0.10)'}`, color:tab===id?'rgba(242,154,19,0.90)':'rgba(255,255,255,0.40)' }}>{id.charAt(0).toUpperCase()+id.slice(1)}</button>
         ))}
       </div>
-      {tab==='payouts' && <div style={{ background:'rgba(11,57,47,0.07)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'14px', backdropFilter:'blur(14px)', padding:'40px', textAlign:'center' }}><div style={{ fontSize:'36px', marginBottom:'14px' }}>💵</div><div style={{ fontSize:'15px', fontWeight:700, color:'#4A5D55', marginBottom:'8px' }}>Owner Payouts</div><div style={{ fontSize:'12px', color:'#66766E', marginBottom:'20px' }}>Payout records live in the Finance section</div><button onClick={()=>navigate('/finance/payouts')} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>Finance — Owner Payouts →</button></div>}
-      {tab==='portal' && <div style={{ background:'rgba(11,57,47,0.07)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'14px', backdropFilter:'blur(14px)', padding:'40px', textAlign:'center' }}><div style={{ fontSize:'36px', marginBottom:'14px' }}>🔗</div><div style={{ fontSize:'15px', fontWeight:700, color:'#4A5D55', marginBottom:'8px' }}>Owner Self-Service Portal</div><div style={{ fontSize:'12px', color:'#66766E', marginBottom:'8px' }}>Coming soon — owners log in here to view their earnings and payout history</div><div style={{ fontSize:'11px', color:'#8A5200', marginTop:'12px' }}>For now, share payout details via WhatsApp from Finance → Owner Payouts</div></div>}
+      {tab==='payouts' && <div style={{ background:'rgba(255,255,255,0.8)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'14px', backdropFilter:'blur(14px)', padding:'40px', textAlign:'center' }}><div style={{ fontSize:'36px', marginBottom:'14px' }}>💵</div><div style={{ fontSize:'15px', fontWeight:700, color:'#4A5D55', marginBottom:'8px' }}>Owner Payouts</div><div style={{ fontSize:'12px', color:'#66766E', marginBottom:'20px' }}>Payout records live in the Finance section</div><button onClick={()=>navigate('/finance/payouts')} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>Finance — Owner Payouts →</button></div>}
+      {tab==='portal' && <div style={{ background:'rgba(255,255,255,0.8)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'14px', backdropFilter:'blur(14px)', padding:'40px', textAlign:'center' }}><div style={{ fontSize:'36px', marginBottom:'14px' }}>🔗</div><div style={{ fontSize:'15px', fontWeight:700, color:'#4A5D55', marginBottom:'8px' }}>Owner Self-Service Portal</div><div style={{ fontSize:'12px', color:'#66766E', marginBottom:'8px' }}>Coming soon — owners log in here to view their earnings and payout history</div><div style={{ fontSize:'11px', color:'#8A5200', marginTop:'12px' }}>For now, share payout details via WhatsApp from Finance → Owner Payouts</div></div>}
 
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'18px', flexWrap:'wrap', gap:'10px' }}>
         <div>
@@ -147,7 +147,7 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
           <div style={{ fontSize:'11px', color:'#8A5200', marginTop:'3px' }}>70/30 net profit split — owner receives 70%</div>
         </div>
         <div style={{ display:'flex', gap:'8px' }}>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, phone..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'190px' }} />
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, phone..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'190px' }} />
           <button onClick={()=>setShowAdd(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>+ Add owner</button>
         </div>
       </div>
@@ -217,9 +217,9 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
       {selected && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={()=>setSelected(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(11,57,47,0.07)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', overflowY:'auto', zIndex:1, padding:'24px' }}>
+          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(255,255,255,0.8)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', overflowY:'auto', zIndex:1, padding:'24px' }}>
             <div style={{ display:'flex', gap:'8px', marginBottom:'20px' }}>
-              <button onClick={()=>{setSelected(null);setEditingO(false)}} style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit' }}>✕ Close</button>
+              <button onClick={()=>{setSelected(null);setEditingO(false)}} style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit' }}>✕ Close</button>
               <button onClick={()=>startEditOwner(selected)} style={{ background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.30)', borderRadius:'8px', padding:'6px 14px', color:'#8A5200', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', fontWeight:600 }}>✏️ Edit</button>
             </div>
             {editingO && (
@@ -229,7 +229,7 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
                   <div key={key} style={{ marginBottom:'8px' }}>
                     <div style={{ fontSize:'10px', color:'#66766E', marginBottom:'3px', textTransform:'uppercase', letterSpacing:'0.5px' }}>{label}</div>
                     <input value={editOForm[key]} onChange={e=>setEditOForm((f:any)=>({...f,[key]:e.target.value}))}
-                      style={{ width:'100%', padding:'8px 10px', borderRadius:'8px', fontSize:'13px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' }} />
+                      style={{ width:'100%', padding:'8px 10px', borderRadius:'8px', fontSize:'13px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', boxSizing:'border-box' }} />
                   </div>
                 ))}
                 <div style={{ display:'flex', gap:'8px', marginTop:'12px' }}>
@@ -281,9 +281,9 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
             <div style={{ marginBottom:'16px' }}>
               <div style={{ ...gl.label, marginBottom:'10px' }}>Vehicles Deposited with PSK</div>
               {ownerVehicles(selected).length===0
-                ? <div style={{ fontSize:'12px', color:'#66766E', padding:'12px', background:'rgba(11,57,47,0.07)', borderRadius:'9px' }}>No vehicles linked yet. Link vehicles by setting "Owner" in Registry Board.</div>
+                ? <div style={{ fontSize:'12px', color:'#66766E', padding:'12px', background:'rgba(255,255,255,0.8)', borderRadius:'9px' }}>No vehicles linked yet. Link vehicles by setting "Owner" in Registry Board.</div>
                 : ownerVehicles(selected).map(v=>(
-                  <div key={v.id} onClick={()=>navigate('/fleet/vehicles')} style={{ padding:'10px 14px', background:'rgba(11,57,47,0.07)', borderRadius:'9px', marginBottom:'6px', cursor:'pointer', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                  <div key={v.id} onClick={()=>navigate('/fleet/vehicles')} style={{ padding:'10px 14px', background:'rgba(255,255,255,0.8)', borderRadius:'9px', marginBottom:'6px', cursor:'pointer', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                     <div>
                       <div style={{ fontSize:'13px', fontWeight:700, color:'#1F3A32' }}>{v.reg}</div>
                       <div style={{ fontSize:'10px', color:'#66766E', marginTop:'1px' }}>{v.make} {v.model}</div>
@@ -312,18 +312,18 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
       {/* ADD OWNER MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'560px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.23)' }}>
-            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(11,57,47,0.07)', zIndex:1 }}>
+          <div style={{ background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'560px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.23)' }}>
+            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(255,255,255,0.8)', zIndex:1 }}>
               <div>
                 <div style={{ fontSize:'15px', fontWeight:700, color:'#1F3A32' }}>🚙 Add Vehicle Owner</div>
                 <div style={{ fontSize:'11px', color:'#8A5200', marginTop:'2px' }}>70/30 net profit split</div>
               </div>
-              <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
+              <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
             </div>
             <div style={{ padding:'22px 26px' }}>
               {/* Photo */}
               <div style={{ marginBottom:'20px', display:'flex', alignItems:'center', gap:'16px' }}>
-                <div style={{ width:'72px', height:'72px', borderRadius:'50%', overflow:'hidden', background:'rgba(11,57,47,0.07)', border:'2px solid rgba(242,154,19,0.20)', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>
+                <div style={{ width:'72px', height:'72px', borderRadius:'50%', overflow:'hidden', background:'rgba(255,255,255,0.8)', border:'2px solid rgba(242,154,19,0.20)', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px' }}>
                   {photo ? <img src={photo} style={{ width:'100%', height:'100%', objectFit:'cover' }} /> : '🚙'}
                 </div>
                 <div>
@@ -332,7 +332,7 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
                   <input type="file" accept="image/*" ref={uplRef} onChange={e=>{if(e.target.files?.[0]){const r=new FileReader();r.onload=ev=>{setPhoto(ev.target?.result as string);setEditingPhoto(true)};r.readAsDataURL(e.target.files![0])}}} style={{ display:'none' }} />
                   <div style={{ display:'flex', gap:'8px' }}>
                     <button type="button" onClick={()=>camRef.current?.click()} style={{ padding:'6px 12px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'#8A5200' }}>📷 Camera</button>
-                    <button type="button" onClick={()=>uplRef.current?.click()} style={{ padding:'6px 12px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>📁 Upload</button>
+                    <button type="button" onClick={()=>uplRef.current?.click()} style={{ padding:'6px 12px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>📁 Upload</button>
                     {photo && <button type="button" onClick={()=>setEditingPhoto(true)} style={{ padding:'6px 10px', borderRadius:'8px', fontSize:'11px', cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.20)', color:'#8A5200' }}>✏️ Edit</button>}
                     {photo && <button type="button" onClick={()=>setPhoto('')} style={{ padding:'6px 10px', borderRadius:'8px', fontSize:'11px', cursor:'pointer', fontFamily:'inherit', background:'rgba(231,76,60,0.08)', border:'1px solid rgba(231,76,60,0.20)', color:'#9B2C2C' }}>✕</button>}
                   </div>
@@ -342,7 +342,7 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
               <div style={{ ...gl.label, marginBottom:'12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Personal Info</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                 {fld('Full name *', inp('name','text','e.g. David Kamau'), true)}
-                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
+                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
                 {fld('Phone *', inp('phone','tel','+254...'), true)}
                 {fld('Email (optional)', inp('email','email',''))}
                 {fld('National ID', inp('national_id','text','e.g. 12345678'))}
@@ -361,10 +361,10 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
                 {fld('Bank account number', inp('bank_account','text','e.g. 0123456789'))}
               </div>
 
-              {fld('Notes', <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Any notes about this owner..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'60px', resize:'none' }} />)}
+              {fld('Notes', <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Any notes about this owner..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'60px', resize:'none' }} />)}
 
               <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
-                <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                <button onClick={()=>{setShowAdd(false);setPhoto('')}} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.8)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
                 <button onClick={save} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'#8A5200', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Owner'}</button>
               </div>
             </div>
