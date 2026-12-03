@@ -142,5 +142,7 @@ for (const role of Object.keys(ROLES)) {
 fs.writeFileSync(OUT, JSON.stringify({ capturedAt: NOW_ISO, results, enforcement }, null, 2))
 console.log('\nrole x route (B=blocked screen, A=page rendered, K=master-key prompt, O=owner sign-in required, R=redirected):')
 for (const role of Object.keys(ROLES)) console.log(role.padEnd(13), probes.map(([r]) => { const e = enforcement[role][r]; return (r + ':' + (e.unlockedBox ? 'K' : e.ownerGate ? 'O' : e.blocked ? 'B' : e.finalPath !== r ? 'R' : 'A')).padEnd(22) }).join(''))
-console.log(`\n${results.filter(r => r.pass).length} passed, ${results.filter(r => !r.pass).length} failed`)
+const passed = results.filter(r => r.pass).length
+console.log(`\n${passed} passed, ${results.filter(r => !r.pass).length} failed`)
+const minPass = Number(arg('min-pass', '0')); if (passed < minPass) { console.log(`REGRESSION: expected at least ${minPass} passing checks`); process.exitCode = 1 }
 await browser.close(); srv.close()

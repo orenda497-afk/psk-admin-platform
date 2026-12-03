@@ -43,6 +43,15 @@ jobs:
           node run.mjs --dist "$RUNNER_TEMP/dist-off" --out "$RUNNER_TEMP/res" --no-shots
           node print-baseline.mjs --dist "$RUNNER_TEMP/dist-off" --out "$RUNNER_TEMP/res/printed"
           node compare.mjs ../docs/redesign/baseline/results "$RUNNER_TEMP/res"
+      - name: Financial write payloads must match the baseline
+        working-directory: redesign-harness
+        run: node financial-payloads.mjs --dist "$RUNNER_TEMP/dist-off" --out "$RUNNER_TEMP/fin.json" --compare ../docs/redesign/baseline/a/financial-writes-baseline.json
+      - name: Rental agreement and handover print templates must match the baseline
+        working-directory: redesign-harness
+        run: node print-baseline-2.mjs --dist "$RUNNER_TEMP/dist-off" --out "$RUNNER_TEMP/print2" --compare ../docs/redesign/baseline/a/printed2/printed-baseline-agreement-handover.json
+      - name: Authentication and role-enforcement checks (at least the recorded number must pass)
+        working-directory: redesign-harness
+        run: node auth-flows.mjs --dist "$RUNNER_TEMP/dist-off" --out "$RUNNER_TEMP/auth.json" --min-pass 15
       - uses: actions/upload-artifact@v4
         if: always()
         with:
