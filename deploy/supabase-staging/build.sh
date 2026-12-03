@@ -56,6 +56,16 @@ diff <(grep -v '^ext ' /tmp/pkg_before.txt) <(grep -v '^ext ' /tmp/pkg_rolled.tx
 if PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -f $D/99-rollback.sql >/dev/null 2>&1; then echo "FAIL: rollback ran without confirmation"; exit 1; fi
 PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -f $D/02-migration.sql >/dev/null
 PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -f $D/03-verify.sql | grep -q "VERIFY OK"
+# 4b. platform event-trigger functions (Supabase's rls_auto_enable) must not fail verification, while real application functions still must
+PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -c "create function public.rls_auto_enable() returns event_trigger language plpgsql security definer set search_path=pg_catalog as \$\$ begin null; end \$\$; grant execute on function public.rls_auto_enable() to anon, authenticated, service_role" >/dev/null
+PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -f $D/03-verify.sql 2>&1 | grep -q "VERIFY OK"
+PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -c "create function public.leaky_app_function() returns int language sql as 'select 1'; grant execute on function public.leaky_app_function() to anon" >/dev/null
+if PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -f $D/03-verify.sql >/dev/null 2>&1; then echo "FAIL: verify accepted an application function callable by anon"; exit 1; fi
+PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -c "revoke execute on function public.leaky_app_function() from anon, public; drop function public.leaky_app_function()" >/dev/null
+PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -c "create function public.ungranted_app_function() returns int language sql as 'select 1'; revoke execute on function public.ungranted_app_function() from public, anon, authenticated" >/dev/null
+if PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -f $D/03-verify.sql >/dev/null 2>&1; then echo "FAIL: verify accepted an application function without an explicit staff grant"; exit 1; fi
+PGDATABASE=pkg_after psql -q -v ON_ERROR_STOP=1 -c "drop function public.ungranted_app_function(); drop function public.rls_auto_enable()" >/dev/null
+echo "verify distinguishes platform event-trigger functions from application functions"
 # 5. the staging marker is a real gate (each case must be REFUSED)
 refuse(){ if "$@" >/dev/null 2>&1; then echo "FAIL: should have been refused: $*"; exit 1; fi; }
 mkdb(){ psql -q -d postgres -c "drop database if exists $1" -c "create database $1"; sed '/^create role /d' $S/digital-auth.fixture.sql | PGDATABASE=$1 psql -q -v ON_ERROR_STOP=1 >/dev/null 2>&1 || true; }

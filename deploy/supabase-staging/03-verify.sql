@@ -7,9 +7,14 @@ begin
  if (select name from public.psk_environment) is distinct from 'staging' then raise exception 'VERIFY FAILED: database is not marked as staging'; end if;
  if has_table_privilege('anon','public.psk_environment','select') or has_table_privilege('authenticated','public.psk_environment','select') or not has_table_privilege('service_role','public.psk_environment','select') or not (select relrowsecurity from pg_class where oid='public.psk_environment'::regclass) then raise exception 'VERIFY FAILED: marker table permissions are wrong'; end if;
  if not exists(select 1 from pg_namespace where nspname='reservation_private') or not exists(select 1 from pg_namespace where nspname='digital_private') then raise exception 'VERIFY FAILED: schemas are not installed'; end if;
+ -- Platform-managed EVENT TRIGGER functions (for example Supabase's rls_auto_enable) are not application functions: they cannot be called through the Data API
+ -- (PostgreSQL refuses to run an event trigger function outside an event) and Supabase owns their grants. They are skipped by the two application-function scans
+ -- below and listed here for transparency. Every other public function is still checked.
+ select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prorettype='event_trigger'::regtype;
+ if bad is not null then raise notice 'verify: skipping platform event-trigger functions: %',bad; end if;
  -- 1. nobody anonymous can run anything we created in public (the private schemas are closed by schema permission, checked in section 3)
  select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-  where n.nspname='public' and not exists(select 1 from pg_depend d where d.objid=p.oid and d.deptype='e') and p.prokind='f' and p.proname<>'studio_published'
+  where n.nspname='public' and not exists(select 1 from pg_depend d where d.objid=p.oid and d.deptype='e') and p.prokind='f' and p.proname<>'studio_published' and p.prorettype<>'event_trigger'::regtype
     and (has_function_privilege('anon',p.oid,'execute') or exists(select 1 from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a where a.grantee=0 and a.privilege_type='EXECUTE'));
  if bad is not null then raise exception 'VERIFY FAILED: anon can execute: %',bad; end if;
  select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
@@ -30,7 +35,7 @@ begin
  if bad is not null then raise exception 'VERIFY FAILED: service role cannot run: %',bad; end if;
  -- 2b. grants are EXPLICIT (new Supabase projects do not grant new public objects to API roles automatically): every staff function names `authenticated`, every server function names `service_role`
  select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-  where n.nspname='public' and p.prokind='f' and not exists(select 1 from pg_depend d where d.objid=p.oid and d.deptype='e') and not (p.proname=any(svc))
+  where n.nspname='public' and p.prokind='f' and not exists(select 1 from pg_depend d where d.objid=p.oid and d.deptype='e') and not (p.proname=any(svc)) and p.prorettype<>'event_trigger'::regtype
     and not exists(select 1 from aclexplode(p.proacl) a where a.grantee=(select oid from pg_roles where rolname='authenticated') and a.privilege_type='EXECUTE');
  if bad is not null then raise exception 'VERIFY FAILED: staff functions lack an explicit grant to authenticated: %',bad; end if;
  select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
