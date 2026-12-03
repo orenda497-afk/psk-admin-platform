@@ -477,7 +477,7 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       )}
 
       {/* OWNER PAYOUTS */}
-      {tab==='payouts' && (
+      {tab==='payouts' && userRole==='owner' && (
         <div>
           <div style={{display:'flex',justifyContent:'space-between',marginBottom:'16px'}}>
             <div><div style={{fontSize:'13px',fontWeight:700,color:'rgba(255,255,255,0.88)'}}>Owner Payouts</div><div style={{fontSize:'11px',color:'rgba(255,215,0,0.55)',marginTop:'3px'}}>70% of net revenue to vehicle owners</div></div>
