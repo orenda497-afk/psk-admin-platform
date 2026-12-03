@@ -152,9 +152,9 @@ export default function LoginPage({ onLogin }: Props) {
   return (
     <main style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', position:'relative', overflow:'hidden', fontFamily:'system-ui,sans-serif' }}>
       <div style={{ position:'absolute', inset:0, backgroundImage:'url(/branding/registry-landrover-bg.jpg)', backgroundSize:'cover', backgroundPosition:'center', filter:'brightness(1.0) saturate(1.3) contrast(1.05)' }} />
-      <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(7,42,34,0.10),rgba(27,77,92,0.08),rgba(7,42,34,0.15))' }} />
+      <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(7,42,34,0.10),rgba(22,85,70,0.08),rgba(7,42,34,0.15))' }} />
 
-      <div style={{ position:'relative', zIndex:10, width:'100%', maxWidth:'420px', margin:'0 20px', background:'rgba(8,18,30,0.88)', border:'1.5px solid rgba(255,255,255,0.10)', borderRadius:'20px', backdropFilter:'blur(32px)', boxShadow:'0 32px 80px rgba(0,0,0,0.60)', padding:'40px 36px' }}>
+      <div style={{ position:'relative', zIndex:10, width:'100%', maxWidth:'420px', margin:'0 20px', background:'rgba(7,42,34,0.88)', border:'1.5px solid rgba(255,255,255,0.10)', borderRadius:'20px', backdropFilter:'blur(32px)', boxShadow:'0 32px 80px rgba(0,0,0,0.60)', padding:'40px 36px' }}>
 
         {/* Logo — always visible */}
         <div style={{ textAlign:'center', marginBottom:'28px' }}>

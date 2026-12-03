@@ -90,7 +90,7 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
     const win = window.open('','_blank'); if (!win) return
     const oveh = ownerVehicles(o)
     win.document.write(`<html><head><title>PSK — Vehicle Owner — ${o.name}</title>
-    <style>body{font-family:Arial,sans-serif;padding:40px;color:#1a1a1a;}.header{background:#F29A13;padding:20px;display:flex;align-items:center;gap:16px;}.stripe{height:5px;background:linear-gradient(90deg,#F29A13,#F29A13,#2D5F3F,#1B4D5C);}.banner{background:#2D5F3F;padding:10px 20px;color:#F29A13;font-size:18px;font-weight:700;}.body{padding:24px;background:#FFFDF7;}table{width:100%;border-collapse:collapse;}td{padding:10px;border-bottom:1px solid #E0D5C0;font-size:13px;}.label{color:#777;width:40%;}.footer{background:#2D5F3F;padding:10px;text-align:center;color:#F29A13;font-size:11px;}.note{background:#FFF8E0;border:1px solid #F29A13;padding:12px;border-radius:6px;margin-top:20px;font-size:12px;}</style>
+    <style>body{font-family:Arial,sans-serif;padding:40px;color:#1a1a1a;}.header{background:#F29A13;padding:20px;display:flex;align-items:center;gap:16px;}.stripe{height:5px;background:linear-gradient(90deg,#F29A13,#F29A13,#2D5F3F,#165546);}.banner{background:#2D5F3F;padding:10px 20px;color:#F29A13;font-size:18px;font-weight:700;}.body{padding:24px;background:#FFFDF7;}table{width:100%;border-collapse:collapse;}td{padding:10px;border-bottom:1px solid #E0D5C0;font-size:13px;}.label{color:#777;width:40%;}.footer{background:#2D5F3F;padding:10px;text-align:center;color:#F29A13;font-size:11px;}.note{background:#FFF8E0;border:1px solid #F29A13;padding:12px;border-radius:6px;margin-top:20px;font-size:12px;}</style>
     </head><body>
     <div class="header"><img src="${window.location.origin}/branding/psk-logo.png" style="width:60px;height:60px;border-radius:50%;"><div><div style="font-size:20px;font-weight:800;">PSK Safaris & Car Rentals</div><div style="font-size:11px;">${o.branch==='eldoret'?'64 Plaza, Eldoret | Tel: +254 751 855 180':'174 Pamba Road, Kisumu | Tel: +254 741 186 538'}</div></div></div>
     <div class="stripe"></div><div class="banner">VEHICLE OWNER PARTNER PROFILE</div>
@@ -217,7 +217,7 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
       {selected && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={()=>setSelected(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(6,16,28,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
+          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(7,42,34,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
             <div style={{ display:'flex', gap:'8px', marginBottom:'20px' }}>
               <button onClick={()=>{setSelected(null);setEditingO(false)}} style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', padding:'6px 12px', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit' }}>✕ Close</button>
               <button onClick={()=>startEditOwner(selected)} style={{ background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.30)', borderRadius:'8px', padding:'6px 14px', color:'rgba(242,154,19,0.90)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', fontWeight:600 }}>✏️ Edit</button>
@@ -312,8 +312,8 @@ export default function VehicleOwners({ defaultTab = 'owners' }: { defaultTab?: 
       {/* ADD OWNER MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(8,18,30,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'560px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
-            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(8,18,30,0.97)', zIndex:1 }}>
+          <div style={{ background:'rgba(7,42,34,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'560px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
+            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(7,42,34,0.97)', zIndex:1 }}>
               <div>
                 <div style={{ fontSize:'15px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>🚙 Add Vehicle Owner</div>
                 <div style={{ fontSize:'11px', color:'rgba(242,154,19,0.55)', marginTop:'2px' }}>70/30 net profit split</div>

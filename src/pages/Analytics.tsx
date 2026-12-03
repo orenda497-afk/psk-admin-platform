@@ -8,7 +8,7 @@ const gl = {
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
-const TIP = { contentStyle:{ background:'rgba(6,16,28,0.96)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', fontSize:'11px' }, labelStyle:{ color:'rgba(255,255,255,0.80)' }, itemStyle:{ color:'rgba(255,255,255,0.65)' } }
+const TIP = { contentStyle:{ background:'rgba(7,42,34,0.96)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', fontSize:'11px' }, labelStyle:{ color:'rgba(255,255,255,0.80)' }, itemStyle:{ color:'rgba(255,255,255,0.65)' } }
 
 export default function Analytics() {
   const navigate = useNavigate()

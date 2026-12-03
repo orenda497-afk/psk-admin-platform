@@ -344,7 +344,7 @@ export default function Reminders() {
       {/* ADD MANUAL REMINDER MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(8,18,30,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'480px', boxShadow:'0 24px 80px rgba(0,0,0,0.65)', padding:'24px 28px' }}>
+          <div style={{ background:'rgba(7,42,34,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'480px', boxShadow:'0 24px 80px rgba(0,0,0,0.65)', padding:'24px 28px' }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'20px' }}>
               <div style={{ fontSize:'15px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>{editRId ? 'Edit Reminder' : 'Add Reminder'}</div>
               <button onClick={() => { setShowAdd(false); setEditRId(null) }} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.45)', cursor:'pointer', fontFamily:'inherit' }}>✕</button>

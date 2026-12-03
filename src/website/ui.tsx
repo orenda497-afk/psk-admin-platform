@@ -9,7 +9,7 @@ export const labelStyle:React.CSSProperties={fontSize:'11px',fontWeight:600,lett
 export const pageStyle:React.CSSProperties={padding:'28px 32px 36px',background:C.ivory,color:C.ink,minHeight:'100%',fontSize:'14px',lineHeight:1.5}
 export const titleStyle:React.CSSProperties={fontSize:'24px',fontWeight:800,letterSpacing:'-0.4px',color:C.forest,marginBottom:'4px'}
 export const subtitleStyle:React.CSSProperties={fontSize:'13px',color:C.muted,marginBottom:'20px'}
-export const inputStyle:React.CSSProperties={width:'100%',border:`1px solid #B9C7BC`,borderRadius:'9px',padding:'8px 11px',fontSize:'13px',fontFamily:'inherit',color:C.ink,background:C.white}
+export const inputStyle:React.CSSProperties={width:'100%',WebkitTextFillColor:'currentColor',border:`1px solid #B9C7BC`,borderRadius:'9px',padding:'8px 11px',fontSize:'13px',fontFamily:'inherit',color:C.ink,background:C.white}
 
 export type Tone='gold'|'danger'|'ghost'
 const BTN:Record<Tone,React.CSSProperties>={

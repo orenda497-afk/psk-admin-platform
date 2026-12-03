@@ -216,7 +216,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
         <div style={{ display:'flex', gap:'8px' }}>
           {tab === 'vehicles' && <button onClick={()=>navigate('/registry')} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Register vehicle</button>}
           {tab === 'maintenance' && <button onClick={()=>setShowSvc(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,183,77,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(255,183,77,0.32)', color:'rgba(255,183,77,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🔧 Log service</button>}
-          {tab === 'fuel' && <button onClick={()=>setShowFuel(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(27,77,92,0.09))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>⛽ Log fuel</button>}
+          {tab === 'fuel' && <button onClick={()=>setShowFuel(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(22,85,70,0.09))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>⛽ Log fuel</button>}
           {tab === 'compliance' && <button onClick={()=>navigate('/reminders')} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>🔔 View reminders</button>}
         </div>
       </div>
@@ -351,7 +351,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
       {/* ── RECEIPT VIEWER MODAL ── */}
       {selectedSvc && (
         <div style={{ position:'fixed', inset:0, zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.80)', backdropFilter:'blur(12px)' }}>
-          <div style={{ background:'rgba(8,18,30,0.98)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'600px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.70)', padding:'24px' }}>
+          <div style={{ background:'rgba(7,42,34,0.98)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'600px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.70)', padding:'24px' }}>
             {/* Header */}
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'16px' }}>
               <div>
@@ -491,7 +491,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                 <div style={{ fontSize:'36px', marginBottom:'14px' }}>⛽</div>
                 <div style={{ fontSize:'15px', fontWeight:600, color:'rgba(255,255,255,0.50)', marginBottom:'8px' }}>No fuel records yet</div>
                 <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.28)', marginBottom:'20px' }}>Log every refuel to track consumption and detect anomalies</div>
-                <button onClick={()=>setShowFuel(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(27,77,92,0.09))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>⛽ Log first refuel</button>
+                <button onClick={()=>setShowFuel(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(22,85,70,0.09))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>⛽ Log first refuel</button>
               </div>
             ) : (
               <table style={{ width:'100%', borderCollapse:'collapse' }}>
@@ -610,7 +610,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
       {selectedV && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={()=>setSelectedV(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(6,16,28,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
+          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(7,42,34,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
             <div style={{ display:'flex', gap:'8px', marginBottom:'20px' }}>
               <button onClick={()=>{setSelectedV(null);setEditingV(false)}} style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', padding:'6px 12px', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit' }}>✕ Close</button>
               <button onClick={()=>startEditVehicle(selectedV)} style={{ background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.30)', borderRadius:'8px', padding:'6px 14px', color:'rgba(242,154,19,0.90)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', fontWeight:600 }}>✏️ Edit Vehicle</button>
@@ -714,7 +714,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
       {/* ── LOG SERVICE MODAL ── */}
       {showSvc && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(8,18,30,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'500px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
+          <div style={{ background:'rgba(7,42,34,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'500px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
             <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div style={{ fontSize:'15px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>🔧 Log Service</div>
               <button onClick={()=>setShowSvc(false)} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.45)', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
@@ -757,7 +757,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
       {/* ── LOG FUEL MODAL ── */}
       {showFuel && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(8,18,30,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'500px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
+          <div style={{ background:'rgba(7,42,34,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'500px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
             <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
               <div style={{ fontSize:'15px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>⛽ Log Fuel</div>
               <button onClick={()=>setShowFuel(false)} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.45)', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
@@ -792,7 +792,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
 
               <div style={{ display:'flex', gap:'10px' }}>
                 <button onClick={()=>setShowFuel(false)} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-                <button onClick={saveFuel} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(100,181,246,0.18),rgba(27,77,92,0.10))', border:'1.5px solid rgba(100,181,246,0.38)', color:'rgba(100,181,246,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Fuel Record'}</button>
+                <button onClick={saveFuel} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(100,181,246,0.18),rgba(22,85,70,0.10))', border:'1.5px solid rgba(100,181,246,0.38)', color:'rgba(100,181,246,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Fuel Record'}</button>
               </div>
             </div>
           </div>

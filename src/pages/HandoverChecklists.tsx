@@ -199,7 +199,7 @@ export default function HandoverChecklists() {
           <button onClick={() => { setAddType('checkout'); setForm(f=>({...f,type:'checkout'})); setShowAdd(true) }} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(129,199,132,0.16),rgba(45,95,63,0.10))', border:'1.5px solid rgba(129,199,132,0.32)', color:'rgba(129,199,132,0.95)', cursor:'pointer', fontFamily:'inherit' }}>
             🚗 Check-out
           </button>
-          <button onClick={() => { setAddType('checkin'); setForm(f=>({...f,type:'checkin'})); setShowAdd(true) }} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(27,77,92,0.10))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>
+          <button onClick={() => { setAddType('checkin'); setForm(f=>({...f,type:'checkin'})); setShowAdd(true) }} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(22,85,70,0.10))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>
             🔄 Check-in
           </button>
         </div>
@@ -217,7 +217,7 @@ export default function HandoverChecklists() {
             <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.20)', marginBottom:'24px' }}>Photos + signatures eliminate all damage disputes.</div>
             <div style={{ display:'flex', gap:'10px', justifyContent:'center' }}>
               <button onClick={() => { setForm(f=>({...f,type:'checkout'})); setShowAdd(true) }} style={{ padding:'10px 20px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(129,199,132,0.16),rgba(45,95,63,0.10))', border:'1.5px solid rgba(129,199,132,0.32)', color:'rgba(129,199,132,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🚗 First check-out</button>
-              <button onClick={() => { setForm(f=>({...f,type:'checkin'})); setShowAdd(true) }} style={{ padding:'10px 20px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(27,77,92,0.10))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🔄 First check-in</button>
+              <button onClick={() => { setForm(f=>({...f,type:'checkin'})); setShowAdd(true) }} style={{ padding:'10px 20px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(22,85,70,0.10))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🔄 First check-in</button>
             </div>
           </div>
         ) : (
@@ -275,7 +275,7 @@ export default function HandoverChecklists() {
       {selected && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={() => setSelected(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(6,16,28,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
+          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(7,42,34,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
             <button onClick={() => setSelected(null)} style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', padding:'6px 12px', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', marginBottom:'20px' }}>✕ Close</button>
             <span style={{ fontSize:'10px', fontWeight:600, padding:'3px 10px', borderRadius:'20px',
               color: selected.type === 'checkout' ? 'rgba(129,199,132,0.95)' : 'rgba(100,181,246,0.95)',
@@ -345,8 +345,8 @@ export default function HandoverChecklists() {
       {/* NEW CHECKLIST MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(8,18,30,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'620px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
-            <div style={{ padding:'22px 28px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(8,18,30,0.97)', zIndex:1 }}>
+          <div style={{ background:'rgba(7,42,34,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'620px', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
+            <div style={{ padding:'22px 28px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(7,42,34,0.97)', zIndex:1 }}>
               <div>
                 <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>
                   {form.type === 'checkout' ? '🚗 Vehicle Check-out' : '🔄 Vehicle Check-in'}
@@ -499,7 +499,7 @@ export default function HandoverChecklists() {
 
               <div style={{ display:'flex', gap:'12px' }}>
                 <button onClick={() => setShowAdd(false)} style={{ flex:1, padding:'13px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-                <button onClick={saveChecklist} disabled={saving} style={{ flex:2, padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:`linear-gradient(135deg,${form.type==='checkout'?'rgba(129,199,132,0.18),rgba(45,95,63,0.10)':'rgba(100,181,246,0.18),rgba(27,77,92,0.10)'})`, border:`1.5px solid ${form.type==='checkout'?'rgba(129,199,132,0.38)':'rgba(100,181,246,0.38)'}`, color:form.type==='checkout'?'rgba(129,199,132,0.95)':'rgba(100,181,246,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>
+                <button onClick={saveChecklist} disabled={saving} style={{ flex:2, padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:`linear-gradient(135deg,${form.type==='checkout'?'rgba(129,199,132,0.18),rgba(45,95,63,0.10)':'rgba(100,181,246,0.18),rgba(22,85,70,0.10)'})`, border:`1.5px solid ${form.type==='checkout'?'rgba(129,199,132,0.38)':'rgba(100,181,246,0.38)'}`, color:form.type==='checkout'?'rgba(129,199,132,0.95)':'rgba(100,181,246,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>
                   {saving ? 'Saving...' : form.type === 'checkout' ? '🚗 Complete Check-out' : '🔄 Complete Check-in'}
                 </button>
               </div>
@@ -530,7 +530,7 @@ export default function HandoverChecklists() {
                   <div style={{ fontSize:'11px', color:'rgba(0,0,0,0.55)', marginTop:'2px' }}>{new Date(printChecklist.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div>
                 </div>
               </div>
-              <div style={{ height:'5px', background:'linear-gradient(90deg,#F29A13,#F29A13,#2D5F3F,#1B4D5C)' }} />
+              <div style={{ height:'5px', background:'linear-gradient(90deg,#F29A13,#F29A13,#2D5F3F,#165546)' }} />
               <div style={{ background:'#2D5F3F', padding:'10px 28px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                 <div style={{ fontSize:'16px', fontWeight:700, color:'#F29A13' }}>
                   VEHICLE {printChecklist.type === 'checkout' ? 'CHECK-OUT' : 'CHECK-IN'} REPORT

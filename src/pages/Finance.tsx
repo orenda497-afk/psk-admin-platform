@@ -644,7 +644,7 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       {/* EXPENSE MODAL */}
       {showExp && (
         <div style={{position:'fixed',inset:0,zIndex:100,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.65)',backdropFilter:'blur(8px)'}}>
-          <div style={{background:'rgba(8,18,30,0.97)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(0,0,0,0.65)'}}>
+          <div style={{background:'rgba(7,42,34,0.97)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(0,0,0,0.65)'}}>
             <div style={{padding:'20px 26px',borderBottom:'1px solid rgba(255,255,255,0.08)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <div style={{fontSize:'15px',fontWeight:700,color:'rgba(255,255,255,0.92)'}}>{editExpId ? '✏️ Edit Expense' : '💸 Log Expense'}</div>
               <button onClick={()=>{setShowExp(false);setReceipt('');setEditExpId(null)}} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.10)',color:'rgba(255,255,255,0.45)',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
@@ -685,7 +685,7 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       {/* M-PESA MODAL */}
       {showMp && (
         <div style={{position:'fixed',inset:0,zIndex:100,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.65)',backdropFilter:'blur(8px)'}}>
-          <div style={{background:'rgba(8,18,30,0.97)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(0,0,0,0.65)'}}>
+          <div style={{background:'rgba(7,42,34,0.97)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:'18px',width:'500px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(0,0,0,0.65)'}}>
             <div style={{padding:'20px 26px',borderBottom:'1px solid rgba(255,255,255,0.08)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <div><div style={{fontSize:'15px',fontWeight:700,color:'rgba(255,255,255,0.92)'}}>📱 Log M-Pesa Transaction</div><div style={{fontSize:'11px',color:'rgba(129,199,132,0.65)',marginTop:'2px'}}>Match to invoice → receipt auto-created → WhatsApp sent to client</div></div>
               <button onClick={()=>setShowMp(false)} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.10)',color:'rgba(255,255,255,0.45)',cursor:'pointer',fontFamily:'inherit'}}>✕</button>
@@ -715,7 +715,7 @@ export default function Finance({ currentBranch='eldoret', defaultTab='dashboard
       {/* PAYOUT MODAL */}
       {showPo && (
         <div style={{position:'fixed',inset:0,zIndex:100,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.65)',backdropFilter:'blur(8px)'}}>
-          <div style={{background:'rgba(8,18,30,0.97)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:'18px',width:'460px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(0,0,0,0.65)'}}>
+          <div style={{background:'rgba(7,42,34,0.97)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:'18px',width:'460px',maxHeight:'90vh',overflowY:'auto',boxShadow:'0 24px 80px rgba(0,0,0,0.65)'}}>
             <div style={{padding:'20px 26px',borderBottom:'1px solid rgba(255,255,255,0.08)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <div><div style={{fontSize:'15px',fontWeight:700,color:'rgba(255,255,255,0.92)'}}>💵 Calculate Owner Payout</div><div style={{fontSize:'11px',color:'rgba(242,154,19,0.55)',marginTop:'2px'}}>Owner receives 70% of net revenue</div></div>
               <button onClick={()=>setShowPo(false)} style={{width:'28px',height:'28px',borderRadius:'8px',background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.10)',color:'rgba(255,255,255,0.45)',cursor:'pointer',fontFamily:'inherit'}}>✕</button>

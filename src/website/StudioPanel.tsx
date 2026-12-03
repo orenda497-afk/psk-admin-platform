@@ -98,7 +98,7 @@ export default function StudioPanel({onChanged}:{onChanged?:()=>void}){
      {q.kind==='image'?<img src={q.preview} alt="" style={{width:'100%',height:'110px',objectFit:'cover',borderRadius:'8px'}}/>:<video src={q.preview} muted preload="metadata" style={{width:'100%',height:'110px',objectFit:'cover',borderRadius:'8px',background:'#000'}}/>}
      <div style={{fontSize:'12px',fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}} title={q.file.name}>{q.kind==='video'?'🎬 ':''}{q.file.name}</div>
      <div style={{fontSize:'11px',color:C.muted}}>{formatBytes(q.file.size)} · {q.kind==='video'?'video':'photo'}</div>
-     <input value={q.caption} maxLength={300} disabled={q.status==='uploading'||q.status==='done'} placeholder="Caption (optional)" aria-label={`Caption for ${q.file.name}`} onChange={e=>patch(q.key,{caption:e.target.value})} style={inputStyle}/>
+     <input value={q.caption} maxLength={300} disabled={q.status==='uploading'||q.status==='done'} placeholder="Caption (optional)" aria-label={`Caption for ${q.file.name}`} onChange={e=>patch(q.key,{caption:e.target.value})} style={{...inputStyle,background:q.status==='ready'||q.status==='failed'?C.white:C.sage,opacity:1}}/>
      {q.status==='uploading'&&<Bar v={q.progress}/>}
      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
       <Pill tone={q.status==='done'?'ok':q.status==='failed'?'bad':q.status==='uploading'?'info':'mute'}>{q.status==='done'?'Uploaded':q.status==='failed'?'Failed':q.status==='uploading'?`${Math.round(q.progress*100)}%`:'Ready'}</Pill>

@@ -218,7 +218,7 @@ export default function ProfilePanel({
         background:'rgba(0,0,0,0.45)', backdropFilter:'blur(2px)' }} />
 
       <div style={{ position:'fixed', top:0, left:0, bottom:0, width:'310px', zIndex:201,
-        background:'rgba(8,18,30,0.97)', borderRight:'1.5px solid rgba(242,154,19,0.15)',
+        background:'rgba(7,42,34,0.97)', borderRight:'1.5px solid rgba(242,154,19,0.15)',
         boxShadow:'6px 0 40px rgba(0,0,0,0.60)', display:'flex', flexDirection:'column',
         backdropFilter:'blur(24px)', overflowY:'auto' }}>
 
