@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {quote} from './pricing.mjs';
+const input={start:'2030-01-01T08:00:00Z',end:'2030-01-03T08:00:00Z',rate:{approved:true,dailyMinor:100000,currency:'KES'},policy:{approved:true,billingUnit:'24h-ceiling',taxMode:'exclusive',taxBps:1600,depositBps:5000,securityMinor:20000}};
+test('exclusive tax and deposit',()=>assert.deepEqual(quote(input),{currency:'KES',days:2,subtotal:200000,tax:32000,total:232000,deposit:116000,securityDeposit:20000,dueNow:136000}));
+test('inclusive tax',()=>assert.equal(quote({...input,policy:{...input.policy,taxMode:'inclusive'}}).total,200000));
+test('unapproved policy rejected',()=>assert.throws(()=>quote({...input,policy:{}})));
+test('unapproved rate rejected',()=>assert.throws(()=>quote({...input,rate:{...input.rate,approved:false}})));
+test('unapproved extra rejected',()=>assert.throws(()=>quote({...input,extras:[{minor:100}]})));
+test('invalid dates rejected',()=>assert.throws(()=>quote({...input,end:input.start})));

@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {approve,reject,paymentEligibility} from './approval.mjs';
+const now=Date.parse('2030-01-01'), request={id:'r',status:'requested',vehicleId:'v',start:'2030-01-02',end:'2030-01-04'};
+const hold={id:'h',requestId:'r',vehicleId:'v',start:request.start,end:request.end,expiresAt:'2030-01-01T00:15:00Z'};
+const actor={id:'staff',bookingManage:true};
+const terms={rate:{approved:true,currency:'KES',dailyMinor:850000},policy:{approved:true,billingUnit:'24h-ceiling',taxMode:'exclusive',taxBps:1600,depositBps:0,securityMinor:100000},extras:[{approved:true,minor:120000}],agreedDepositMinor:500000,conditionsVersion:'test-only'};
+test('approved quote separates tax and negotiated deposit',()=>{const r=approve(request,terms,actor,now,hold);assert.equal(r.amounts.total,2111200);assert.equal(r.amounts.dueNow,600000);assert.equal(paymentEligibility(r,now,hold),true)});
+test('unapproved request cannot pay',()=>assert.equal(paymentEligibility(request,now,hold),false));
+test('expired or mismatched allocation denied',()=>{assert.throws(()=>approve(request,terms,actor,now,{...hold,vehicleId:'other'}));assert.throws(()=>approve(request,terms,actor,now+3600000,hold));assert.equal(paymentEligibility(approve(request,terms,actor,now,hold),now+3600000,hold),false)});
+test('unauthorized staff denied',()=>assert.throws(()=>approve(request,terms,{id:'tech'},now,hold)));
+test('missing deposit and unapproved conditions denied',()=>{assert.throws(()=>approve(request,{...terms,agreedDepositMinor:undefined},actor,now,hold));assert.throws(()=>approve(request,{...terms,conditionsVersion:''},actor,now,hold))});
+test('reject prevents payment',()=>assert.equal(paymentEligibility(reject(request,actor,'Unavailable'),now,hold),false));
+test('inclusive tax rejected',()=>assert.throws(()=>approve(request,{...terms,policy:{...terms.policy,taxMode:'inclusive'}},actor,now,hold)));

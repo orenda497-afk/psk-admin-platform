@@ -3,6 +3,9 @@ import { supabase } from './lib/supabase'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import LoginPage from './pages/LoginPage'
 import Layout from './components/Layout'
+import WebsiteOperations from './website/WebsiteOperations'
+import TechnicalConsole from './website/TechnicalConsole'
+import StudioPage from './website/StudioPage'
 import Home from './pages/Home'
 import RegistryBoard from './pages/RegistryBoard'
 import Bookings from './pages/Bookings'
@@ -360,6 +363,9 @@ function App() {
         <Routes>
           {/* HOME */}
           <Route path="/" element={<Home />} />
+          <Route path="/website-operations" element={<WebsiteOperations />} />
+          <Route path="/technical-console" element={<TechnicalConsole />} />
+          <Route path="/studio" element={<StudioPage />} />
 
           {/* OPERATIONS */}
           <Route path="/registry" element={<RegistryBoard />} />

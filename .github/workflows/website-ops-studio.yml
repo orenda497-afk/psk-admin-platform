@@ -1,0 +1,64 @@
+name: Website Operations and PSK Studio (staging)
+on:
+  push:
+    branches: [feature/website-ops-studio]
+  pull_request:
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: JavaScript unit tests (Studio handler, enquiries, notifications, pricing and the rest of the website engine)
+        run: node --test reservation-engine/*.test.mjs
+      - name: Gallery browser tests (real Chrome)
+        run: |
+          cd website && npm init -y >/dev/null && npm i --no-save playwright-core
+          CHROME_PATH=$(which google-chrome) node --test studio-gallery.e2e.test.mjs
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: test }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Studio schema and permission tests (fresh database)
+        run: |
+          S=reservation-engine/staging
+          psql -v ON_ERROR_STOP=1 -f $S/fixture.sql
+          psql -v ON_ERROR_STOP=1 -c 'create role service_role'
+          sed '/^create role /d' $S/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1
+          psql -v ON_ERROR_STOP=1 -f $S/allocation.sql -f $S/digital-auth.sql -f $S/quotations.sql -f $S/customer-lifecycle.sql -f $S/website-overview-metrics.sql -f $S/website-requests.sql -f $S/website-pricing.sql -f $S/website-quote-links.sql -f $S/website-payments.sql -f $S/website-booking-confirmation.sql -f $S/website-notifications.sql -f $S/website-reports.sql -f $S/website-technical.sql -f $S/website-enquiries.sql -f $S/website-studio.sql -f $S/website-studio.test.sql
+      - name: Existing enquiry SQL tests still pass with Studio installed
+        run: |
+          S=reservation-engine/staging
+          bash $S/ci-fresh-db.sh enq_studio allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql website-notifications.sql website-reports.sql website-technical.sql website-enquiries.sql website-studio.sql
+          PGDATABASE=enq_studio psql -v ON_ERROR_STOP=1 -f $S/website-enquiries.test.sql
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - name: Type errors must not exceed the main baseline (62)
+        run: |
+          n=$(npx tsc --noEmit -p . 2>&1 | grep -c "error TS" || true); echo "tsc errors: $n"; test "$n" -le 62
+      - name: Existing application code is untouched (everything except the three flag-gated hooks)
+        run: |
+          base=$(git merge-base origin/main HEAD)
+          changed=$(git diff --name-only $base HEAD -- src/pages src/lib src/data supabase)
+          echo "changed legacy files: [$changed]"; test -z "$changed"
+      - name: Build with every flag off, and with the flags on
+        run: |
+          npm run build -- --outDir /tmp/off
+          VITE_WEBSITE_OPERATIONS=true VITE_PSK_STUDIO=true VITE_STUDIO_FUNCTION_URL=https://example.invalid/f npm run build -- --outDir /tmp/on
+      - name: No secrets in either bundle
+        run: |
+          ! grep -rEl "service_role|SUPABASE_SERVICE|sb_secret_" /tmp/off /tmp/on

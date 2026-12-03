@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {availableVehicles} from './availability.mjs';
+const base={vehicles:[{id:'a',branch:'eldoret',vehicle_class:'SUV',online_enabled:true,status:'available'}],bookings:[],holds:[],branch:'eldoret',vehicleClass:'SUV',start:'2030-01-02T08:00:00Z',end:'2030-01-03T08:00:00Z',now:Date.parse('2030-01-01')};
+const booking={vehicle_id:'a',status:'confirmed',pickup_date:'2030-01-02T09:00:00Z',return_date:'2030-01-03T09:00:00Z'};
+test('available inventory',()=>assert.equal(availableVehicles(base).length,1));
+test('overlap blocked',()=>assert.equal(availableVehicles({...base,bookings:[booking]}).length,0));
+test('adjacent allowed',()=>assert.equal(availableVehicles({...base,bookings:[{...booking,pickup_date:base.end,return_date:'2030-01-04'}]}).length,1));
+test('cancelled ignored',()=>assert.equal(availableVehicles({...base,bookings:[{...booking,status:'cancelled'}]}).length,1));
+test('active hold blocks',()=>assert.equal(availableVehicles({...base,holds:[{...booking,status:'held',expires_at:'2030-01-01T01:00:00Z'}]}).length,0));
+test('expired hold ignored',()=>assert.equal(availableVehicles({...base,holds:[{...booking,status:'held',expires_at:'2029-12-31'}]}).length,1));
+test('maintenance excluded',()=>assert.equal(availableVehicles({...base,vehicles:[{...base.vehicles[0],status:'service'}]}).length,0));
+test('branch isolation',()=>assert.equal(availableVehicles({...base,branch:'kisumu'}).length,0));
+test('opt in required',()=>assert.equal(availableVehicles({...base,vehicles:[{...base.vehicles[0],online_enabled:false}]}).length,0));
+test('invalid dates rejected',()=>assert.throws(()=>availableVehicles({...base,end:base.start})));
+test('overdue blocks',()=>assert.equal(availableVehicles({...base,bookings:[{...booking,status:'overdue',pickup_date:'2029-12-01',return_date:'2029-12-02'}]}).length,0));
