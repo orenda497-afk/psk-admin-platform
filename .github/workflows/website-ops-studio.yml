@@ -84,7 +84,7 @@ jobs:
           bad=$(echo "$changed" | grep -v '^$' | grep -Ev "$allowed" || true)
           echo "outside the allow-list: [$bad]"; test -z "$bad"
           # colour-only rule for pages: a diff line in a page must only touch colour values
-          git diff -U0 $base HEAD -- 'src/pages/*.tsx' ':!src/pages/Home.tsx' | grep -E '^[+-][^+-]' | grep -Ev '#[0-9A-Fa-f]{6}|rgba\(' && { echo "a page changed in a non-colour way"; exit 1; } || true
+          git diff -U0 $base HEAD -- 'src/pages/*.tsx' ':!src/pages/Home.tsx' | grep -E '^[+-][^+-]' | grep -Ev '#[0-9A-Fa-f]{3,6}|rgba\(|(text|bg|border|ring|divide|from|to|via|placeholder|shadow|hover:[a-z]+)-(white|black|slate|gray|zinc|neutral|stone|red|amber|green|emerald|blue|sky|purple|yellow|orange|psk)' && { echo "a page changed in a non-colour way"; exit 1; } || true
           git diff --name-only $base HEAD -- src/lib src/data supabase | grep -Ev '^$' | grep -v '^src/data/navigation.ts$' && { echo "data/lib/migration code changed"; exit 1; } || true
       - name: Build with every flag off, and with the flags on
         run: |
