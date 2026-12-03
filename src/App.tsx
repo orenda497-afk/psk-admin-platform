@@ -412,14 +412,14 @@ function App() {
           <Route path="/owner-portal" element={<VehicleOwners defaultTab="portal" />} />
 
           {/* FINANCE — blocked for branch manager role */}
-          <Route path="/finance" element={['manager','intern','social_media'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} userRole={user?.role||'manager'} staffName={user?.name||''} />} />
+          <Route path="/finance" element={!['owner','finance'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} userRole={user?.role||'manager'} staffName={user?.name||''} />} />
           <Route path="/finance/documents" element={<Documents />} />
-          <Route path="/finance/mpesa" element={['manager','intern','social_media'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="mpesa" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
-          <Route path="/finance/expenses" element={['manager','intern','social_media'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="expenses" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
-          <Route path="/finance/pl" element={['manager','intern','social_media'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="pl" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
-          <Route path="/finance/payouts" element={['manager','intern','social_media'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="payouts" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
-          <Route path="/finance/receivables" element={['manager','intern','social_media'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="receivables" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
-          <Route path="/finance/reports" element={['manager','intern','social_media'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="reports" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
+          <Route path="/finance/mpesa" element={!['owner','finance'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="mpesa" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
+          <Route path="/finance/expenses" element={!['owner','finance'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="expenses" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
+          <Route path="/finance/pl" element={!['owner','finance'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="pl" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
+          <Route path="/finance/payouts" element={user?.role!=='owner' ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="payouts" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
+          <Route path="/finance/receivables" element={!['owner','finance'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="receivables" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
+          <Route path="/finance/reports" element={!['owner','finance'].includes(user?.role||'') ? <FinanceBlocked /> : <Finance currentBranch={currentBranch} defaultTab="reports" userRole={user?.role||'manager'} staffName={user?.name||''} />} />
 
           {/* INTELLIGENCE */}
           <Route path="/analytics" element={<Analytics />} />
