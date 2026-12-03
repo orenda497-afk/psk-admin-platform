@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react'
 import {supabase} from '../lib/supabase'
+import {modulesAllowed} from './guard'
 import RequestActions from './RequestActions'
 import PricingSettings from './PricingSettings'
 import QuoteLink from './QuoteLink'
@@ -14,7 +15,7 @@ import EnquiriesTab from './EnquiriesTab'
 import MfaGate from './MfaGate'
 import {kes} from './money'
 import {Btn,Callout,Pill,labelStyle,metricStyle,pageStyle,panelStyle,statusTone,subtitleStyle,titleStyle} from './ui'
-export const websiteEnabled = import.meta.env.VITE_WEBSITE_OPERATIONS === 'true'
+export const websiteEnabled=modulesAllowed({flag:import.meta.env.VITE_WEBSITE_OPERATIONS,psk_env:import.meta.env.VITE_PSK_ENV,supabase_url:import.meta.env.VITE_SUPABASE_URL})
 export function useWebsiteAccess(){
  const [allowed,setAllowed]=useState(false)
  useEffect(()=>{
@@ -71,6 +72,7 @@ export default function WebsiteOperations(){
  const [message,setMessage]=useState('Loading website requests…')
  useEffect(()=>{if(!allowed){setRows([]);return}let alive=true;supabase.rpc('website_request_list').then(({data,error})=>{if(!alive)return;setRows(error?[]:data||[]);setMessage(error?'Website records unavailable. Contact technical support.':'')});return()=>{alive=false}},[allowed,tick])
  useEffect(()=>{if(!allowed){setMetrics([]);return}let alive=true;supabase.rpc('website_overview_metrics').then(({data,error})=>{if(!alive)return;setMetricsError(!!error);setMetrics(error?[]:data||[])});return()=>{alive=false}},[allowed,tick])
+ if(!websiteEnabled)return <div style={{padding:'24px 28px',color:'rgba(255,255,255,0.7)'}}>This module is not available in this environment.</div>
  if(!allowed)return <MfaGate/>
  return <section style={pageStyle}>
   <div style={titleStyle}>Website Operations</div>

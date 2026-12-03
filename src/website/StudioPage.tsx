@@ -1,9 +1,10 @@
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {supabase} from '../lib/supabase'
 import MfaGate from './MfaGate'
+import {modulesAllowed} from './guard'
 import {Btn,Callout,Pill,labelStyle,pageStyle,panelStyle,subtitleStyle,titleStyle} from './ui'
 import {checkFile,cleanImage,moveItem,newFileName,studioError,type StudioItem} from './studioApi'
-export const studioEnabled=import.meta.env.VITE_PSK_STUDIO==='true'
+export const studioEnabled=modulesAllowed({flag:import.meta.env.VITE_PSK_STUDIO,psk_env:import.meta.env.VITE_PSK_ENV,supabase_url:import.meta.env.VITE_SUPABASE_URL})
 const FN=import.meta.env.VITE_STUDIO_FUNCTION_URL as string|undefined
 // Studio access is decided by the database (digital_can('studio.read'), MFA required). The page never trusts the browser for permissions.
 export function useStudioAccess(){
@@ -42,6 +43,7 @@ export default function StudioPage(){
  const fileRef=useRef<HTMLInputElement>(null)
  const load=useCallback(async()=>{const {data,error}=await supabase.rpc('studio_list');if(error){setMsg({tone:'bad',text:'Photos are unavailable right now.'});return}setItems(data||[]);setOrder(null)},[])
  useEffect(()=>{if(!allowed)return;void load();void canDo('studio.delete').then(setCanDelete)},[allowed,load])
+ if(!studioEnabled)return <div style={{padding:'24px 28px',color:'rgba(255,255,255,0.7)'}}>This module is not available in this environment.</div>
  if(!allowed)return <MfaGate/>
  const ids=order||items.map(i=>i.id), byId=new Map(items.map(i=>[i.id,i])), shown=ids.map(i=>byId.get(i)!).filter(Boolean)
  const run=async(key:string,fn:()=>Promise<{ok:boolean;error?:string;cleanup?:string}|{error:{message?:string}|null}>,okText:string)=>{

@@ -39,6 +39,23 @@ jobs:
           S=reservation-engine/staging
           bash $S/ci-fresh-db.sh enq_studio allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql website-notifications.sql website-reports.sql website-technical.sql website-enquiries.sql website-studio.sql
           PGDATABASE=enq_studio psql -v ON_ERROR_STOP=1 -f $S/website-enquiries.test.sql
+  staging-package:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: test }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the staging package and prove apply, verify, rollback, re-apply and every marker refusal
+        run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon' -c 'create role authenticated' -c 'create role service_role' || true
+          bash deploy/supabase-staging/build.sh
+      - name: The committed package equals what the build produces
+        run: git diff --exit-code -- deploy/supabase-staging
   app:
     runs-on: ubuntu-latest
     steps:
@@ -58,7 +75,7 @@ jobs:
       - name: Build with every flag off, and with the flags on
         run: |
           npm run build -- --outDir /tmp/off
-          VITE_WEBSITE_OPERATIONS=true VITE_PSK_STUDIO=true VITE_STUDIO_FUNCTION_URL=https://example.invalid/f npm run build -- --outDir /tmp/on
+          VITE_WEBSITE_OPERATIONS=true VITE_PSK_STUDIO=true VITE_PSK_ENV=staging VITE_SUPABASE_URL=https://abcdefghijklmnopqrst.supabase.co VITE_SUPABASE_ANON_KEY=x VITE_STUDIO_FUNCTION_URL=https://example.invalid/f npm run build -- --outDir /tmp/on
       - name: No secrets in either bundle
         run: |
           ! grep -rEl "service_role|SUPABASE_SERVICE|sb_secret_" /tmp/off /tmp/on
