@@ -22,7 +22,7 @@ Nothing here has been run against production. All database tests used a throwawa
 Re-run: `PGHOST=/tmp PGPORT=5433 PGUSER=postgres supabase/hardening/tests/run-tests.sh <repo-root>`.
 
 ## Production read-only diagnostics (for independent approval)
-`supabase/hardening/00-production-readonly-diagnostics.sql`: 13 SELECT-only queries in a `BEGIN READ ONLY` transaction.
+`supabase/hardening/00-production-readonly-diagnostics.sql`: 16 SELECT-only queries (D1-D13 security, D14-D16 booking-status counts) in a `BEGIN READ ONLY` transaction.
 Safety review: (a) static scan finds no DML/DDL keywords; (b) run locally against a database with the policies installed: exit 0, database state checksum identical before and after; (c) a write attempted inside the same kind of transaction is refused by PostgreSQL itself; (d) output contains counts and structure only, with no emails, hashes, amounts or names (grep for `@` and bcrypt prefixes: 0 hits). It reads `auth.users` only to count accounts without profiles.
 **Please approve before anyone runs it.** Its output decides whether findings 1, 3 and 8 are live in production, and what the snapshot must capture.
 
