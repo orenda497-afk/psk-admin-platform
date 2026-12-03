@@ -1,0 +1,196 @@
+{
+  "reminders": {
+    "owner": [
+      {
+        "method": "POST",
+        "rows": 11,
+        "types": [
+          "inspection_expiry",
+          "psv_expiry"
+        ],
+        "titles": [
+          "KSY 001A — NTSA Inspection expiring in 16 days",
+          "KSY 002B — NTSA Inspection expiring in 16 days",
+          "KSY 003C — NTSA Inspection expiring in 16 days",
+          "KSY 004D — NTSA Inspection expiring in 16 days",
+          "KSY 005E — NTSA Inspection expiring in 16 days",
+          "KSY 006F — NTSA Inspection expiring in 16 days",
+          "KSY 007G — NTSA Inspection expiring in 16 days",
+          "KSY 008H — NTSA Inspection expiring in 16 days",
+          "Synthetic Driver 1 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 2 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 3 — PSV Badge expiring in 26 days"
+        ]
+      }
+    ],
+    "finance": [
+      {
+        "method": "POST",
+        "rows": 11,
+        "types": [
+          "inspection_expiry",
+          "psv_expiry"
+        ],
+        "titles": [
+          "KSY 001A — NTSA Inspection expiring in 16 days",
+          "KSY 002B — NTSA Inspection expiring in 16 days",
+          "KSY 003C — NTSA Inspection expiring in 16 days",
+          "KSY 004D — NTSA Inspection expiring in 16 days",
+          "KSY 005E — NTSA Inspection expiring in 16 days",
+          "KSY 006F — NTSA Inspection expiring in 16 days",
+          "KSY 007G — NTSA Inspection expiring in 16 days",
+          "KSY 008H — NTSA Inspection expiring in 16 days",
+          "Synthetic Driver 1 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 2 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 3 — PSV Badge expiring in 26 days"
+        ]
+      }
+    ],
+    "ops": [
+      {
+        "method": "POST",
+        "rows": 11,
+        "types": [
+          "inspection_expiry",
+          "psv_expiry"
+        ],
+        "titles": [
+          "KSY 001A — NTSA Inspection expiring in 16 days",
+          "KSY 002B — NTSA Inspection expiring in 16 days",
+          "KSY 003C — NTSA Inspection expiring in 16 days",
+          "KSY 004D — NTSA Inspection expiring in 16 days",
+          "KSY 005E — NTSA Inspection expiring in 16 days",
+          "KSY 006F — NTSA Inspection expiring in 16 days",
+          "KSY 007G — NTSA Inspection expiring in 16 days",
+          "KSY 008H — NTSA Inspection expiring in 16 days",
+          "Synthetic Driver 1 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 2 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 3 — PSV Badge expiring in 26 days"
+        ]
+      }
+    ],
+    "manager": [
+      {
+        "method": "POST",
+        "rows": 11,
+        "types": [
+          "inspection_expiry",
+          "psv_expiry"
+        ],
+        "titles": [
+          "KSY 001A — NTSA Inspection expiring in 16 days",
+          "KSY 002B — NTSA Inspection expiring in 16 days",
+          "KSY 003C — NTSA Inspection expiring in 16 days",
+          "KSY 004D — NTSA Inspection expiring in 16 days",
+          "KSY 005E — NTSA Inspection expiring in 16 days",
+          "KSY 006F — NTSA Inspection expiring in 16 days",
+          "KSY 007G — NTSA Inspection expiring in 16 days",
+          "KSY 008H — NTSA Inspection expiring in 16 days",
+          "Synthetic Driver 1 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 2 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 3 — PSV Badge expiring in 26 days"
+        ]
+      }
+    ],
+    "intern": [
+      {
+        "method": "POST",
+        "rows": 11,
+        "types": [
+          "inspection_expiry",
+          "psv_expiry"
+        ],
+        "titles": [
+          "KSY 001A — NTSA Inspection expiring in 16 days",
+          "KSY 002B — NTSA Inspection expiring in 16 days",
+          "KSY 003C — NTSA Inspection expiring in 16 days",
+          "KSY 004D — NTSA Inspection expiring in 16 days",
+          "KSY 005E — NTSA Inspection expiring in 16 days",
+          "KSY 006F — NTSA Inspection expiring in 16 days",
+          "KSY 007G — NTSA Inspection expiring in 16 days",
+          "KSY 008H — NTSA Inspection expiring in 16 days",
+          "Synthetic Driver 1 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 2 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 3 — PSV Badge expiring in 26 days"
+        ]
+      }
+    ],
+    "social_media": [
+      {
+        "method": "POST",
+        "rows": 11,
+        "types": [
+          "inspection_expiry",
+          "psv_expiry"
+        ],
+        "titles": [
+          "KSY 001A — NTSA Inspection expiring in 16 days",
+          "KSY 002B — NTSA Inspection expiring in 16 days",
+          "KSY 003C — NTSA Inspection expiring in 16 days",
+          "KSY 004D — NTSA Inspection expiring in 16 days",
+          "KSY 005E — NTSA Inspection expiring in 16 days",
+          "KSY 006F — NTSA Inspection expiring in 16 days",
+          "KSY 007G — NTSA Inspection expiring in 16 days",
+          "KSY 008H — NTSA Inspection expiring in 16 days",
+          "Synthetic Driver 1 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 2 — PSV Badge expiring in 26 days",
+          "Synthetic Driver 3 — PSV Badge expiring in 26 days"
+        ]
+      }
+    ],
+    "_amplificationProbe": {
+      "vehicleUsed": "KSY 001A",
+      "no open reminder": {
+        "inspectionReminderRowsInserted": 1
+      },
+      "exactly one open reminder": {
+        "inspectionReminderRowsInserted": 0
+      },
+      "two open duplicates": {
+        "inspectionReminderRowsInserted": 1
+      }
+    }
+  },
+  "crashes": {
+    "drivers": {
+      "loadPageErrors": [],
+      "loadConsoleErrors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "ReferenceError: editingD is not defined\n    at iE (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:160:11328)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://127.0.0.1:35527/assets/index-BoMG_O",
+        "PSK admin — caught render error: ReferenceError: editingD is not defined\n    at iE (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:160:11328)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://12"
+      ],
+      "afterRowClick": {
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_FAILED",
+          "ReferenceError: editingD is not defined\n    at iE (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:160:11328)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://127.0.0.1:35527/assets/index-BoMG_O",
+          "PSK admin — caught render error: ReferenceError: editingD is not defined\n    at iE (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:160:11328)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://12"
+        ],
+        "rootEmpty": false
+      },
+      "mainTextLength": 509,
+      "rowCount": 3,
+      "clickedFirstRow": true
+    },
+    "vehicle-owners": {
+      "loadPageErrors": [],
+      "loadConsoleErrors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "ReferenceError: editingO is not defined\n    at Qu (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:482:9859)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://127.0.0.1:35527/assets/index-BoMG_On",
+        "PSK admin — caught render error: ReferenceError: editingO is not defined\n    at Qu (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:482:9859)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://127"
+      ],
+      "afterRowClick": {
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: net::ERR_FAILED",
+          "ReferenceError: editingO is not defined\n    at Qu (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:482:9859)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://127.0.0.1:35527/assets/index-BoMG_On",
+          "PSK admin — caught render error: ReferenceError: editingO is not defined\n    at Qu (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:482:9859)\n    at b_ (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:38:17018)\n    at cw (http://127.0.0.1:35527/assets/index-BoMG_OnR.js:40:3139)\n    at II (http://127"
+        ],
+        "rootEmpty": false
+      },
+      "mainTextLength": 342,
+      "rowCount": 2,
+      "clickedFirstRow": true
+    }
+  }
+}

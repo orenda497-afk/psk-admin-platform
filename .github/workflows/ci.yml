@@ -1,0 +1,74 @@
+# CI for the development branches. Runs on pushes and pull requests to feature/** and on pull requests to main.
+# It never deploys, never touches Supabase, and uses synthetic data only (the browser tests talk to a mock backend).
+name: ci
+on:
+  push:
+    branches: ['feature/**']
+  pull_request:
+    branches: [main, 'feature/**']
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: TypeScript gate (must not exceed the recorded baseline)
+        run: |
+          npx tsc --noEmit -p . > tsc.txt || true
+          n=$(grep -c "error TS" tsc.txt || true)
+          base=$(cat ci/tsc-baseline.txt)
+          echo "TypeScript errors: $n (baseline $base)"
+          if [ "$n" -gt "$base" ]; then echo "::error::New TypeScript errors introduced"; grep "error TS" tsc.txt | head -40; exit 1; fi
+      - name: Build against a synthetic backend (flag off)
+        run: VITE_SUPABASE_URL=https://psk-synthetic.test VITE_SUPABASE_ANON_KEY=x npx vite build --outDir "$RUNNER_TEMP/dist-off"
+      - name: Build with VITE_OPS2 on (must compile)
+        run: VITE_OPS2=true VITE_SUPABASE_URL=https://psk-synthetic.test VITE_SUPABASE_ANON_KEY=x npx vite build --outDir "$RUNNER_TEMP/dist-on"
+      - name: Secret scan of the built bundle (no service keys, no master keys)
+        run: |
+          if grep -rEl "service_role|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}" "$RUNNER_TEMP/dist-off"; then echo "::error::Possible secret in bundle"; exit 1; fi
+      - name: Harness dependencies
+        working-directory: redesign-harness
+        run: npm ci
+      - name: Regression matrix, printed templates and compare with the committed baseline (flag off)
+        if: ${{ hashFiles('redesign-harness/run.mjs') != '' }}
+        working-directory: redesign-harness
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          node run.mjs --dist "$RUNNER_TEMP/dist-off" --out "$RUNNER_TEMP/res" --no-shots
+          node print-baseline.mjs --dist "$RUNNER_TEMP/dist-off" --out "$RUNNER_TEMP/res/printed"
+          node compare.mjs ../docs/redesign/baseline/results "$RUNNER_TEMP/res"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-results
+          path: ${{ runner.temp }}/res
+          if-no-files-found: ignore
+  database-policy-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only on branches that carry the hardening migration. Local throwaway PostgreSQL, synthetic users.
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if no hardening folder
+        id: has
+        run: test -f supabase/hardening/tests/run-tests.sh && echo "run=true" >> "$GITHUB_OUTPUT" || echo "run=false" >> "$GITHUB_OUTPUT"
+      - name: Start PostgreSQL 16
+        if: steps.has.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-16 >/dev/null || sudo apt-get install -y -qq postgresql >/dev/null
+          sudo service postgresql start
+          sudo -u postgres psql -c "alter user postgres password 'postgres'" >/dev/null
+      - name: Run policy tests
+        if: steps.has.outputs.run == 'true'
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: bash supabase/hardening/tests/run-tests.sh .

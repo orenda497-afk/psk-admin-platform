@@ -66,7 +66,7 @@ export async function installMock(ctx, { role, rls = 'open', log }) {
     const table = t[1]
     if (req.method() !== 'GET' && req.method() !== 'HEAD') {
       let body = null; try { body = req.postDataJSON() } catch { /* empty */ }
-      log.writes.push({ method: req.method(), table, query: url.search.slice(0, 120), body: body ? JSON.stringify(body).slice(0, 200) : null })
+      log.writes.push({ method: req.method(), table, query: url.search.slice(0, 120), body: body ? JSON.stringify(body).slice(0, 8000) : null })
       const echo = Array.isArray(body) ? body.map((b, i) => ({ id: `syn-new-${i}`, ...b })) : body ? [{ id: 'syn-new-0', ...body }] : []
       const wantRep = /return=representation/.test(req.headers()['prefer'] || '')
       return route.fulfill({ status: req.method() === 'POST' ? 201 : 200, contentType: 'application/json', body: wantRep ? JSON.stringify(echo) : '' })
