@@ -80,7 +80,10 @@ export async function installMock(ctx, { role, rls = 'open', log }) {
       if (OWNER_ONLY.includes(table) && r !== 'owner') rows = []
       if (table === 'profiles') rows = rows.filter(p => p.id === ROLES[role].id || r === 'owner')
     }
-    const out = applyFilters(rows, url.searchParams)
+    let out = applyFilters(rows, url.searchParams)
+    // Optional (tests only): honour column selection like PostgREST does, so payload-size tests are realistic. Off by default.
+    if (process.env.MOCK_PROJECT) { const sel = url.searchParams.get('select'); if (sel && sel !== '*' && !sel.includes('(')) { const cols = sel.split(',').map(c => c.trim()); out = out.map(r => Object.fromEntries(cols.filter(c => c in r).map(c => [c, r[c]]))) } }
+    log.bytes = (log.bytes || 0) + JSON.stringify(out).length
     const accept = req.headers()['accept'] || ''
     if (/pgrst\.object/.test(accept)) {
       if (out.length !== 1) return route.fulfill({ status: 406, json: { code: 'PGRST116', message: 'JSON object requested, multiple (or no) rows returned', details: `The result contains ${out.length} rows` } })

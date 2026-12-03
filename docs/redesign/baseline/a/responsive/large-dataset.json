@@ -1,0 +1,343 @@
+{
+ "capturedAt": "2026-12-03T09:30:00+03:00",
+ "scale": {
+  "rows": {
+   "bookings": "8 -> 3008",
+   "clients": "6 -> 2006",
+   "vehicles": "8 -> 308",
+   "expenses": "2 -> 5002",
+   "mpesa_transactions": "2 -> 3002",
+   "psk_documents": "6 -> 2006",
+   "reminders": "4 -> 1004",
+   "drivers": "3 -> 203",
+   "vehicle_owners": "2 -> 152",
+   "maintenance_logs": "1 -> 1501",
+   "fuel_logs": "1 -> 3001",
+   "rental_agreements": "1 -> 1501",
+   "handover_checklists": "1 -> 1501",
+   "audit_log": "1 -> 3001"
+  },
+  "results": [
+   {
+    "route": "/",
+    "width": 1440,
+    "loadMs": 1925,
+    "restBytes": 381925,
+    "restRequests": 6,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 282,
+    "longTaskMs": 51,
+    "heapMB": null,
+    "bodyChars": 1846,
+    "extra": {
+     "tableRows": 0
+    }
+   },
+   {
+    "route": "/bookings",
+    "width": 1440,
+    "loadMs": 1904,
+    "restBytes": 68850,
+    "restRequests": 5,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 54328,
+    "longTaskMs": 798,
+    "heapMB": null,
+    "bodyChars": 339164,
+    "extra": {
+     "tableRows": 3008
+    }
+   },
+   {
+    "route": "/registry",
+    "width": 1440,
+    "loadMs": 1690,
+    "restBytes": 141932,
+    "restRequests": 2,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 5172,
+    "longTaskMs": 129,
+    "heapMB": null,
+    "bodyChars": 29595,
+    "extra": {
+     "tableRows": 308
+    }
+   },
+   {
+    "route": "/clients",
+    "width": 1440,
+    "loadMs": 1698,
+    "restBytes": 680180,
+    "restRequests": 2,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 36285,
+    "longTaskMs": 303,
+    "heapMB": null,
+    "bodyChars": 227307,
+    "extra": {
+     "tableRows": 2006
+    }
+   },
+   {
+    "route": "/documents",
+    "width": 1440,
+    "loadMs": 1890,
+    "restBytes": 680180,
+    "restRequests": 3,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 6205,
+    "longTaskMs": 148,
+    "heapMB": null,
+    "bodyChars": 30716,
+    "extra": {
+     "tableRows": 335
+    }
+   },
+   {
+    "route": "/finance",
+    "width": 1440,
+    "loadMs": 1879,
+    "restBytes": 804250,
+    "restRequests": 7,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 259,
+    "longTaskMs": 0,
+    "heapMB": null,
+    "bodyChars": 1426,
+    "extra": {
+     "tableRows": 6
+    }
+   },
+   {
+    "route": "/finance/mpesa",
+    "width": 1440,
+    "loadMs": 1808,
+    "restBytes": 19923,
+    "restRequests": 7,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 1049396,
+    "longTaskMs": 10009,
+    "heapMB": null,
+    "bodyChars": 12765780,
+    "extra": {
+     "tableRows": 3002
+    }
+   },
+   {
+    "route": "/finance/expenses",
+    "width": 1440,
+    "loadMs": 2025,
+    "restBytes": 19923,
+    "restRequests": 7,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 55219,
+    "longTaskMs": 990,
+    "heapMB": null,
+    "bodyChars": 432479,
+    "extra": {
+     "tableRows": 5002
+    }
+   },
+   {
+    "route": "/reminders",
+    "width": 1440,
+    "loadMs": 7731,
+    "restBytes": 662588,
+    "restRequests": 893,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 8205,
+    "longTaskMs": 568,
+    "heapMB": null,
+    "bodyChars": 67452,
+    "extra": {
+     "tableRows": 0
+    }
+   },
+   {
+    "route": "/agreements",
+    "width": 1440,
+    "loadMs": 1850,
+    "restBytes": 141932,
+    "restRequests": 5,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 36198,
+    "longTaskMs": 478,
+    "heapMB": null,
+    "bodyChars": 224754,
+    "extra": {
+     "tableRows": 1501
+    }
+   },
+   {
+    "route": "/handover",
+    "width": 1440,
+    "loadMs": 1824,
+    "restBytes": 582489,
+    "restRequests": 5,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 33199,
+    "longTaskMs": 397,
+    "heapMB": null,
+    "bodyChars": 172213,
+    "extra": {
+     "tableRows": 1501
+    }
+   },
+   {
+    "route": "/drivers",
+    "width": 1440,
+    "loadMs": 1720,
+    "restBytes": 68850,
+    "restRequests": 2,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 6671,
+    "longTaskMs": 198,
+    "heapMB": null,
+    "bodyChars": 24131,
+    "extra": {
+     "tableRows": 203
+    }
+   },
+   {
+    "route": "/owners",
+    "width": 1440,
+    "loadMs": 1748,
+    "restBytes": 141932,
+    "restRequests": 3,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 3215,
+    "longTaskMs": 0,
+    "heapMB": null,
+    "bodyChars": 13582,
+    "extra": {
+     "tableRows": 152
+    }
+   },
+   {
+    "route": "/vehicles",
+    "width": 1440,
+    "loadMs": 1886,
+    "restBytes": 523589,
+    "restRequests": 6,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 282,
+    "longTaskMs": 0,
+    "heapMB": null,
+    "bodyChars": 1846,
+    "extra": {
+     "tableRows": 0
+    }
+   },
+   {
+    "route": "/analytics",
+    "width": 1440,
+    "loadMs": 1983,
+    "restBytes": 1309910,
+    "restRequests": 8,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 443,
+    "longTaskMs": 80,
+    "heapMB": null,
+    "bodyChars": 1426,
+    "extra": {
+     "tableRows": 6
+    }
+   },
+   {
+    "route": "/audit",
+    "width": 1440,
+    "loadMs": 1736,
+    "restBytes": 1064,
+    "restRequests": 9,
+    "pageScrollW": 1440,
+    "vw": 1440,
+    "hOverflowPx": 0,
+    "elementsPastRightEdge": 0,
+    "worst": null,
+    "sidebarVisible": true,
+    "dom": 2070,
+    "longTaskMs": 125,
+    "heapMB": null,
+    "bodyChars": 12418,
+    "extra": {
+     "tableRows": 200
+    }
+   }
+  ]
+ }
+}
