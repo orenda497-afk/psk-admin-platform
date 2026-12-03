@@ -89,7 +89,7 @@ jobs:
           node -e '
           const fs=require("fs"),path=require("path");let bad=[];
           const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
-          for(const f of ["/tmp/off","/tmp/on"].flatMap(walk)){const t=fs.readFileSync(f,"utf8");
+          for(const f of ["/tmp/off","/tmp/on","/tmp/stg"].flatMap(walk)){const t=fs.readFileSync(f,"utf8");
             for(const m of t.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.([A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{5,}/g)){try{const r=JSON.parse(Buffer.from(m[1],"base64url").toString()).role;if(r&&r!=="anon")bad.push(f+": JWT with role "+r)}catch{}}
             if(/sb_secret_[A-Za-z0-9_-]{20,}/.test(t))bad.push(f+": sb_secret key")}
           console.log(bad.length?bad.join("\n"):"no secret keys in either bundle");process.exit(bad.length?1:0)'
