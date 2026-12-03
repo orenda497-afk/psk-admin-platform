@@ -1,0 +1,339 @@
+{
+  "capturedAt": "2026-12-03T09:30:00+03:00",
+  "results": [
+    {
+      "name": "login: correct credentials reach the app",
+      "pass": true,
+      "detail": "POST /auth/v1/token?grant_type=password"
+    },
+    {
+      "name": "login: \"Signed in\" written to audit via log_action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "login: psk_user cache holds display fields only (no tokens, no PIN)",
+      "pass": true,
+      "detail": "name,role,title,email,branch"
+    },
+    {
+      "name": "login: wrong password shows an error and no session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "login: six wrong attempts are all just rejected by the server (no client lockout; relies on Supabase rate limits)",
+      "pass": true,
+      "detail": "client-side lockout: none"
+    },
+    {
+      "name": "forgot password: request sent to the auth service",
+      "pass": true,
+      "detail": "POST /auth/v1/recover?redirect_to=http%3A%2F%2F127.0.0.1%3A42"
+    },
+    {
+      "name": "forgot password: same message for a known and an unknown address (no account enumeration)",
+      "pass": true,
+      "detail": "If that email matches a PSK account, a reset link is on its way."
+    },
+    {
+      "name": "first login: forced into \"set a new password\" screen after a correct sign-in",
+      "pass": false,
+      "detail": "the app signs the user straight in; the screen is unmounted by the SIGNED_IN handler in App.tsx before it can show: landed on Welcome back to PSK Admin 🌟 PSK Safaris Admin Pla"
+    },
+    {
+      "name": "deactivated account cannot stay signed in",
+      "pass": true,
+      "detail": "message shown"
+    },
+    {
+      "name": "account with no profile row is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "idle timeout: still signed in after 29 minutes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "idle timeout: signed out after 31 minutes idle, cache cleared, sign-out sent to the server",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "idle timeout: activity (mouse movement) keeps the session alive for 80 minutes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expired token with a revoked refresh token falls back to the sign-in screen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forged psk_user without a session does not grant access",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "intern session with a cache edited to say \"owner\" still sees the Finance block screen (role comes from the database profile)",
+      "pass": true,
+      "detail": "PSK Safaris Admin Platform Eldoret HQ ▼ Home Operations › Re"
+    }
+  ],
+  "enforcement": {
+    "owner": {
+      "/finance": {
+        "finalPath": "/finance",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1208
+      },
+      "/finance/payouts": {
+        "finalPath": "/finance/payouts",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 942
+      },
+      "/kevin-admin": {
+        "finalPath": "/kevin-admin",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 895
+      },
+      "/audit": {
+        "finalPath": "/audit",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1672
+      },
+      "/settings": {
+        "finalPath": "/settings",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1139
+      }
+    },
+    "finance": {
+      "/finance": {
+        "finalPath": "/finance",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1198
+      },
+      "/finance/payouts": {
+        "finalPath": "/finance/payouts",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 705
+      },
+      "/kevin-admin": {
+        "finalPath": "/kevin-admin",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": true,
+        "auditEmpty": false,
+        "mainChars": 128
+      },
+      "/audit": {
+        "finalPath": "/audit",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1676
+      },
+      "/settings": {
+        "finalPath": "/settings",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1143
+      }
+    },
+    "ops": {
+      "/finance": {
+        "finalPath": "/finance",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 698
+      },
+      "/finance/payouts": {
+        "finalPath": "/finance/payouts",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 697
+      },
+      "/kevin-admin": {
+        "finalPath": "/kevin-admin",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": true,
+        "auditEmpty": false,
+        "mainChars": 128
+      },
+      "/audit": {
+        "finalPath": "/audit",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1668
+      },
+      "/settings": {
+        "finalPath": "/settings",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1135
+      }
+    },
+    "manager": {
+      "/finance": {
+        "finalPath": "/finance",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 614
+      },
+      "/finance/payouts": {
+        "finalPath": "/finance/payouts",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 613
+      },
+      "/kevin-admin": {
+        "finalPath": "/kevin-admin",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": true,
+        "auditEmpty": false,
+        "mainChars": 128
+      },
+      "/audit": {
+        "finalPath": "/audit",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1584
+      },
+      "/settings": {
+        "finalPath": "/settings",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1051
+      }
+    },
+    "intern": {
+      "/finance": {
+        "finalPath": "/finance",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 603
+      },
+      "/finance/payouts": {
+        "finalPath": "/finance/payouts",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 602
+      },
+      "/kevin-admin": {
+        "finalPath": "/kevin-admin",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": true,
+        "auditEmpty": false,
+        "mainChars": 128
+      },
+      "/audit": {
+        "finalPath": "/audit",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1573
+      },
+      "/settings": {
+        "finalPath": "/settings",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1040
+      }
+    },
+    "social_media": {
+      "/finance": {
+        "finalPath": "/finance",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 609
+      },
+      "/finance/payouts": {
+        "finalPath": "/finance/payouts",
+        "blocked": true,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 608
+      },
+      "/kevin-admin": {
+        "finalPath": "/kevin-admin",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": true,
+        "auditEmpty": false,
+        "mainChars": 128
+      },
+      "/audit": {
+        "finalPath": "/audit",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1579
+      },
+      "/settings": {
+        "finalPath": "/settings",
+        "blocked": false,
+        "unlockedBox": false,
+        "ownerGate": false,
+        "auditEmpty": false,
+        "mainChars": 1046
+      }
+    }
+  }
+}
