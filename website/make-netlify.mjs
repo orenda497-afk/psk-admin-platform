@@ -24,7 +24,7 @@ export function inlineCodeHashes(html) {
   scan(html.replace(/\ssrcdoc="[^"]*"/g, ' srcdoc=""')); frames.forEach(scan)
   return { scripts: [...scripts].sort(), attrs: [...attrs].sort(), frames: frames.length }
 }
-export function buildHeaders(html, { functionOrigin, turnstile = false, reportOnly = false, allowLocalHttp = false, studio = false }) {
+export function buildHeaders(html, { functionOrigin, turnstile = false, reportOnly = false, allowLocalHttp = false, studio = false, cspMeta = false }) {
   if (!(allowLocalHttp ? /^https?:\/\/[a-z0-9.:-]+$/ : /^https:\/\/[a-z0-9.-]+$/).test(functionOrigin || '')) throw new Error('functionOrigin must be an https origin such as https://<project-ref>.supabase.co (no path, no trailing slash)')
   const { scripts, attrs } = inlineCodeHashes(html), cf = turnstile ? ' https://challenges.cloudflare.com' : ''
   const csp = [
@@ -36,9 +36,12 @@ export function buildHeaders(html, { functionOrigin, turnstile = false, reportOn
     `frame-src 'self'${cf}`,
     "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", 'upgrade-insecure-requests',
   ].join('; ')
+  // cspMeta: hosts with a per-header size limit (Cloudflare Pages: 2,000 characters) get the full policy from a <meta> tag instead; frame-ancestors is not
+  // honoured in a meta tag, so the header carries that one directive on its own (two policies are intersected, so both must allow).
+  const meta = csp.split('; ').filter((d) => !d.startsWith('frame-ancestors')).join('; ')
   const lines = [
     '/*',
-    `  ${reportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy'}: ${csp}`,
+    `  ${reportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy'}: ${cspMeta ? "frame-ancestors 'none'" : csp}`,
     '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
@@ -49,15 +52,22 @@ export function buildHeaders(html, { functionOrigin, turnstile = false, reportOn
     '  Cache-Control: public, max-age=0, must-revalidate',
     '',
   ]
-  return { text: lines.join('\n'), csp }
+  return { text: lines.join('\n'), csp, meta }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [, , inFile, outDir, cfgFile, flag] = process.argv
   if (!inFile || !outDir || !cfgFile) { console.error('usage: make-netlify.mjs <integrated.html> <outdir> <config.json> [--report-only]'); process.exit(2) }
   const html = fs.readFileSync(inFile, 'utf8'), cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8'))
-  const { text } = buildHeaders(html, { ...cfg, reportOnly: flag === '--report-only' })
+  const { text, meta } = buildHeaders(html, { ...cfg, reportOnly: flag === '--report-only' })
+  let page = html
+  if (cfg.cspMeta) {
+    const anchor = '<meta charset="utf-8"/>'
+    if (html.split(anchor).length !== 2) throw new Error('cspMeta needs the charset meta tag exactly once')
+    const attr = meta.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+    page = html.replace(anchor, () => anchor + `<meta http-equiv="${flag === '--report-only' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy'}" content="${attr}"/>`)
+  }
   fs.mkdirSync(outDir, { recursive: true })
-  fs.writeFileSync(path.join(outDir, 'index.html'), html); fs.writeFileSync(path.join(outDir, '_headers'), text)
+  fs.writeFileSync(path.join(outDir, 'index.html'), page); fs.writeFileSync(path.join(outDir, '_headers'), text)
   const { scripts, attrs, frames } = inlineCodeHashes(html)
   console.log(JSON.stringify({ outDir, inline_scripts: scripts.length, inline_handlers_hashed: attrs.length, iframes_scanned: frames, functionOrigin: cfg.functionOrigin, turnstile: !!cfg.turnstile, mode: flag === '--report-only' ? 'report-only' : 'enforcing' }, null, 1))
 }
