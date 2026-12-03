@@ -1,0 +1,15 @@
+## Scenario: legacy schema.sql applied first, then 001 (how the repo files say production was built)
+role | bookings(both branches) | expenses | mpesa | owner_payouts | can read other branch's booking | can INSERT expense
+owner | 2 | 2 | 1 | 1 | 1 | YES
+finance | 2 | 3 | 1 | 1 | 1 | YES
+manager-kisumu | 2 | 4 | 1 | 1 | 0 | YES
+ops | 2 | 5 | 1 | 1 | 1 | YES
+intern | 2 | 6 | 1 | 1 | 1 | YES
+
+## Scenario: 001 on its own, no legacy policies (the migration's intended result)
+role | bookings(both branches) | expenses | mpesa | owner_payouts | can read other branch's booking | can INSERT expense
+owner | 2 | 2 | 1 | 1 | 1 | YES
+finance | 2 | 3 | 1 | 0 | 1 | YES
+manager-kisumu | 2 | 0 | 0 | 0 | 0 | no
+ops | 2 | 0 | 0 | 0 | 1 | no
+intern | 2 | 0 | 0 | 0 | 1 | no

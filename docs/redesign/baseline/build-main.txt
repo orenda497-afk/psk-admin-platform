@@ -1,0 +1,8 @@
+../ops2-dist-main/assets/index.es-CKEkUd1F.js     150.81 kB │ gzip:  51.61 kB
+../ops2-dist-main/assets/index-QPMdPYQN.js      2,001.38 kB │ gzip: 526.57 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 8.55s

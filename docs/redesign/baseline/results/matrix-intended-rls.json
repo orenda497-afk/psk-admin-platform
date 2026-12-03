@@ -1,0 +1,798 @@
+[
+ {
+  "role": "finance",
+  "route": "/",
+  "rls": "intended",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "33aa38f85c9d8e61"
+ },
+ {
+  "role": "finance",
+  "route": "/finance",
+  "rls": "intended",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 8,
+  "textLen": 601,
+  "textHash": "05d6142309f235c5"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/payouts",
+  "rls": "intended",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "41868eafbd681ac7"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/mpesa",
+  "rls": "intended",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 468,
+  "textHash": "f4ea42a3b5e6feec"
+ },
+ {
+  "role": "finance",
+  "route": "/analytics",
+  "rls": "intended",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "finance",
+  "route": "/partners/payouts",
+  "rls": "intended",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "ops",
+  "route": "/",
+  "rls": "intended",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "e978be151e1bf48a"
+ },
+ {
+  "role": "ops",
+  "route": "/finance",
+  "rls": "intended",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 8,
+  "textLen": 591,
+  "textHash": "3bca9b4cbd64fa82"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/payouts",
+  "rls": "intended",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "41868eafbd681ac7"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/mpesa",
+  "rls": "intended",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 343,
+  "textHash": "3753ce7f5d0479b6"
+ },
+ {
+  "role": "ops",
+  "route": "/analytics",
+  "rls": "intended",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 764,
+  "textHash": "79621c6381d67b1c"
+ },
+ {
+  "role": "ops",
+  "route": "/partners/payouts",
+  "rls": "intended",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "manager",
+  "route": "/",
+  "rls": "intended",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "e978be151e1bf48a"
+ },
+ {
+  "role": "manager",
+  "route": "/finance",
+  "rls": "intended",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/payouts",
+  "rls": "intended",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/mpesa",
+  "rls": "intended",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/analytics",
+  "rls": "intended",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 764,
+  "textHash": "79621c6381d67b1c"
+ },
+ {
+  "role": "manager",
+  "route": "/partners/payouts",
+  "rls": "intended",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "intern",
+  "route": "/",
+  "rls": "intended",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "e978be151e1bf48a"
+ },
+ {
+  "role": "intern",
+  "route": "/finance",
+  "rls": "intended",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/payouts",
+  "rls": "intended",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/mpesa",
+  "rls": "intended",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/analytics",
+  "rls": "intended",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 764,
+  "textHash": "79621c6381d67b1c"
+ },
+ {
+  "role": "intern",
+  "route": "/partners/payouts",
+  "rls": "intended",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "social_media",
+  "route": "/",
+  "rls": "intended",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "e978be151e1bf48a"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance",
+  "rls": "intended",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/payouts",
+  "rls": "intended",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/mpesa",
+  "rls": "intended",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/analytics",
+  "rls": "intended",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 764,
+  "textHash": "79621c6381d67b1c"
+ },
+ {
+  "role": "social_media",
+  "route": "/partners/payouts",
+  "rls": "intended",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ }
+]

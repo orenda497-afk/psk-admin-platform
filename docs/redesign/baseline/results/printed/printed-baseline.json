@@ -1,0 +1,38 @@
+[
+ {
+  "name": "quotation-eldoret",
+  "ref": "SYN-QUO-001",
+  "status": "ok",
+  "markupHash": "9b8437fb1c2702b2"
+ },
+ {
+  "name": "invoice-eldoret",
+  "ref": "SYN-INV-001",
+  "status": "ok",
+  "markupHash": "935427c64f778b4b"
+ },
+ {
+  "name": "receipt-eldoret",
+  "ref": "SYN-REC-001",
+  "status": "ok",
+  "markupHash": "8d57b29ef486fac8"
+ },
+ {
+  "name": "credit-note-kisumu",
+  "ref": "SYN-CRN-001",
+  "status": "ok",
+  "markupHash": "53552a6d4c06c15c"
+ },
+ {
+  "name": "debit-note-kisumu",
+  "ref": "SYN-DBN-001",
+  "status": "ok",
+  "markupHash": "499870bd80518d6a"
+ },
+ {
+  "name": "invoice-kisumu",
+  "ref": "SYN-INV-002",
+  "status": "ok",
+  "markupHash": "8e8dc6932b4f06fa"
+ }
+]

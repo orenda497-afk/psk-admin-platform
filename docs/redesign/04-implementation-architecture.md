@@ -9,7 +9,7 @@ Branch `feature/psk-operations-2-redesign` from `main` (`b2fb5f7`). Preserve all
 3. **Pages keep their logic.** Each page changes by replacing inline `style={{…}}` with primitives or classes. Queries, calculations, handlers, role checks and routes are not edited (enforced by guard layer 1).
 
 ## The main technical risk: legacy CSS overrides
-`src/index.css` forces colours by matching inline colour strings (66 `!important` rules) and styles all inputs, selects and tables globally. On an ivory canvas these would turn text pale and inputs dark. Options:
+`src/index.css` forces colours by matching inline colour strings (67 `!important` declarations) and styles all inputs, selects and tables globally. On an ivory canvas these would turn text pale and inputs dark. Options:
 
 | Option | How | Trade-off |
 |---|---|---|

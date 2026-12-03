@@ -1,0 +1,8684 @@
+[
+ {
+  "role": "owner",
+  "route": "/",
+  "rls": "open",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "33aa38f85c9d8e61"
+ },
+ {
+  "role": "owner",
+  "route": "/registry",
+  "rls": "open",
+  "finalPath": "/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "owner",
+  "route": "/operations/registry",
+  "rls": "open",
+  "finalPath": "/operations/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "owner",
+  "route": "/bookings",
+  "rls": "open",
+  "finalPath": "/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "owner",
+  "route": "/operations/bookings",
+  "rls": "open",
+  "finalPath": "/operations/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "owner",
+  "route": "/documents",
+  "rls": "open",
+  "finalPath": "/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "owner",
+  "route": "/operations/documents",
+  "rls": "open",
+  "finalPath": "/operations/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "owner",
+  "route": "/quotations",
+  "rls": "open",
+  "finalPath": "/quotations",
+  "header": "Quotations Client quotes Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "owner",
+  "route": "/operations/quotations",
+  "rls": "open",
+  "finalPath": "/operations/quotations",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "owner",
+  "route": "/invoices",
+  "rls": "open",
+  "finalPath": "/invoices",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 319,
+  "textHash": "1318d26a25d7bfc2"
+ },
+ {
+  "role": "owner",
+  "route": "/receipts",
+  "rls": "open",
+  "finalPath": "/receipts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 236,
+  "textHash": "3a92b8303e2c6ee3"
+ },
+ {
+  "role": "owner",
+  "route": "/credit-notes",
+  "rls": "open",
+  "finalPath": "/credit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 234,
+  "textHash": "e9845bb69b38fdbb"
+ },
+ {
+  "role": "owner",
+  "route": "/debit-notes",
+  "rls": "open",
+  "finalPath": "/debit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "8e421b9d7de9b501"
+ },
+ {
+  "role": "owner",
+  "route": "/agreements",
+  "rls": "open",
+  "finalPath": "/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "owner",
+  "route": "/operations/agreements",
+  "rls": "open",
+  "finalPath": "/operations/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "owner",
+  "route": "/operations/handover",
+  "rls": "open",
+  "finalPath": "/operations/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "owner",
+  "route": "/handover",
+  "rls": "open",
+  "finalPath": "/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "owner",
+  "route": "/operations/reminders",
+  "rls": "open",
+  "finalPath": "/operations/reminders",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "owner",
+  "route": "/reminders",
+  "rls": "open",
+  "finalPath": "/reminders",
+  "header": "Reminders Action items Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "owner",
+  "route": "/add-expense",
+  "rls": "open",
+  "finalPath": "/add-expense",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 946,
+  "textHash": "3108198340f8d2c2"
+ },
+ {
+  "role": "owner",
+  "route": "/clients",
+  "rls": "open",
+  "finalPath": "/clients",
+  "header": "Clients Client management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 819,
+  "textHash": "6b3394321283462d"
+ },
+ {
+  "role": "owner",
+  "route": "/clients/individual",
+  "rls": "open",
+  "finalPath": "/clients/individual",
+  "header": "Clients Individual clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 360,
+  "textHash": "8853bde518f9351e"
+ },
+ {
+  "role": "owner",
+  "route": "/clients/corporate",
+  "rls": "open",
+  "finalPath": "/clients/corporate",
+  "header": "Clients Corporate clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 348,
+  "textHash": "d6e0c686c9081cb6"
+ },
+ {
+  "role": "owner",
+  "route": "/clients/agency",
+  "rls": "open",
+  "finalPath": "/clients/agency",
+  "header": "Clients Agencies Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 236,
+  "textHash": "11d07b1dacf8db99"
+ },
+ {
+  "role": "owner",
+  "route": "/clients/government",
+  "rls": "open",
+  "finalPath": "/clients/government",
+  "header": "Clients Government Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 235,
+  "textHash": "f76c103c94d47ab4"
+ },
+ {
+  "role": "owner",
+  "route": "/drivers",
+  "rls": "open",
+  "finalPath": "/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "owner",
+  "route": "/partners/drivers",
+  "rls": "open",
+  "finalPath": "/partners/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "owner",
+  "route": "/fleet/vehicles",
+  "rls": "open",
+  "finalPath": "/fleet/vehicles",
+  "header": "PSK Fleet Vehicle management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1132,
+  "textHash": "84e2c07f0dda5ee2"
+ },
+ {
+  "role": "owner",
+  "route": "/fleet/maintenance",
+  "rls": "open",
+  "finalPath": "/fleet/maintenance",
+  "header": "Maintenance Service scheduler Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "owner",
+  "route": "/maintenance",
+  "rls": "open",
+  "finalPath": "/maintenance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "owner",
+  "route": "/fleet/fuel",
+  "rls": "open",
+  "finalPath": "/fleet/fuel",
+  "header": "Fuel Log Consumption tracker Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "owner",
+  "route": "/fuel",
+  "rls": "open",
+  "finalPath": "/fuel",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "owner",
+  "route": "/fleet/compliance",
+  "rls": "open",
+  "finalPath": "/fleet/compliance",
+  "header": "Compliance Calendar NTSA & document tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "owner",
+  "route": "/compliance",
+  "rls": "open",
+  "finalPath": "/compliance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "owner",
+  "route": "/partners",
+  "rls": "open",
+  "finalPath": "/partners",
+  "header": "Partners Drivers & vehicle owners Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 317,
+  "textHash": "f12e5001a6e87884"
+ },
+ {
+  "role": "owner",
+  "route": "/partners/owners",
+  "rls": "open",
+  "finalPath": "/partners/owners",
+  "header": "Vehicle Owners Partner management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "owner",
+  "route": "/owners",
+  "rls": "open",
+  "finalPath": "/owners",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "owner",
+  "route": "/partners/payouts",
+  "rls": "open",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "owner",
+  "route": "/owner-payouts",
+  "rls": "open",
+  "finalPath": "/owner-payouts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "owner",
+  "route": "/partners/portal",
+  "rls": "open",
+  "finalPath": "/partners/portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "owner",
+  "route": "/owner-portal",
+  "rls": "open",
+  "finalPath": "/owner-portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "owner",
+  "route": "/finance",
+  "rls": "open",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 8,
+  "textLen": 615,
+  "textHash": "55e930f65156704d"
+ },
+ {
+  "role": "owner",
+  "route": "/finance/documents",
+  "rls": "open",
+  "finalPath": "/finance/documents",
+  "header": "Documents Invoices & quotations Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "owner",
+  "route": "/finance/mpesa",
+  "rls": "open",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 482,
+  "textHash": "7ece9f8f68a96593"
+ },
+ {
+  "role": "owner",
+  "route": "/finance/expenses",
+  "rls": "open",
+  "finalPath": "/finance/expenses",
+  "header": "Expenses Expense management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 7,
+  "textLen": 497,
+  "textHash": "ac00217077ced2aa"
+ },
+ {
+  "role": "owner",
+  "route": "/finance/pl",
+  "rls": "open",
+  "finalPath": "/finance/pl",
+  "header": "P&L by Vehicle 70/30 profit split Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 615,
+  "textHash": "31254ac9abadd484"
+ },
+ {
+  "role": "owner",
+  "route": "/finance/payouts",
+  "rls": "open",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 5,
+  "textLen": 350,
+  "textHash": "cf84555787b16c12"
+ },
+ {
+  "role": "owner",
+  "route": "/finance/receivables",
+  "rls": "open",
+  "finalPath": "/finance/receivables",
+  "header": "Receivables Outstanding balances Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 389,
+  "textHash": "632231522f5cd1fc"
+ },
+ {
+  "role": "owner",
+  "route": "/finance/reports",
+  "rls": "open",
+  "finalPath": "/finance/reports",
+  "header": "Reports Financial exports Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 211,
+  "textHash": "87ded6a784c6479c"
+ },
+ {
+  "role": "owner",
+  "route": "/analytics",
+  "rls": "open",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "owner",
+  "route": "/intelligence/analytics",
+  "rls": "open",
+  "finalPath": "/intelligence/analytics",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "owner",
+  "route": "/audit",
+  "rls": "open",
+  "finalPath": "/audit",
+  "header": "Audit Log System activity Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "owner",
+  "route": "/intelligence/audit",
+  "rls": "open",
+  "finalPath": "/intelligence/audit",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "owner",
+  "route": "/settings",
+  "rls": "open",
+  "finalPath": "/settings",
+  "header": "Settings System configuration Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "owner",
+  "route": "/intelligence/settings",
+  "rls": "open",
+  "finalPath": "/intelligence/settings",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "owner",
+  "route": "/help",
+  "rls": "open",
+  "finalPath": "/help",
+  "header": "",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [
+   "Error"
+  ],
+  "consoleErrors": 2,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 0,
+  "textHash": "e3b0c44298fc1c14"
+ },
+ {
+  "role": "finance",
+  "route": "/",
+  "rls": "open",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "33aa38f85c9d8e61"
+ },
+ {
+  "role": "finance",
+  "route": "/registry",
+  "rls": "open",
+  "finalPath": "/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "finance",
+  "route": "/operations/registry",
+  "rls": "open",
+  "finalPath": "/operations/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "finance",
+  "route": "/bookings",
+  "rls": "open",
+  "finalPath": "/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "finance",
+  "route": "/operations/bookings",
+  "rls": "open",
+  "finalPath": "/operations/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "finance",
+  "route": "/documents",
+  "rls": "open",
+  "finalPath": "/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "finance",
+  "route": "/operations/documents",
+  "rls": "open",
+  "finalPath": "/operations/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "finance",
+  "route": "/quotations",
+  "rls": "open",
+  "finalPath": "/quotations",
+  "header": "Quotations Client quotes Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "finance",
+  "route": "/operations/quotations",
+  "rls": "open",
+  "finalPath": "/operations/quotations",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "finance",
+  "route": "/invoices",
+  "rls": "open",
+  "finalPath": "/invoices",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 319,
+  "textHash": "1318d26a25d7bfc2"
+ },
+ {
+  "role": "finance",
+  "route": "/receipts",
+  "rls": "open",
+  "finalPath": "/receipts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 236,
+  "textHash": "3a92b8303e2c6ee3"
+ },
+ {
+  "role": "finance",
+  "route": "/credit-notes",
+  "rls": "open",
+  "finalPath": "/credit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 234,
+  "textHash": "e9845bb69b38fdbb"
+ },
+ {
+  "role": "finance",
+  "route": "/debit-notes",
+  "rls": "open",
+  "finalPath": "/debit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "8e421b9d7de9b501"
+ },
+ {
+  "role": "finance",
+  "route": "/agreements",
+  "rls": "open",
+  "finalPath": "/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "finance",
+  "route": "/operations/agreements",
+  "rls": "open",
+  "finalPath": "/operations/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "finance",
+  "route": "/operations/handover",
+  "rls": "open",
+  "finalPath": "/operations/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "finance",
+  "route": "/handover",
+  "rls": "open",
+  "finalPath": "/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "finance",
+  "route": "/operations/reminders",
+  "rls": "open",
+  "finalPath": "/operations/reminders",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "finance",
+  "route": "/reminders",
+  "rls": "open",
+  "finalPath": "/reminders",
+  "header": "Reminders Action items Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "finance",
+  "route": "/add-expense",
+  "rls": "open",
+  "finalPath": "/add-expense",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 946,
+  "textHash": "3108198340f8d2c2"
+ },
+ {
+  "role": "finance",
+  "route": "/clients",
+  "rls": "open",
+  "finalPath": "/clients",
+  "header": "Clients Client management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 819,
+  "textHash": "6b3394321283462d"
+ },
+ {
+  "role": "finance",
+  "route": "/clients/individual",
+  "rls": "open",
+  "finalPath": "/clients/individual",
+  "header": "Clients Individual clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 360,
+  "textHash": "8853bde518f9351e"
+ },
+ {
+  "role": "finance",
+  "route": "/clients/corporate",
+  "rls": "open",
+  "finalPath": "/clients/corporate",
+  "header": "Clients Corporate clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 348,
+  "textHash": "d6e0c686c9081cb6"
+ },
+ {
+  "role": "finance",
+  "route": "/clients/agency",
+  "rls": "open",
+  "finalPath": "/clients/agency",
+  "header": "Clients Agencies Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 236,
+  "textHash": "11d07b1dacf8db99"
+ },
+ {
+  "role": "finance",
+  "route": "/clients/government",
+  "rls": "open",
+  "finalPath": "/clients/government",
+  "header": "Clients Government Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 235,
+  "textHash": "f76c103c94d47ab4"
+ },
+ {
+  "role": "finance",
+  "route": "/drivers",
+  "rls": "open",
+  "finalPath": "/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "finance",
+  "route": "/partners/drivers",
+  "rls": "open",
+  "finalPath": "/partners/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "finance",
+  "route": "/fleet/vehicles",
+  "rls": "open",
+  "finalPath": "/fleet/vehicles",
+  "header": "PSK Fleet Vehicle management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1132,
+  "textHash": "84e2c07f0dda5ee2"
+ },
+ {
+  "role": "finance",
+  "route": "/fleet/maintenance",
+  "rls": "open",
+  "finalPath": "/fleet/maintenance",
+  "header": "Maintenance Service scheduler Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "finance",
+  "route": "/maintenance",
+  "rls": "open",
+  "finalPath": "/maintenance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "finance",
+  "route": "/fleet/fuel",
+  "rls": "open",
+  "finalPath": "/fleet/fuel",
+  "header": "Fuel Log Consumption tracker Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "finance",
+  "route": "/fuel",
+  "rls": "open",
+  "finalPath": "/fuel",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "finance",
+  "route": "/fleet/compliance",
+  "rls": "open",
+  "finalPath": "/fleet/compliance",
+  "header": "Compliance Calendar NTSA & document tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "finance",
+  "route": "/compliance",
+  "rls": "open",
+  "finalPath": "/compliance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "finance",
+  "route": "/partners",
+  "rls": "open",
+  "finalPath": "/partners",
+  "header": "Partners Drivers & vehicle owners Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 317,
+  "textHash": "f12e5001a6e87884"
+ },
+ {
+  "role": "finance",
+  "route": "/partners/owners",
+  "rls": "open",
+  "finalPath": "/partners/owners",
+  "header": "Vehicle Owners Partner management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "finance",
+  "route": "/owners",
+  "rls": "open",
+  "finalPath": "/owners",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "finance",
+  "route": "/partners/payouts",
+  "rls": "open",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "finance",
+  "route": "/owner-payouts",
+  "rls": "open",
+  "finalPath": "/owner-payouts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "finance",
+  "route": "/partners/portal",
+  "rls": "open",
+  "finalPath": "/partners/portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "finance",
+  "route": "/owner-portal",
+  "rls": "open",
+  "finalPath": "/owner-portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "finance",
+  "route": "/finance",
+  "rls": "open",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 8,
+  "textLen": 601,
+  "textHash": "05d6142309f235c5"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/documents",
+  "rls": "open",
+  "finalPath": "/finance/documents",
+  "header": "Documents Invoices & quotations Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/mpesa",
+  "rls": "open",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 468,
+  "textHash": "f4ea42a3b5e6feec"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/expenses",
+  "rls": "open",
+  "finalPath": "/finance/expenses",
+  "header": "Expenses Expense management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 7,
+  "textLen": 483,
+  "textHash": "4e277badc2b39882"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/pl",
+  "rls": "open",
+  "finalPath": "/finance/pl",
+  "header": "P&L by Vehicle 70/30 profit split Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 601,
+  "textHash": "9545296139632c56"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/payouts",
+  "rls": "open",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 5,
+  "textLen": 336,
+  "textHash": "d74a0e804982d4a8"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/receivables",
+  "rls": "open",
+  "finalPath": "/finance/receivables",
+  "header": "Receivables Outstanding balances Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 375,
+  "textHash": "6b6b09a000f792aa"
+ },
+ {
+  "role": "finance",
+  "route": "/finance/reports",
+  "rls": "open",
+  "finalPath": "/finance/reports",
+  "header": "Reports Financial exports Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 197,
+  "textHash": "f276228dd8e13e02"
+ },
+ {
+  "role": "finance",
+  "route": "/analytics",
+  "rls": "open",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "finance",
+  "route": "/intelligence/analytics",
+  "rls": "open",
+  "finalPath": "/intelligence/analytics",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "finance",
+  "route": "/audit",
+  "rls": "open",
+  "finalPath": "/audit",
+  "header": "Audit Log System activity Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "finance",
+  "route": "/intelligence/audit",
+  "rls": "open",
+  "finalPath": "/intelligence/audit",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "finance",
+  "route": "/settings",
+  "rls": "open",
+  "finalPath": "/settings",
+  "header": "Settings System configuration Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "finance",
+  "route": "/intelligence/settings",
+  "rls": "open",
+  "finalPath": "/intelligence/settings",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "finance",
+  "route": "/help",
+  "rls": "open",
+  "finalPath": "/help",
+  "header": "",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [
+   "Error"
+  ],
+  "consoleErrors": 2,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 0,
+  "textHash": "e3b0c44298fc1c14"
+ },
+ {
+  "role": "ops",
+  "route": "/",
+  "rls": "open",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "33aa38f85c9d8e61"
+ },
+ {
+  "role": "ops",
+  "route": "/registry",
+  "rls": "open",
+  "finalPath": "/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "ops",
+  "route": "/operations/registry",
+  "rls": "open",
+  "finalPath": "/operations/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "ops",
+  "route": "/bookings",
+  "rls": "open",
+  "finalPath": "/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "ops",
+  "route": "/operations/bookings",
+  "rls": "open",
+  "finalPath": "/operations/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "ops",
+  "route": "/documents",
+  "rls": "open",
+  "finalPath": "/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "ops",
+  "route": "/operations/documents",
+  "rls": "open",
+  "finalPath": "/operations/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "ops",
+  "route": "/quotations",
+  "rls": "open",
+  "finalPath": "/quotations",
+  "header": "Quotations Client quotes Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "ops",
+  "route": "/operations/quotations",
+  "rls": "open",
+  "finalPath": "/operations/quotations",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "ops",
+  "route": "/invoices",
+  "rls": "open",
+  "finalPath": "/invoices",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 319,
+  "textHash": "1318d26a25d7bfc2"
+ },
+ {
+  "role": "ops",
+  "route": "/receipts",
+  "rls": "open",
+  "finalPath": "/receipts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 236,
+  "textHash": "3a92b8303e2c6ee3"
+ },
+ {
+  "role": "ops",
+  "route": "/credit-notes",
+  "rls": "open",
+  "finalPath": "/credit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 234,
+  "textHash": "e9845bb69b38fdbb"
+ },
+ {
+  "role": "ops",
+  "route": "/debit-notes",
+  "rls": "open",
+  "finalPath": "/debit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "8e421b9d7de9b501"
+ },
+ {
+  "role": "ops",
+  "route": "/agreements",
+  "rls": "open",
+  "finalPath": "/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "ops",
+  "route": "/operations/agreements",
+  "rls": "open",
+  "finalPath": "/operations/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "ops",
+  "route": "/operations/handover",
+  "rls": "open",
+  "finalPath": "/operations/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "ops",
+  "route": "/handover",
+  "rls": "open",
+  "finalPath": "/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "ops",
+  "route": "/operations/reminders",
+  "rls": "open",
+  "finalPath": "/operations/reminders",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "ops",
+  "route": "/reminders",
+  "rls": "open",
+  "finalPath": "/reminders",
+  "header": "Reminders Action items Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "ops",
+  "route": "/add-expense",
+  "rls": "open",
+  "finalPath": "/add-expense",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 946,
+  "textHash": "3108198340f8d2c2"
+ },
+ {
+  "role": "ops",
+  "route": "/clients",
+  "rls": "open",
+  "finalPath": "/clients",
+  "header": "Clients Client management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 819,
+  "textHash": "6b3394321283462d"
+ },
+ {
+  "role": "ops",
+  "route": "/clients/individual",
+  "rls": "open",
+  "finalPath": "/clients/individual",
+  "header": "Clients Individual clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 360,
+  "textHash": "8853bde518f9351e"
+ },
+ {
+  "role": "ops",
+  "route": "/clients/corporate",
+  "rls": "open",
+  "finalPath": "/clients/corporate",
+  "header": "Clients Corporate clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 348,
+  "textHash": "d6e0c686c9081cb6"
+ },
+ {
+  "role": "ops",
+  "route": "/clients/agency",
+  "rls": "open",
+  "finalPath": "/clients/agency",
+  "header": "Clients Agencies Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 236,
+  "textHash": "11d07b1dacf8db99"
+ },
+ {
+  "role": "ops",
+  "route": "/clients/government",
+  "rls": "open",
+  "finalPath": "/clients/government",
+  "header": "Clients Government Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 235,
+  "textHash": "f76c103c94d47ab4"
+ },
+ {
+  "role": "ops",
+  "route": "/drivers",
+  "rls": "open",
+  "finalPath": "/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "ops",
+  "route": "/partners/drivers",
+  "rls": "open",
+  "finalPath": "/partners/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "ops",
+  "route": "/fleet/vehicles",
+  "rls": "open",
+  "finalPath": "/fleet/vehicles",
+  "header": "PSK Fleet Vehicle management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1132,
+  "textHash": "84e2c07f0dda5ee2"
+ },
+ {
+  "role": "ops",
+  "route": "/fleet/maintenance",
+  "rls": "open",
+  "finalPath": "/fleet/maintenance",
+  "header": "Maintenance Service scheduler Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "ops",
+  "route": "/maintenance",
+  "rls": "open",
+  "finalPath": "/maintenance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "ops",
+  "route": "/fleet/fuel",
+  "rls": "open",
+  "finalPath": "/fleet/fuel",
+  "header": "Fuel Log Consumption tracker Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "ops",
+  "route": "/fuel",
+  "rls": "open",
+  "finalPath": "/fuel",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "ops",
+  "route": "/fleet/compliance",
+  "rls": "open",
+  "finalPath": "/fleet/compliance",
+  "header": "Compliance Calendar NTSA & document tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "ops",
+  "route": "/compliance",
+  "rls": "open",
+  "finalPath": "/compliance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "ops",
+  "route": "/partners",
+  "rls": "open",
+  "finalPath": "/partners",
+  "header": "Partners Drivers & vehicle owners Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 317,
+  "textHash": "f12e5001a6e87884"
+ },
+ {
+  "role": "ops",
+  "route": "/partners/owners",
+  "rls": "open",
+  "finalPath": "/partners/owners",
+  "header": "Vehicle Owners Partner management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "ops",
+  "route": "/owners",
+  "rls": "open",
+  "finalPath": "/owners",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "ops",
+  "route": "/partners/payouts",
+  "rls": "open",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "ops",
+  "route": "/owner-payouts",
+  "rls": "open",
+  "finalPath": "/owner-payouts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "ops",
+  "route": "/partners/portal",
+  "rls": "open",
+  "finalPath": "/partners/portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "ops",
+  "route": "/owner-portal",
+  "rls": "open",
+  "finalPath": "/owner-portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "ops",
+  "route": "/finance",
+  "rls": "open",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 8,
+  "textLen": 601,
+  "textHash": "05d6142309f235c5"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/documents",
+  "rls": "open",
+  "finalPath": "/finance/documents",
+  "header": "Documents Invoices & quotations Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/mpesa",
+  "rls": "open",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 468,
+  "textHash": "f4ea42a3b5e6feec"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/expenses",
+  "rls": "open",
+  "finalPath": "/finance/expenses",
+  "header": "Expenses Expense management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 7,
+  "textLen": 483,
+  "textHash": "4e277badc2b39882"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/pl",
+  "rls": "open",
+  "finalPath": "/finance/pl",
+  "header": "P&L by Vehicle 70/30 profit split Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 601,
+  "textHash": "9545296139632c56"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/payouts",
+  "rls": "open",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 5,
+  "textLen": 336,
+  "textHash": "d74a0e804982d4a8"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/receivables",
+  "rls": "open",
+  "finalPath": "/finance/receivables",
+  "header": "Receivables Outstanding balances Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 3,
+  "textLen": 375,
+  "textHash": "6b6b09a000f792aa"
+ },
+ {
+  "role": "ops",
+  "route": "/finance/reports",
+  "rls": "open",
+  "finalPath": "/finance/reports",
+  "header": "Reports Financial exports Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "expenses",
+   "mpesa_transactions",
+   "owner_payouts",
+   "profiles",
+   "psk_documents",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 197,
+  "textHash": "f276228dd8e13e02"
+ },
+ {
+  "role": "ops",
+  "route": "/analytics",
+  "rls": "open",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "ops",
+  "route": "/intelligence/analytics",
+  "rls": "open",
+  "finalPath": "/intelligence/analytics",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "ops",
+  "route": "/audit",
+  "rls": "open",
+  "finalPath": "/audit",
+  "header": "Audit Log System activity Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "ops",
+  "route": "/intelligence/audit",
+  "rls": "open",
+  "finalPath": "/intelligence/audit",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "ops",
+  "route": "/settings",
+  "rls": "open",
+  "finalPath": "/settings",
+  "header": "Settings System configuration Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "ops",
+  "route": "/intelligence/settings",
+  "rls": "open",
+  "finalPath": "/intelligence/settings",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "ops",
+  "route": "/help",
+  "rls": "open",
+  "finalPath": "/help",
+  "header": "",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [
+   "Error"
+  ],
+  "consoleErrors": 2,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 0,
+  "textHash": "e3b0c44298fc1c14"
+ },
+ {
+  "role": "manager",
+  "route": "/",
+  "rls": "open",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "33aa38f85c9d8e61"
+ },
+ {
+  "role": "manager",
+  "route": "/registry",
+  "rls": "open",
+  "finalPath": "/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "manager",
+  "route": "/operations/registry",
+  "rls": "open",
+  "finalPath": "/operations/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "manager",
+  "route": "/bookings",
+  "rls": "open",
+  "finalPath": "/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "manager",
+  "route": "/operations/bookings",
+  "rls": "open",
+  "finalPath": "/operations/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "manager",
+  "route": "/documents",
+  "rls": "open",
+  "finalPath": "/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "manager",
+  "route": "/operations/documents",
+  "rls": "open",
+  "finalPath": "/operations/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "manager",
+  "route": "/quotations",
+  "rls": "open",
+  "finalPath": "/quotations",
+  "header": "Quotations Client quotes Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "manager",
+  "route": "/operations/quotations",
+  "rls": "open",
+  "finalPath": "/operations/quotations",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "manager",
+  "route": "/invoices",
+  "rls": "open",
+  "finalPath": "/invoices",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 319,
+  "textHash": "1318d26a25d7bfc2"
+ },
+ {
+  "role": "manager",
+  "route": "/receipts",
+  "rls": "open",
+  "finalPath": "/receipts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 236,
+  "textHash": "3a92b8303e2c6ee3"
+ },
+ {
+  "role": "manager",
+  "route": "/credit-notes",
+  "rls": "open",
+  "finalPath": "/credit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 234,
+  "textHash": "e9845bb69b38fdbb"
+ },
+ {
+  "role": "manager",
+  "route": "/debit-notes",
+  "rls": "open",
+  "finalPath": "/debit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "8e421b9d7de9b501"
+ },
+ {
+  "role": "manager",
+  "route": "/agreements",
+  "rls": "open",
+  "finalPath": "/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "manager",
+  "route": "/operations/agreements",
+  "rls": "open",
+  "finalPath": "/operations/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "manager",
+  "route": "/operations/handover",
+  "rls": "open",
+  "finalPath": "/operations/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "manager",
+  "route": "/handover",
+  "rls": "open",
+  "finalPath": "/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "manager",
+  "route": "/operations/reminders",
+  "rls": "open",
+  "finalPath": "/operations/reminders",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "manager",
+  "route": "/reminders",
+  "rls": "open",
+  "finalPath": "/reminders",
+  "header": "Reminders Action items Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "manager",
+  "route": "/add-expense",
+  "rls": "open",
+  "finalPath": "/add-expense",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 946,
+  "textHash": "3108198340f8d2c2"
+ },
+ {
+  "role": "manager",
+  "route": "/clients",
+  "rls": "open",
+  "finalPath": "/clients",
+  "header": "Clients Client management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 819,
+  "textHash": "6b3394321283462d"
+ },
+ {
+  "role": "manager",
+  "route": "/clients/individual",
+  "rls": "open",
+  "finalPath": "/clients/individual",
+  "header": "Clients Individual clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 360,
+  "textHash": "8853bde518f9351e"
+ },
+ {
+  "role": "manager",
+  "route": "/clients/corporate",
+  "rls": "open",
+  "finalPath": "/clients/corporate",
+  "header": "Clients Corporate clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 348,
+  "textHash": "d6e0c686c9081cb6"
+ },
+ {
+  "role": "manager",
+  "route": "/clients/agency",
+  "rls": "open",
+  "finalPath": "/clients/agency",
+  "header": "Clients Agencies Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 236,
+  "textHash": "11d07b1dacf8db99"
+ },
+ {
+  "role": "manager",
+  "route": "/clients/government",
+  "rls": "open",
+  "finalPath": "/clients/government",
+  "header": "Clients Government Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 235,
+  "textHash": "f76c103c94d47ab4"
+ },
+ {
+  "role": "manager",
+  "route": "/drivers",
+  "rls": "open",
+  "finalPath": "/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "manager",
+  "route": "/partners/drivers",
+  "rls": "open",
+  "finalPath": "/partners/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "manager",
+  "route": "/fleet/vehicles",
+  "rls": "open",
+  "finalPath": "/fleet/vehicles",
+  "header": "PSK Fleet Vehicle management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1132,
+  "textHash": "84e2c07f0dda5ee2"
+ },
+ {
+  "role": "manager",
+  "route": "/fleet/maintenance",
+  "rls": "open",
+  "finalPath": "/fleet/maintenance",
+  "header": "Maintenance Service scheduler Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "manager",
+  "route": "/maintenance",
+  "rls": "open",
+  "finalPath": "/maintenance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "manager",
+  "route": "/fleet/fuel",
+  "rls": "open",
+  "finalPath": "/fleet/fuel",
+  "header": "Fuel Log Consumption tracker Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "manager",
+  "route": "/fuel",
+  "rls": "open",
+  "finalPath": "/fuel",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "manager",
+  "route": "/fleet/compliance",
+  "rls": "open",
+  "finalPath": "/fleet/compliance",
+  "header": "Compliance Calendar NTSA & document tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "manager",
+  "route": "/compliance",
+  "rls": "open",
+  "finalPath": "/compliance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "manager",
+  "route": "/partners",
+  "rls": "open",
+  "finalPath": "/partners",
+  "header": "Partners Drivers & vehicle owners Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 317,
+  "textHash": "f12e5001a6e87884"
+ },
+ {
+  "role": "manager",
+  "route": "/partners/owners",
+  "rls": "open",
+  "finalPath": "/partners/owners",
+  "header": "Vehicle Owners Partner management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "manager",
+  "route": "/owners",
+  "rls": "open",
+  "finalPath": "/owners",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "manager",
+  "route": "/partners/payouts",
+  "rls": "open",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "manager",
+  "route": "/owner-payouts",
+  "rls": "open",
+  "finalPath": "/owner-payouts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "manager",
+  "route": "/partners/portal",
+  "rls": "open",
+  "finalPath": "/partners/portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "manager",
+  "route": "/owner-portal",
+  "rls": "open",
+  "finalPath": "/owner-portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "manager",
+  "route": "/finance",
+  "rls": "open",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/documents",
+  "rls": "open",
+  "finalPath": "/finance/documents",
+  "header": "Documents Invoices & quotations Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/mpesa",
+  "rls": "open",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/expenses",
+  "rls": "open",
+  "finalPath": "/finance/expenses",
+  "header": "Expenses Expense management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/pl",
+  "rls": "open",
+  "finalPath": "/finance/pl",
+  "header": "P&L by Vehicle 70/30 profit split Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/payouts",
+  "rls": "open",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/receivables",
+  "rls": "open",
+  "finalPath": "/finance/receivables",
+  "header": "Receivables Outstanding balances Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/finance/reports",
+  "rls": "open",
+  "finalPath": "/finance/reports",
+  "header": "Reports Financial exports Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "manager",
+  "route": "/analytics",
+  "rls": "open",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "manager",
+  "route": "/intelligence/analytics",
+  "rls": "open",
+  "finalPath": "/intelligence/analytics",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "manager",
+  "route": "/audit",
+  "rls": "open",
+  "finalPath": "/audit",
+  "header": "Audit Log System activity Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "manager",
+  "route": "/intelligence/audit",
+  "rls": "open",
+  "finalPath": "/intelligence/audit",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "manager",
+  "route": "/settings",
+  "rls": "open",
+  "finalPath": "/settings",
+  "header": "Settings System configuration Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "manager",
+  "route": "/intelligence/settings",
+  "rls": "open",
+  "finalPath": "/intelligence/settings",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "manager",
+  "route": "/help",
+  "rls": "open",
+  "finalPath": "/help",
+  "header": "",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [
+   "Error"
+  ],
+  "consoleErrors": 2,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 0,
+  "textHash": "e3b0c44298fc1c14"
+ },
+ {
+  "role": "intern",
+  "route": "/",
+  "rls": "open",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "33aa38f85c9d8e61"
+ },
+ {
+  "role": "intern",
+  "route": "/registry",
+  "rls": "open",
+  "finalPath": "/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "intern",
+  "route": "/operations/registry",
+  "rls": "open",
+  "finalPath": "/operations/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "intern",
+  "route": "/bookings",
+  "rls": "open",
+  "finalPath": "/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "intern",
+  "route": "/operations/bookings",
+  "rls": "open",
+  "finalPath": "/operations/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "intern",
+  "route": "/documents",
+  "rls": "open",
+  "finalPath": "/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "intern",
+  "route": "/operations/documents",
+  "rls": "open",
+  "finalPath": "/operations/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "intern",
+  "route": "/quotations",
+  "rls": "open",
+  "finalPath": "/quotations",
+  "header": "Quotations Client quotes Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "intern",
+  "route": "/operations/quotations",
+  "rls": "open",
+  "finalPath": "/operations/quotations",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "intern",
+  "route": "/invoices",
+  "rls": "open",
+  "finalPath": "/invoices",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 319,
+  "textHash": "1318d26a25d7bfc2"
+ },
+ {
+  "role": "intern",
+  "route": "/receipts",
+  "rls": "open",
+  "finalPath": "/receipts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 236,
+  "textHash": "3a92b8303e2c6ee3"
+ },
+ {
+  "role": "intern",
+  "route": "/credit-notes",
+  "rls": "open",
+  "finalPath": "/credit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 234,
+  "textHash": "e9845bb69b38fdbb"
+ },
+ {
+  "role": "intern",
+  "route": "/debit-notes",
+  "rls": "open",
+  "finalPath": "/debit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "8e421b9d7de9b501"
+ },
+ {
+  "role": "intern",
+  "route": "/agreements",
+  "rls": "open",
+  "finalPath": "/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "intern",
+  "route": "/operations/agreements",
+  "rls": "open",
+  "finalPath": "/operations/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "intern",
+  "route": "/operations/handover",
+  "rls": "open",
+  "finalPath": "/operations/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "intern",
+  "route": "/handover",
+  "rls": "open",
+  "finalPath": "/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "intern",
+  "route": "/operations/reminders",
+  "rls": "open",
+  "finalPath": "/operations/reminders",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "intern",
+  "route": "/reminders",
+  "rls": "open",
+  "finalPath": "/reminders",
+  "header": "Reminders Action items Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "intern",
+  "route": "/add-expense",
+  "rls": "open",
+  "finalPath": "/add-expense",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 946,
+  "textHash": "3108198340f8d2c2"
+ },
+ {
+  "role": "intern",
+  "route": "/clients",
+  "rls": "open",
+  "finalPath": "/clients",
+  "header": "Clients Client management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 819,
+  "textHash": "6b3394321283462d"
+ },
+ {
+  "role": "intern",
+  "route": "/clients/individual",
+  "rls": "open",
+  "finalPath": "/clients/individual",
+  "header": "Clients Individual clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 360,
+  "textHash": "8853bde518f9351e"
+ },
+ {
+  "role": "intern",
+  "route": "/clients/corporate",
+  "rls": "open",
+  "finalPath": "/clients/corporate",
+  "header": "Clients Corporate clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 348,
+  "textHash": "d6e0c686c9081cb6"
+ },
+ {
+  "role": "intern",
+  "route": "/clients/agency",
+  "rls": "open",
+  "finalPath": "/clients/agency",
+  "header": "Clients Agencies Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 236,
+  "textHash": "11d07b1dacf8db99"
+ },
+ {
+  "role": "intern",
+  "route": "/clients/government",
+  "rls": "open",
+  "finalPath": "/clients/government",
+  "header": "Clients Government Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 235,
+  "textHash": "f76c103c94d47ab4"
+ },
+ {
+  "role": "intern",
+  "route": "/drivers",
+  "rls": "open",
+  "finalPath": "/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "intern",
+  "route": "/partners/drivers",
+  "rls": "open",
+  "finalPath": "/partners/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "intern",
+  "route": "/fleet/vehicles",
+  "rls": "open",
+  "finalPath": "/fleet/vehicles",
+  "header": "PSK Fleet Vehicle management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1132,
+  "textHash": "84e2c07f0dda5ee2"
+ },
+ {
+  "role": "intern",
+  "route": "/fleet/maintenance",
+  "rls": "open",
+  "finalPath": "/fleet/maintenance",
+  "header": "Maintenance Service scheduler Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "intern",
+  "route": "/maintenance",
+  "rls": "open",
+  "finalPath": "/maintenance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "intern",
+  "route": "/fleet/fuel",
+  "rls": "open",
+  "finalPath": "/fleet/fuel",
+  "header": "Fuel Log Consumption tracker Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "intern",
+  "route": "/fuel",
+  "rls": "open",
+  "finalPath": "/fuel",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "intern",
+  "route": "/fleet/compliance",
+  "rls": "open",
+  "finalPath": "/fleet/compliance",
+  "header": "Compliance Calendar NTSA & document tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "intern",
+  "route": "/compliance",
+  "rls": "open",
+  "finalPath": "/compliance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "intern",
+  "route": "/partners",
+  "rls": "open",
+  "finalPath": "/partners",
+  "header": "Partners Drivers & vehicle owners Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 317,
+  "textHash": "f12e5001a6e87884"
+ },
+ {
+  "role": "intern",
+  "route": "/partners/owners",
+  "rls": "open",
+  "finalPath": "/partners/owners",
+  "header": "Vehicle Owners Partner management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "intern",
+  "route": "/owners",
+  "rls": "open",
+  "finalPath": "/owners",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "intern",
+  "route": "/partners/payouts",
+  "rls": "open",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "intern",
+  "route": "/owner-payouts",
+  "rls": "open",
+  "finalPath": "/owner-payouts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "intern",
+  "route": "/partners/portal",
+  "rls": "open",
+  "finalPath": "/partners/portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "intern",
+  "route": "/owner-portal",
+  "rls": "open",
+  "finalPath": "/owner-portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "intern",
+  "route": "/finance",
+  "rls": "open",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/documents",
+  "rls": "open",
+  "finalPath": "/finance/documents",
+  "header": "Documents Invoices & quotations Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/mpesa",
+  "rls": "open",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/expenses",
+  "rls": "open",
+  "finalPath": "/finance/expenses",
+  "header": "Expenses Expense management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/pl",
+  "rls": "open",
+  "finalPath": "/finance/pl",
+  "header": "P&L by Vehicle 70/30 profit split Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/payouts",
+  "rls": "open",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/receivables",
+  "rls": "open",
+  "finalPath": "/finance/receivables",
+  "header": "Receivables Outstanding balances Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/finance/reports",
+  "rls": "open",
+  "finalPath": "/finance/reports",
+  "header": "Reports Financial exports Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "intern",
+  "route": "/analytics",
+  "rls": "open",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "intern",
+  "route": "/intelligence/analytics",
+  "rls": "open",
+  "finalPath": "/intelligence/analytics",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "intern",
+  "route": "/audit",
+  "rls": "open",
+  "finalPath": "/audit",
+  "header": "Audit Log System activity Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "intern",
+  "route": "/intelligence/audit",
+  "rls": "open",
+  "finalPath": "/intelligence/audit",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "intern",
+  "route": "/settings",
+  "rls": "open",
+  "finalPath": "/settings",
+  "header": "Settings System configuration Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "intern",
+  "route": "/intelligence/settings",
+  "rls": "open",
+  "finalPath": "/intelligence/settings",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "intern",
+  "route": "/help",
+  "rls": "open",
+  "finalPath": "/help",
+  "header": "",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [
+   "Error"
+  ],
+  "consoleErrors": 2,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 0,
+  "textHash": "e3b0c44298fc1c14"
+ },
+ {
+  "role": "social_media",
+  "route": "/",
+  "rls": "open",
+  "finalPath": "/",
+  "header": "Home Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1244,
+  "textHash": "33aa38f85c9d8e61"
+ },
+ {
+  "role": "social_media",
+  "route": "/registry",
+  "rls": "open",
+  "finalPath": "/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "social_media",
+  "route": "/operations/registry",
+  "rls": "open",
+  "finalPath": "/operations/registry",
+  "header": "Registry Board Live fleet status Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1292,
+  "textHash": "904ab78e77494e6d"
+ },
+ {
+  "role": "social_media",
+  "route": "/bookings",
+  "rls": "open",
+  "finalPath": "/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "social_media",
+  "route": "/operations/bookings",
+  "rls": "open",
+  "finalPath": "/operations/bookings",
+  "header": "Bookings All branches Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "drivers",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1064,
+  "textHash": "b9366505e2c6735c"
+ },
+ {
+  "role": "social_media",
+  "route": "/documents",
+  "rls": "open",
+  "finalPath": "/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "social_media",
+  "route": "/operations/documents",
+  "rls": "open",
+  "finalPath": "/operations/documents",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "social_media",
+  "route": "/quotations",
+  "rls": "open",
+  "finalPath": "/quotations",
+  "header": "Quotations Client quotes Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "social_media",
+  "route": "/operations/quotations",
+  "rls": "open",
+  "finalPath": "/operations/quotations",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "social_media",
+  "route": "/invoices",
+  "rls": "open",
+  "finalPath": "/invoices",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 2,
+  "textLen": 319,
+  "textHash": "1318d26a25d7bfc2"
+ },
+ {
+  "role": "social_media",
+  "route": "/receipts",
+  "rls": "open",
+  "finalPath": "/receipts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 236,
+  "textHash": "3a92b8303e2c6ee3"
+ },
+ {
+  "role": "social_media",
+  "route": "/credit-notes",
+  "rls": "open",
+  "finalPath": "/credit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 234,
+  "textHash": "e9845bb69b38fdbb"
+ },
+ {
+  "role": "social_media",
+  "route": "/debit-notes",
+  "rls": "open",
+  "finalPath": "/debit-notes",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "8e421b9d7de9b501"
+ },
+ {
+  "role": "social_media",
+  "route": "/agreements",
+  "rls": "open",
+  "finalPath": "/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "social_media",
+  "route": "/operations/agreements",
+  "rls": "open",
+  "finalPath": "/operations/agreements",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "profiles",
+   "rental_agreements",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 263,
+  "textHash": "a2c03ca89556f5bc"
+ },
+ {
+  "role": "social_media",
+  "route": "/operations/handover",
+  "rls": "open",
+  "finalPath": "/operations/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "social_media",
+  "route": "/handover",
+  "rls": "open",
+  "finalPath": "/handover",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "handover_checklists",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 222,
+  "textHash": "92aae861507a3cdd"
+ },
+ {
+  "role": "social_media",
+  "route": "/operations/reminders",
+  "rls": "open",
+  "finalPath": "/operations/reminders",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "social_media",
+  "route": "/reminders",
+  "rls": "open",
+  "finalPath": "/reminders",
+  "header": "Reminders Action items Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 12,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [
+   "POST reminders"
+  ],
+  "reads": [
+   "bookings",
+   "drivers",
+   "profiles",
+   "reminders",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 501,
+  "textHash": "cd9b80a74e75f6d1"
+ },
+ {
+  "role": "social_media",
+  "route": "/add-expense",
+  "rls": "open",
+  "finalPath": "/add-expense",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 946,
+  "textHash": "3108198340f8d2c2"
+ },
+ {
+  "role": "social_media",
+  "route": "/clients",
+  "rls": "open",
+  "finalPath": "/clients",
+  "header": "Clients Client management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 819,
+  "textHash": "6b3394321283462d"
+ },
+ {
+  "role": "social_media",
+  "route": "/clients/individual",
+  "rls": "open",
+  "finalPath": "/clients/individual",
+  "header": "Clients Individual clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 360,
+  "textHash": "8853bde518f9351e"
+ },
+ {
+  "role": "social_media",
+  "route": "/clients/corporate",
+  "rls": "open",
+  "finalPath": "/clients/corporate",
+  "header": "Clients Corporate clients Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 348,
+  "textHash": "d6e0c686c9081cb6"
+ },
+ {
+  "role": "social_media",
+  "route": "/clients/agency",
+  "rls": "open",
+  "finalPath": "/clients/agency",
+  "header": "Clients Agencies Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 236,
+  "textHash": "11d07b1dacf8db99"
+ },
+ {
+  "role": "social_media",
+  "route": "/clients/government",
+  "rls": "open",
+  "finalPath": "/clients/government",
+  "header": "Clients Government Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 235,
+  "textHash": "f76c103c94d47ab4"
+ },
+ {
+  "role": "social_media",
+  "route": "/drivers",
+  "rls": "open",
+  "finalPath": "/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "social_media",
+  "route": "/partners/drivers",
+  "rls": "open",
+  "finalPath": "/partners/drivers",
+  "header": "Drivers & Staff Driver management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 509,
+  "textHash": "f0b748233145732e"
+ },
+ {
+  "role": "social_media",
+  "route": "/fleet/vehicles",
+  "rls": "open",
+  "finalPath": "/fleet/vehicles",
+  "header": "PSK Fleet Vehicle management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1132,
+  "textHash": "84e2c07f0dda5ee2"
+ },
+ {
+  "role": "social_media",
+  "route": "/fleet/maintenance",
+  "rls": "open",
+  "finalPath": "/fleet/maintenance",
+  "header": "Maintenance Service scheduler Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "social_media",
+  "route": "/maintenance",
+  "rls": "open",
+  "finalPath": "/maintenance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 259,
+  "textHash": "feec43fb94ab45d0"
+ },
+ {
+  "role": "social_media",
+  "route": "/fleet/fuel",
+  "rls": "open",
+  "finalPath": "/fleet/fuel",
+  "header": "Fuel Log Consumption tracker Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "social_media",
+  "route": "/fuel",
+  "rls": "open",
+  "finalPath": "/fuel",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 306,
+  "textHash": "8e82dd9cb72425b2"
+ },
+ {
+  "role": "social_media",
+  "route": "/fleet/compliance",
+  "rls": "open",
+  "finalPath": "/fleet/compliance",
+  "header": "Compliance Calendar NTSA & document tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "social_media",
+  "route": "/compliance",
+  "rls": "open",
+  "finalPath": "/compliance",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "drivers",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1084,
+  "textHash": "41149cc3c5389f72"
+ },
+ {
+  "role": "social_media",
+  "route": "/partners",
+  "rls": "open",
+  "finalPath": "/partners",
+  "header": "Partners Drivers & vehicle owners Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 317,
+  "textHash": "f12e5001a6e87884"
+ },
+ {
+  "role": "social_media",
+  "route": "/partners/owners",
+  "rls": "open",
+  "finalPath": "/partners/owners",
+  "header": "Vehicle Owners Partner management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "social_media",
+  "route": "/owners",
+  "rls": "open",
+  "finalPath": "/owners",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 342,
+  "textHash": "685eff91340c7b4d"
+ },
+ {
+  "role": "social_media",
+  "route": "/partners/payouts",
+  "rls": "open",
+  "finalPath": "/partners/payouts",
+  "header": "Owner Payouts Payout tracking Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "social_media",
+  "route": "/owner-payouts",
+  "rls": "open",
+  "finalPath": "/owner-payouts",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 428,
+  "textHash": "4a065c56cd50a1f7"
+ },
+ {
+  "role": "social_media",
+  "route": "/partners/portal",
+  "rls": "open",
+  "finalPath": "/partners/portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "social_media",
+  "route": "/owner-portal",
+  "rls": "open",
+  "finalPath": "/owner-portal",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles",
+   "vehicle_owners",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 518,
+  "textHash": "814a948dd9a01691"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance",
+  "rls": "open",
+  "finalPath": "/finance",
+  "header": "Finance Financial command centre Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/documents",
+  "rls": "open",
+  "finalPath": "/finance/documents",
+  "header": "Documents Invoices & quotations Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "clients",
+   "profiles",
+   "psk_documents"
+  ],
+  "rpc": [],
+  "moneyFigures": 1,
+  "textLen": 233,
+  "textHash": "4ccfcd66db648973"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/mpesa",
+  "rls": "open",
+  "finalPath": "/finance/mpesa",
+  "header": "M-Pesa Recon Payment matching Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/expenses",
+  "rls": "open",
+  "finalPath": "/finance/expenses",
+  "header": "Expenses Expense management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/pl",
+  "rls": "open",
+  "finalPath": "/finance/pl",
+  "header": "P&L by Vehicle 70/30 profit split Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/payouts",
+  "rls": "open",
+  "finalPath": "/finance/payouts",
+  "header": "Owner Payouts Payout management Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/receivables",
+  "rls": "open",
+  "finalPath": "/finance/receivables",
+  "header": "Receivables Outstanding balances Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/finance/reports",
+  "rls": "open",
+  "finalPath": "/finance/reports",
+  "header": "Reports Financial exports Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": true,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 109,
+  "textHash": "4f4be4d36fd8612d"
+ },
+ {
+  "role": "social_media",
+  "route": "/analytics",
+  "rls": "open",
+  "finalPath": "/analytics",
+  "header": "Analytics Business intelligence Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "social_media",
+  "route": "/intelligence/analytics",
+  "rls": "open",
+  "finalPath": "/intelligence/analytics",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "bookings",
+   "clients",
+   "expenses",
+   "fuel_logs",
+   "maintenance_logs",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 4,
+  "textLen": 767,
+  "textHash": "f8b42d5577d79f5f"
+ },
+ {
+  "role": "social_media",
+  "route": "/audit",
+  "rls": "open",
+  "finalPath": "/audit",
+  "header": "Audit Log System activity Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "social_media",
+  "route": "/intelligence/audit",
+  "rls": "open",
+  "finalPath": "/intelligence/audit",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "audit_log",
+   "bookings",
+   "clients",
+   "drivers",
+   "expenses",
+   "mpesa_transactions",
+   "profiles",
+   "psk_documents",
+   "vehicles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 1086,
+  "textHash": "aeca56b24822149b"
+ },
+ {
+  "role": "social_media",
+  "route": "/settings",
+  "rls": "open",
+  "finalPath": "/settings",
+  "header": "Settings System configuration Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "social_media",
+  "route": "/intelligence/settings",
+  "rls": "open",
+  "finalPath": "/intelligence/settings",
+  "header": "PSK Safaris Thursday, 3 December 2026 Eldoret HQ 3 Dec 🔔 + New booking",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [],
+  "consoleErrors": 1,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [
+   "profiles"
+  ],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 549,
+  "textHash": "4bf4af3738810ad4"
+ },
+ {
+  "role": "social_media",
+  "route": "/help",
+  "rls": "open",
+  "finalPath": "/help",
+  "header": "",
+  "financeBlockedScreen": false,
+  "pinPrompt": false,
+  "crashed": false,
+  "pageErrors": [
+   "Error"
+  ],
+  "consoleErrors": 2,
+  "externalRequests": [
+   "GET https://fonts.googleapis.com/css2"
+  ],
+  "writes": [],
+  "reads": [],
+  "rpc": [],
+  "moneyFigures": 0,
+  "textLen": 0,
+  "textHash": "e3b0c44298fc1c14"
+ }
+]

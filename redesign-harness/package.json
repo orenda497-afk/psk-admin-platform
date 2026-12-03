@@ -1,0 +1,8 @@
+{
+  "name": "psk-ops2-regression-harness",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic-data regression harness for the Operations 2.0 redesign. Never contacts a real backend.",
+  "scripts": { "baseline": "node run.mjs", "probe:db": "bash db-policy-probe/run.sh .." },
+  "devDependencies": { "playwright-core": "^1.49.0" }
+}

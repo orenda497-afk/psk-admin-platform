@@ -1,0 +1,67 @@
+src/App.tsx(93,67): error TS6133: 'session' is declared but its value is never read.
+src/App.tsx(119,9): error TS6133: 'ComingSoon' is declared but its value is never read.
+src/App.tsx(136,9): error TS6133: 'FinancePIN' is declared but its value is never read.
+src/App.tsx(409,88): error TS2322: Type '{ defaultTab: string; userRole: string; }' is not assignable to type 'IntrinsicAttributes & { defaultTab?: string | undefined; }'.
+  Property 'userRole' does not exist on type 'IntrinsicAttributes & { defaultTab?: string | undefined; }'.
+src/App.tsx(410,85): error TS2322: Type '{ defaultTab: string; userRole: string; }' is not assignable to type 'IntrinsicAttributes & { defaultTab?: string | undefined; }'.
+  Property 'userRole' does not exist on type 'IntrinsicAttributes & { defaultTab?: string | undefined; }'.
+src/components/FinancePINLock.tsx(13,10): error TS6133: 'wrongAttempts' is declared but its value is never read.
+src/lib/supabase.ts(4,15): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/lib/supabase.ts(5,15): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/pages/Analytics.tsx(4,25): error TS6133: 'LineChart' is declared but its value is never read.
+src/pages/Analytics.tsx(4,36): error TS6133: 'Line' is declared but its value is never read.
+src/pages/Analytics.tsx(22,10): error TS6133: 'fuel' is declared but its value is never read.
+src/pages/Analytics.tsx(52,9): error TS6133: 'available' is declared but its value is never read.
+src/pages/AuditLog.tsx(40,18): error TS6133: 'setFilter' is declared but its value is never read.
+src/pages/Bookings.tsx(143,27): error TS2339: Property 'daily_charge' does not exist on type '{ branch: string; client_id: string; vehicle_id: string; driver_id: string; trip_type: TripType; pickup_date: string; pickup_time: string; return_date: string; return_time: string; ... 5 more ...; notes: string; }'.
+src/pages/Bookings.tsx(144,32): error TS2339: Property 'hire_deposit' does not exist on type '{ branch: string; client_id: string; vehicle_id: string; driver_id: string; trip_type: TripType; pickup_date: string; pickup_time: string; return_date: string; return_time: string; ... 5 more ...; notes: string; }'.
+src/pages/Bookings.tsx(158,294): error TS2353: Object literal may only specify known properties, and 'daily_charge' does not exist in type 'SetStateAction<{ branch: string; client_id: string; vehicle_id: string; driver_id: string; trip_type: TripType; pickup_date: string; pickup_time: string; return_date: string; return_time: string; ... 5 more ...; notes: string; }>'.
+src/pages/Bookings.tsx(469,52): error TS2339: Property 'daily_charge' does not exist on type '{ branch: string; client_id: string; vehicle_id: string; driver_id: string; trip_type: TripType; pickup_date: string; pickup_time: string; return_date: string; return_time: string; ... 5 more ...; notes: string; }'.
+src/pages/Bookings.tsx(475,52): error TS2339: Property 'hire_deposit' does not exist on type '{ branch: string; client_id: string; vehicle_id: string; driver_id: string; trip_type: TripType; pickup_date: string; pickup_time: string; return_date: string; return_time: string; ... 5 more ...; notes: string; }'.
+src/pages/Clients.tsx(108,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/pages/Clients.tsx(128,9): error TS6133: 'cameraRef' is declared but its value is never read.
+src/pages/Clients.tsx(129,9): error TS6133: 'uploadRef' is declared but its value is never read.
+src/pages/Clients.tsx(222,12): error TS6133: 'handlePhoto' is declared but its value is never read.
+src/pages/Documents.tsx(1,31): error TS6133: 'useRef' is declared but its value is never read.
+src/pages/Documents.tsx(79,10): error TS6133: 'editDoc' is declared but its value is never read.
+src/pages/Documents.tsx(79,19): error TS6133: 'setEditDoc' is declared but its value is never read.
+src/pages/Documents.tsx(176,15): error TS2345: Argument of type '{ doc_type: "quotation"; branch: string; client_id: string; client_name: string; client_phone: string; client_email: string; client_address: string; booking_ref: string; issue_date: string; ... 5 more ...; line_items: LineItem[]; }' is not assignable to parameter of type 'SetStateAction<{ doc_type: DocType; branch: string; client_id: string; client_name: string; client_phone: string; client_email: string; client_address: string; booking_ref: string; issue_date: string; ... 21 more ...; line_items: LineItem[]; }>'.
+  Type '{ doc_type: "quotation"; branch: string; client_id: string; client_name: string; client_phone: string; client_email: string; client_address: string; booking_ref: string; issue_date: string; ... 5 more ...; line_items: LineItem[]; }' is missing the following properties from type '{ doc_type: DocType; branch: string; client_id: string; client_name: string; client_phone: string; client_email: string; client_address: string; booking_ref: string; issue_date: string; ... 21 more ...; line_items: LineItem[]; }': trip_purpose, trip_vehicle_type, trip_pickup_location, trip_dropoff_location, and 12 more.
+src/pages/Documents.tsx(249,11): error TS6133: 'sc' is declared but its value is never read.
+src/pages/Documents.tsx(294,11): error TS6133: 'preparePDF' is declared but its value is never read.
+src/pages/Documents.tsx(460,24): error TS2367: This comparison appears to be unintentional because the types '"invoice" | "credit_note" | "debit_note"' and '"receipt"' have no overlap.
+src/pages/Documents.tsx(473,24): error TS2367: This comparison appears to be unintentional because the types '"invoice" | "credit_note" | "debit_note"' and '"receipt"' have no overlap.
+src/pages/Drivers.tsx(264,36): error TS2304: Cannot find name 'startEditDriver'.
+src/pages/Drivers.tsx(269,14): error TS2304: Cannot find name 'editingD'.
+src/pages/Drivers.tsx(275,35): error TS2304: Cannot find name 'editDForm'.
+src/pages/Drivers.tsx(275,64): error TS2304: Cannot find name 'setEditDForm'.
+src/pages/Drivers.tsx(280,36): error TS2304: Cannot find name 'saveEditDriver'.
+src/pages/Drivers.tsx(280,62): error TS2552: Cannot find name 'editDSaving'. Did you mean 'setSaving'?
+src/pages/Drivers.tsx(280,356): error TS2552: Cannot find name 'editDSaving'. Did you mean 'setSaving'?
+src/pages/Drivers.tsx(281,40): error TS2304: Cannot find name 'setEditingD'.
+src/pages/HandoverChecklists.tsx(33,7): error TS6133: 'FUEL_LEVELS' is declared but its value is never read.
+src/pages/HandoverChecklists.tsx(45,10): error TS6133: 'addType' is declared but its value is never read.
+src/pages/LoginPage.tsx(64,17): error TS2339: Property 'active' does not exist on type '{ name: any; role: any; title: any; email: any; branch: any; must_change_pw: any; }'.
+src/pages/RegistryBoard.tsx(104,30): error TS2339: Property 'road_licence_expiry' does not exist on type 'Vehicle'.
+src/pages/Reminders.tsx(80,11): error TS6133: 'todayStr' is declared but its value is never read.
+src/pages/Reminders.tsx(81,11): error TS6133: 'in30Str' is declared but its value is never read.
+src/pages/RentalAgreements.tsx(98,10): error TS6133: 'editingA' is declared but its value is never read.
+src/pages/RentalAgreements.tsx(100,10): error TS6133: 'editASaving' is declared but its value is never read.
+src/pages/RentalAgreements.tsx(119,18): error TS6133: 'saveEditAgreement' is declared but its value is never read.
+src/pages/RentalAgreements.tsx(365,9): error TS6133: 'BRANCH' is declared but its value is never read.
+src/pages/SuperAdmin.tsx(20,10): error TS6133: 'loadErr' is declared but its value is never read.
+src/pages/SuperAdmin.tsx(51,18): error TS6133: 'clearFinancePin' is declared but its value is never read.
+src/pages/SuperAdmin.tsx(268,154): error TS2339: Property 'defaultPin' does not exist on type '{ role: string; name: string; digits: number; }'.
+src/pages/VehicleOwners.tsx(43,5): error TS2304: Cannot find name 'setEditOForm'.
+src/pages/VehicleOwners.tsx(44,5): error TS2304: Cannot find name 'setEditingO'.
+src/pages/VehicleOwners.tsx(49,5): error TS2304: Cannot find name 'setEditOSaving'.
+src/pages/VehicleOwners.tsx(50,68): error TS2304: Cannot find name 'editOForm'.
+src/pages/VehicleOwners.tsx(51,5): error TS2304: Cannot find name 'setEditOSaving'.
+src/pages/VehicleOwners.tsx(52,19): error TS2304: Cannot find name 'setEditingO'.
+src/pages/VehicleOwners.tsx(222,55): error TS2304: Cannot find name 'setEditingO'.
+src/pages/VehicleOwners.tsx(225,14): error TS2304: Cannot find name 'editingO'.
+src/pages/VehicleOwners.tsx(231,35): error TS2304: Cannot find name 'editOForm'.
+src/pages/VehicleOwners.tsx(231,64): error TS2304: Cannot find name 'setEditOForm'.
+src/pages/VehicleOwners.tsx(236,61): error TS2304: Cannot find name 'editOSaving'.
+src/pages/VehicleOwners.tsx(236,355): error TS2304: Cannot find name 'editOSaving'.
+src/pages/VehicleOwners.tsx(237,40): error TS2304: Cannot find name 'setEditingO'.

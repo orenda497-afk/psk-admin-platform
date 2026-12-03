@@ -1,0 +1,34 @@
+{
+ "builtFrom": "/tmp/ops2-dist-main",
+ "nowFrozenAt": "2026-12-03T09:30:00+03:00",
+ "routes": 56,
+ "roles": 6,
+ "cells": 336,
+ "crashed": [],
+ "pageErrors": [
+  "owner /help: Error",
+  "finance /help: Error",
+  "ops /help: Error",
+  "manager /help: Error",
+  "intern /help: Error",
+  "social_media /help: Error"
+ ],
+ "externalRequests": [
+  "GET https://fonts.googleapis.com/css2"
+ ],
+ "unexpectedWrites": [
+  "owner /operations/reminders: POST reminders",
+  "owner /reminders: POST reminders",
+  "finance /operations/reminders: POST reminders",
+  "finance /reminders: POST reminders",
+  "ops /operations/reminders: POST reminders",
+  "ops /reminders: POST reminders",
+  "manager /operations/reminders: POST reminders",
+  "manager /reminders: POST reminders",
+  "intern /operations/reminders: POST reminders",
+  "intern /reminders: POST reminders",
+  "social_media /operations/reminders: POST reminders",
+  "social_media /reminders: POST reminders"
+ ],
+ "seconds": 248
+}
