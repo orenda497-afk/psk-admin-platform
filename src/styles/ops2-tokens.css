@@ -1,0 +1,32 @@
+/* PSK Operations 2.0 design tokens. Every variable is scoped to .ops2, which is only added to <html> when VITE_OPS2 is on.
+   With the flag off this file defines nothing that any current screen reads, so it cannot change today's appearance. */
+.ops2 {
+  /* palette (approved working palette) */
+  --ops2-forest: #0B392F;
+  --ops2-forest-900: #08291F;
+  --ops2-forest-700: #12503F;
+  --ops2-gold: #F29A13;
+  --ops2-gold-soft: #F8C766;
+  --ops2-ivory: #F8F7F3;
+  --ops2-sage: #EAF2E7;
+  --ops2-white: #FFFFFF;
+  /* text and lines */
+  --ops2-text: #14231F;
+  --ops2-text-muted: #4E5F59;
+  --ops2-text-on-forest: #F8F7F3;
+  --ops2-line: rgba(11, 57, 47, 0.14);
+  --ops2-line-strong: rgba(11, 57, 47, 0.28);
+  /* status (never colour alone: always paired with a label) */
+  --ops2-ok: #2E7D4F;
+  --ops2-warn: #B26A00;
+  --ops2-danger: #B3261E;
+  --ops2-info: #1F5F8B;
+  /* shape and rhythm */
+  --ops2-radius-sm: 8px;
+  --ops2-radius: 14px;
+  --ops2-radius-lg: 20px;
+  --ops2-space-1: 4px; --ops2-space-2: 8px; --ops2-space-3: 12px; --ops2-space-4: 16px; --ops2-space-5: 24px; --ops2-space-6: 32px;
+  --ops2-shadow: 0 1px 2px rgba(11, 57, 47, 0.08), 0 8px 24px rgba(11, 57, 47, 0.08);
+  --ops2-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ops2-focus: 0 0 0 3px rgba(242, 154, 19, 0.55);
+}
