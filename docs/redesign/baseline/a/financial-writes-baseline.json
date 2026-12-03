@@ -133,6 +133,40 @@
       "whatsapp": [
         "wa.me/<phone> text=Dear Synthetic Owner One,\nPSK Safaris Payout â 2026-11\nGross: KES 100,000\nExpenses: KES 10,000\nNet: KES 90,000\nYour 70%%: KES 63,000\nPaid via null.\nThank you â PSK Safaris\nTel: +254 751 855 180"
       ]
+    },
+    {
+      "name": "Documents: create invoice",
+      "error": null,
+      "writes": [
+        {
+          "method": "POST",
+          "table": "psk_documents",
+          "query": "?columns=%22doc_ref%22%2C%22doc_type%22%2C%22branch%22%2C%22client_id%22%2C%22client_name%22%2C%22client_phone%22%2C%22c",
+          "body": "[{\"doc_ref\":\"PSK-INV-2026-<rand>\",\"doc_type\":\"invoice\",\"branch\":\"eldoret\",\"client_id\":\"c-0000-4000-8000-000000000017\",\"client_name\":\"Synthetic Client 1\",\"client_phone\":\"0710000000\",\"client_email\":\"c1@synthetic.test\",\"client_address\":\"Synthetic Street, Eldoret\",\"booking_ref\":null,\"issue_date\":\"2026-12-03\",\"due_date\":null,\"valid_until\":null,\"line_items\":[{\"description\":\"SYNTHETIC vehicle hire\",\"qty\":2,\"unitPrice\":15000}],\"subtotal\":30000,\"vat_rate\":0,\"vat_amount\":0,\"total\":30000,\"amount_paid\":0,\"balance\":30000,\"notes\":null,\"linked_doc_ref\":null,\"trip_purpose\":null,\"trip_vehicle_type\":null,\"trip_pickup_location\":null,\"trip_dropoff_location\":null,\"trip_pickup_datetime\":null,\"trip_return_datetime\":null,\"trip_days\":null,\"trip_passengers\":null,\"trip_instructions\":null,\"rec_received_from\":null,\"rec_amount_words\":null,\"rec_payment_for\":null,\"rec_payment_method\":\"M-Pesa\",\"rec_mpesa_ref\":null,\"rec_vehicle_plate\":null,\"rec_vehicle_model\":null,\"status\":\"draft\"}]"
+        }
+      ],
+      "whatsapp": []
+    },
+    {
+      "name": "Documents: mark invoice paid (auto-creates receipt)",
+      "error": null,
+      "writes": [
+        {
+          "method": "PATCH",
+          "table": "psk_documents",
+          "query": "?id=eq.x-0000-4000-8000-000000000039",
+          "body": "{\"status\":\"paid\"}"
+        },
+        {
+          "method": "POST",
+          "table": "psk_documents",
+          "query": "?columns=%22doc_ref%22%2C%22doc_type%22%2C%22branch%22%2C%22client_id%22%2C%22client_name%22%2C%22client_phone%22%2C%22c",
+          "body": "[{\"doc_ref\":\"PSK-REC-2026-<rand>\",\"doc_type\":\"receipt\",\"branch\":\"eldoret\",\"client_id\":\"c-0000-4000-8000-000000000017\",\"client_name\":\"Synthetic Client 1\",\"client_phone\":\"0710000000\",\"client_email\":\"c1@synthetic.test\",\"issue_date\":\"2026-12-03\",\"line_items\":[{\"description\":\"Synthetic vehicle hire\",\"qty\":2,\"unitPrice\":15000}],\"subtotal\":30000,\"vat_rate\":0,\"vat_amount\":0,\"total\":30000,\"amount_paid\":30000,\"balance\":0,\"notes\":\"Receipt for payment received.\",\"linked_doc_ref\":\"SYN-INV-001\",\"status\":\"paid\"}]"
+        }
+      ],
+      "whatsapp": [
+        "wa.me/<phone> text=Dear Synthetic Client 1,\nThank you for your payment!\nReceipt: PSK-REC-2026-<rand>\nInvoice: SYN-INV-001\nAmount: KES 30,000\nPSK Safaris & Car Rentals\nTel: +254 751 855 180"
+      ]
     }
   ]
 }

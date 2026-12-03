@@ -8,7 +8,7 @@ import { NOW_ISO, TABLES } from './lib/fixtures.mjs'
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d }
 const DIST = path.resolve(arg('dist', '/tmp/ops2-dist-flagoff')), OUT = path.resolve(arg('out', '/tmp/fin-payloads.json')), CMP = arg('compare')
 const { srv, origin } = await serveDist(DIST); const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
-const norm = (s) => s.replace(/PSK-REC-(\d{4})-\d{4}/g, 'PSK-REC-$1-<rand>').replace(/syn-new-\d+/g, 'syn-new')
+const norm = (s) => s.replace(/PSK-([A-Z]+)-(\d{4})-\d{4}/g, 'PSK-$1-$2-<rand>').replace(/syn-new-\d+/g, 'syn-new')
 async function scenario(name, route, fn, role = 'owner') {
   const log = { siteOrigin: origin, external: [], writes: [], reads: [], rpc: [], unhandled: [] }
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', timezoneId: 'Africa/Nairobi', locale: 'en-GB' })
@@ -58,6 +58,19 @@ results.push(await scenario('owner payout create', '/finance/payouts', async (p)
   await p.locator('button:has-text("Save Payout Record")').last().click()
 }))
 results.push(await scenario('owner payout mark paid', '/finance/payouts', async (p) => { await p.locator('button:has-text("Paid")').first().click() }))
+results.push(await scenario('Documents: create invoice', '/finance/documents', async (p) => {
+  await p.locator('main button:has-text("Invoice (")').click(); await p.waitForTimeout(300)
+  await p.locator('main button:has-text("+ New Invoice")').click(); await p.waitForTimeout(500)
+  await p.locator('select').filter({ has: p.locator('option', { hasText: 'Select client or fill manually' }) }).selectOption({ index: 1 })
+  await p.locator('input[placeholder*="Prado hire"]').first().fill('SYNTHETIC vehicle hire')
+  const nums = p.locator('input[type=number]'); const n = await nums.count(); if (n >= 2) { await nums.nth(0).fill('2'); await nums.nth(1).fill('15000') }
+  await p.locator('button:has-text("Create Invoice")').last().click()
+}))
+results.push(await scenario('Documents: mark invoice paid (auto-creates receipt)', '/finance/documents', async (p) => {
+  await p.locator('main button:has-text("Invoice (")').click(); await p.waitForTimeout(300)
+  await p.locator('main button:has-text("View")').first().click(); await p.waitForTimeout(500)
+  await p.locator('button:has-text("Mark Paid")').first().click()
+}))
 const outObj = { capturedAt: NOW_ISO, results }
 fs.writeFileSync(OUT, JSON.stringify(outObj, null, 2))
 for (const r of results) console.log(`${r.error ? 'ERR ' : 'ok  '} ${r.name}: ${r.writes.length} writes${r.error ? ' | ' + r.error : ''}${r.writes.length ? ' [' + r.writes.map(w => w.method + ' ' + w.table).join(', ') + ']' : ''}${r.whatsapp.length ? ' + WhatsApp message' : ''}`)
