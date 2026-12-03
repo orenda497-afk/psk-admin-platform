@@ -8,3 +8,5 @@ dist/
 # Local Netlify folder
 .netlify
 # Keep env for deployment
+deploy/supabase-staging/functions-bundle/
+deploy/netlify/site-out/

@@ -77,6 +77,13 @@ jobs:
         run: |
           npm run build -- --outDir /tmp/off
           VITE_WEBSITE_OPERATIONS=true VITE_PSK_STUDIO=true VITE_PSK_ENV=staging VITE_SUPABASE_URL=https://abcdefghijklmnopqrst.supabase.co VITE_SUPABASE_ANON_KEY=x VITE_STUDIO_FUNCTION_URL=https://example.invalid/f npm run build -- --outDir /tmp/on
+      - name: Staging build works with a staging address and REFUSES the live project
+        run: |
+          REF=abcdefghijklmnopqrst
+          KEY=h.$(node -e 'console.log(Buffer.from(JSON.stringify({role:"anon",ref:"abcdefghijklmnopqrst"})).toString("base64url"))').s
+          VITE_STAGING_PROJECT_REF=$REF VITE_SUPABASE_URL=https://$REF.supabase.co VITE_SUPABASE_ANON_KEY=$KEY VITE_WEBSITE_OPERATIONS=true VITE_PSK_STUDIO=true VITE_STUDIO_FUNCTION_URL=https://$REF.supabase.co/functions/v1/studio npm run build:staging -- --outDir /tmp/stg
+          LIVE=svijjousbophivmgsftm
+          if VITE_STAGING_PROJECT_REF=$LIVE VITE_SUPABASE_URL=https://$LIVE.supabase.co VITE_SUPABASE_ANON_KEY=$KEY VITE_WEBSITE_OPERATIONS=true npm run build:staging -- --outDir /tmp/stg_bad; then echo "FAIL: live project accepted"; exit 1; fi
       - name: No secrets in either bundle
         run: |
           node -e '
