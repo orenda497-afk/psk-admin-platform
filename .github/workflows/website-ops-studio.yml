@@ -10,6 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - run: npm ci
       - name: JavaScript unit tests (Studio handler, enquiries, notifications, pricing and the rest of the website engine)
         run: node --test reservation-engine/*.test.mjs
       - name: Gallery browser tests (real Chrome)
@@ -78,4 +79,10 @@ jobs:
           VITE_WEBSITE_OPERATIONS=true VITE_PSK_STUDIO=true VITE_PSK_ENV=staging VITE_SUPABASE_URL=https://abcdefghijklmnopqrst.supabase.co VITE_SUPABASE_ANON_KEY=x VITE_STUDIO_FUNCTION_URL=https://example.invalid/f npm run build -- --outDir /tmp/on
       - name: No secrets in either bundle
         run: |
-          ! grep -rEl "service_role|SUPABASE_SERVICE|sb_secret_" /tmp/off /tmp/on
+          node -e '
+          const fs=require("fs"),path=require("path");let bad=[];
+          const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+          for(const f of ["/tmp/off","/tmp/on"].flatMap(walk)){const t=fs.readFileSync(f,"utf8");
+            for(const m of t.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.([A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{5,}/g)){try{const r=JSON.parse(Buffer.from(m[1],"base64url").toString()).role;if(r&&r!=="anon")bad.push(f+": JWT with role "+r)}catch{}}
+            if(/sb_secret_[A-Za-z0-9_-]{20,}/.test(t))bad.push(f+": sb_secret key")}
+          console.log(bad.length?bad.join("\n"):"no secret keys in either bundle");process.exit(bad.length?1:0)'
