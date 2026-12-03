@@ -9,7 +9,7 @@ begin
 
   -- new triggers introduced by 02
   for r in select c.relname, t.tgname from pg_trigger t join pg_class c on c.oid = t.tgrelid
-           where c.relnamespace = 'public'::regnamespace and t.tgname in ('audit_sensitive','audit_log_no_update') and not t.tgisinternal
+           where c.relnamespace = 'public'::regnamespace and t.tgname in ('audit_sensitive','audit_log_no_update','prevent_financial_delete','lock_reversed_record','a_set_pw_marker') and not t.tgisinternal
   loop execute format('drop trigger %I on public.%I', r.tgname, r.relname); end loop;
 
   -- policies: drop everything on snapshotted tables, recreate the recorded ones
@@ -28,7 +28,7 @@ begin
 
   -- functions: recreate recorded definitions; functions added by 02 are dropped
   for r in select * from public.security_snapshot_functions where snapshot_id = sid loop execute r.definition; end loop;
-  drop function if exists public.is_staff(), public.can_see_branch(text), public.can_see_vehicle(uuid), public.audit_sensitive(), public.audit_block_mutation();
+  drop function if exists public.is_staff(), public.can_see_branch(text), public.can_see_vehicle(uuid), public.audit_sensitive(), public.audit_block_mutation(), public.can_publish(), public.intern_can_see(text,uuid), public.complete_password_change(), public.my_expense_submissions(), public.reverse_financial_record(text,uuid,text), public.prevent_financial_delete(), public.lock_reversed_record(), public.set_pw_marker();
 
   -- recorded triggers (guard_profile_changes etc.) are recreated if missing
   for r in select * from public.security_snapshot_triggers where snapshot_id = sid loop
