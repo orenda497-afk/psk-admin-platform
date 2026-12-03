@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 
-const MASTER_KEY = 'PSK-KEVIN-2026-SUPER'
-
 const gl = {
   panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   lbl: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
@@ -13,9 +11,10 @@ const gl = {
 // this file ships to the browser.
 
 export default function SuperAdmin() {
-  const [key, setKey]           = useState('')
+  // Access = a signed-in, active profile whose role is 'owner'. There is no shared key. The database (RLS on profiles) is the real control;
+  // this check only decides whether to show the screen.
   const [unlocked, setUnlocked] = useState(false)
-  const [error, setError]       = useState('')
+  const [checking, setChecking] = useState(true)
   const [users, setUsers]       = useState<any[]>([])
   const [loadErr, setLoadErr]   = useState('')
   const [editing, setEditing]   = useState<number|null>(null)
@@ -25,20 +24,26 @@ export default function SuperAdmin() {
   const [saved, setSaved]       = useState('')
   const [activeTab, setActiveTab] = useState('users')
 
-  function unlock() {
-    if (key === MASTER_KEY) { setUnlocked(true); setError('') }
-    else { setError('Invalid master key.'); setKey('') }
-  }
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      const { data: { session } } = await supabase.auth.getSession()
+      if (!session) { if (!cancelled) setChecking(false); return }
+      const { data: me } = await supabase.from('profiles').select('role, active').eq('id', session.user.id).maybeSingle()
+      if (!cancelled) { setUnlocked(!!me && me.active !== false && me.role === 'owner'); setChecking(false) }
+    })()
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     if (!unlocked) return
     ;(async () => {
       const { data, error: e } = await supabase
         .from('profiles')
-        .select('id,email,name,title,role,branch,active,must_change_pw,backup_email,finance_pin_hash')
+        .select('id,email,name,title,role,branch,active,must_change_pw,backup_email,pin_attempts,pin_locked_until')
         .order('role')
-      if (e) { setLoadErr('Could not load staff. You must be signed in as Ken to view this list.'); return }
-      setUsers((data || []).map(u => ({ ...u, hasPin: !!u.finance_pin_hash })))
+      if (e) { setLoadErr('Could not load staff. Only an active owner account can view this list.'); return }
+      setUsers((data || []).map(u => ({ ...u, hasPin: null })))
     })()
   }, [unlocked])
 
@@ -133,16 +138,10 @@ export default function SuperAdmin() {
       <div style={{ ...gl.panel, padding:'40px 36px', width:'360px', textAlign:'center' }}>
         <div style={{ fontSize:'36px', marginBottom:'12px' }}>🛡️</div>
         <div style={{ fontSize:'18px', fontWeight:800, color:'rgba(255,255,255,0.92)', marginBottom:'4px' }}>Super Admin</div>
-        <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.25)', marginBottom:'24px' }}>Restricted access — authorised personnel only</div>
-        <input
-          type="password" value={key} placeholder="Enter master key"
-          onChange={e=>setKey(e.target.value)}
-          onKeyDown={e=>e.key==='Enter'&&unlock()}
-          style={{ width:'100%', padding:'12px 14px', borderRadius:'10px', fontSize:'13px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.85)', outline:'none', fontFamily:'inherit', marginBottom:'12px', textAlign:'center', letterSpacing:'4px' }}
-        />
-        {error && <div style={{ fontSize:'11px', color:'rgba(239,154,154,0.90)', marginBottom:'12px' }}>{error}</div>}
-        <button onClick={unlock} style={{ width:'100%', padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>Unlock</button>
-        <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.15)', marginTop:'16px' }}>This panel is invisible to PSK staff</div>
+        <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.45)', marginBottom:'8px' }}>
+          {checking ? 'Checking your access…' : 'Owner sign-in required. Sign in to the platform with the owner account, then open this page again.'}
+        </div>
+        {!checking && <a href="/" style={{ fontSize:'12px', color:'rgba(255,215,0,0.8)' }}>Go to sign in</a>}
       </div>
     </div>
   )
@@ -218,7 +217,7 @@ export default function SuperAdmin() {
                       {['owner','finance'].includes(u.role) && (
                         <div style={{ background:'rgba(0,0,0,0.30)', border:'1px solid rgba(255,215,0,0.12)', borderRadius:'8px', padding:'8px 14px' }}>
                           <div style={{ ...gl.lbl, marginBottom:'3px' }}>Default Finance PIN</div>
-                          <div style={{ fontSize:'12px', fontWeight:600, color:'rgba(255,255,255,0.45)' }}>{u.hasPin ? 'Set \u2014 hidden' : 'Not set yet'}</div>
+                          <div style={{ fontSize:'12px', fontWeight:600, color:'rgba(255,255,255,0.45)' }}>{u.hasPin === null ? 'Hidden (never sent to the browser)' : (u.hasPin ? 'Set' : 'Cleared')}</div>
                         </div>
                       )}
                     </div>
@@ -282,7 +281,7 @@ export default function SuperAdmin() {
         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'14px' }}>
           {[
             { title:'Platform', rows:[['Live URL','psk-admin-platform.onrender.com'],['Custom domain','admin.psksafariskenya.com'],['GitHub','github.com/orenda497-afk/psk-admin-platform'],['Render service','See Render dashboard'],['Supabase project','svijjousbophivmgsftm']] },
-            { title:'Access Info (Kevin only)', rows:[['Render API key','Stored in Kevin notes'],['GitHub token','Stored in Kevin notes'],['Supabase URL','https://svijjousbophivmgsftm.supabase.co'],['M-Pesa Paybill','4563877'],['Super admin key','PSK-KEVIN-2026-SUPER']] },
+            { title:'Access Info (Kevin only)', rows:[['Render API key','Stored in Kevin notes'],['GitHub token','Stored in Kevin notes'],['Supabase URL','https://svijjousbophivmgsftm.supabase.co'],['M-Pesa Paybill','4563877']] },
             { title:'Monthly Costs', rows:[['Render (current)','Free (sleeps)'],['Render Starter','$7/month (recommended)'],['Supabase','Free tier'],['Supabase Pro','$25/month (when needed)'],['PSK charges','KES 20,000-25,000/month']] },
             { title:'Daraja Webhook', rows:[['Paybill','4563877'],['Callback URL','https://svijjousbophivmgsftm.supabase.co/functions/v1/mpesa-callback'],['Status','Deploy Edge Function in Supabase'],['Register at','developer.safaricom.co.ke']] },
           ].map((s,i)=>(
