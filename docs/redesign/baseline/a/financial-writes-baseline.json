@@ -1,0 +1,138 @@
+{
+  "capturedAt": "2026-12-03T09:30:00+03:00",
+  "results": [
+    {
+      "name": "expense via Finance modal",
+      "error": null,
+      "writes": [
+        {
+          "method": "POST",
+          "table": "expenses",
+          "query": "?columns=%22date%22%2C%22account%22%2C%22category%22%2C%22description%22%2C%22amount%22%2C%22branch%22%2C%22receipt_url%",
+          "body": "[{\"date\":\"2026-12-03\",\"account\":\"M-Pesa\",\"category\":\"Cost of Gas/Fuel\",\"description\":\"SYNTHETIC fuel test\",\"amount\":1500,\"branch\":\"eldoret\",\"receipt_url\":null,\"notes\":null,\"submitted_by\":\"Synthetic Owner\"}]"
+        }
+      ],
+      "whatsapp": []
+    },
+    {
+      "name": "expense via Add Expense page (staff screen)",
+      "error": null,
+      "writes": [
+        {
+          "method": "POST",
+          "table": "expenses",
+          "query": "?columns=%22date%22%2C%22account%22%2C%22category%22%2C%22description%22%2C%22amount%22%2C%22branch%22%2C%22receipt_url%",
+          "body": "[{\"date\":\"2026-12-03\",\"account\":\"M-Pesa\",\"category\":\"Cost of Gas/Fuel\",\"description\":\"SYNTHETIC staff expense\",\"amount\":900,\"branch\":\"eldoret\",\"receipt_url\":null,\"notes\":null,\"submitted_by\":\"Synthetic Ops\"}]"
+        }
+      ],
+      "whatsapp": []
+    },
+    {
+      "name": "M-Pesa log, matched to an invoice (creates receipt)",
+      "error": null,
+      "writes": [
+        {
+          "method": "POST",
+          "table": "mpesa_transactions",
+          "query": "?columns=%22date%22%2C%22mpesa_ref%22%2C%22type%22%2C%22amount%22%2C%22phone%22%2C%22name%22%2C%22invoice_ref%22%2C%22bo",
+          "body": "[{\"date\":\"2026-12-03\",\"mpesa_ref\":\"SYNTEST0001\",\"type\":\"Customer payment\",\"amount\":5000,\"phone\":\"\",\"name\":\"SYNTHETIC PAYER\",\"invoice_ref\":\"SYN-INV-001\",\"booking_ref\":null,\"branch\":\"eldoret\",\"notes\":null,\"matched\":true,\"receipt_sent\":false}]"
+        },
+        {
+          "method": "PATCH",
+          "table": "psk_documents",
+          "query": "?doc_ref=eq.SYN-INV-001",
+          "body": "{\"status\":\"paid\",\"amount_paid\":5000,\"balance\":0}"
+        },
+        {
+          "method": "POST",
+          "table": "psk_documents",
+          "query": "?columns=%22doc_ref%22%2C%22doc_type%22%2C%22branch%22%2C%22client_id%22%2C%22client_name%22%2C%22client_phone%22%2C%22c",
+          "body": "[{\"doc_ref\":\"PSK-REC-2026-<rand>\",\"doc_type\":\"receipt\",\"branch\":\"eldoret\",\"client_id\":\"c-0000-4000-8000-000000000017\",\"client_name\":\"Synthetic Client 1\",\"client_phone\":\"0710000000\",\"client_email\":\"c1@synthetic.test\",\"issue_date\":\"2026-12-03\",\"line_items\":[{\"description\":\"Synthetic vehicle hire\",\"qty\":2,\"unitPrice\":15000}],\"subtotal\":30000,\"vat_rate\":0,\"vat_amount\":0,\"total\":30000,\"amount_paid\":5000,\"balance\":0,\"notes\":\"Payment via M-Pesa. Ref: SYNTEST0001\",\"linked_doc_ref\":\"SYN-INV-001\",\"status\":\"paid\"}]"
+        },
+        {
+          "method": "PATCH",
+          "table": "mpesa_transactions",
+          "query": "?mpesa_ref=eq.SYNTEST0001",
+          "body": "{\"receipt_sent\":true}"
+        }
+      ],
+      "whatsapp": [
+        "wa.me/<phone> text=Dear Synthetic Client 1,\nThank you for your payment!\nReceipt: PSK-REC-2026-<rand>\nInvoice: SYN-INV-001\nM-Pesa Ref: SYNTEST0001\nAmount: KES 5,000\nDate: 03/12/2026\nPSK Safaris & Car Rentals\nTel: +254 751 855 180"
+      ]
+    },
+    {
+      "name": "M-Pesa log, unmatched",
+      "error": null,
+      "writes": [
+        {
+          "method": "POST",
+          "table": "mpesa_transactions",
+          "query": "?columns=%22date%22%2C%22mpesa_ref%22%2C%22type%22%2C%22amount%22%2C%22phone%22%2C%22name%22%2C%22invoice_ref%22%2C%22bo",
+          "body": "[{\"date\":\"2026-12-03\",\"mpesa_ref\":\"SYNTEST0002\",\"type\":\"Customer payment\",\"amount\":2500,\"phone\":\"\",\"name\":\"SYNTHETIC PAYER 2\",\"invoice_ref\":null,\"booking_ref\":null,\"branch\":\"eldoret\",\"notes\":null,\"matched\":false,\"receipt_sent\":false}]"
+        }
+      ],
+      "whatsapp": []
+    },
+    {
+      "name": "M-Pesa reconcile existing transaction to invoice",
+      "error": null,
+      "writes": [
+        {
+          "method": "PATCH",
+          "table": "mpesa_transactions",
+          "query": "?id=eq.m-0000-4000-8000-000000000046",
+          "body": "{\"matched\":true,\"invoice_ref\":\"SYN-INV-001\"}"
+        },
+        {
+          "method": "PATCH",
+          "table": "psk_documents",
+          "query": "?doc_ref=eq.SYN-INV-001",
+          "body": "{\"status\":\"paid\",\"amount_paid\":10000,\"balance\":0}"
+        },
+        {
+          "method": "POST",
+          "table": "psk_documents",
+          "query": "?columns=%22doc_ref%22%2C%22doc_type%22%2C%22branch%22%2C%22client_id%22%2C%22client_name%22%2C%22client_phone%22%2C%22i",
+          "body": "[{\"doc_ref\":\"PSK-REC-2026-<rand>\",\"doc_type\":\"receipt\",\"branch\":\"eldoret\",\"client_id\":\"c-0000-4000-8000-000000000017\",\"client_name\":\"Synthetic Client 1\",\"client_phone\":\"0710000000\",\"issue_date\":\"2026-12-03\",\"line_items\":[{\"description\":\"Synthetic vehicle hire\",\"qty\":2,\"unitPrice\":15000}],\"subtotal\":30000,\"vat_rate\":0,\"vat_amount\":0,\"total\":30000,\"amount_paid\":10000,\"balance\":0,\"notes\":\"Payment via M-Pesa. Ref: SYNM001\",\"linked_doc_ref\":\"SYN-INV-001\",\"status\":\"paid\"}]"
+        },
+        {
+          "method": "PATCH",
+          "table": "mpesa_transactions",
+          "query": "?id=eq.m-0000-4000-8000-000000000046",
+          "body": "{\"receipt_sent\":true}"
+        }
+      ],
+      "whatsapp": [
+        "wa.me/<phone> text=Dear Synthetic Client 1,\nThank you! Receipt: PSK-REC-2026-<rand>\nInvoice: SYN-INV-001\nM-Pesa: SYNM001\nAmount: KES 10,000\nPSK Safaris"
+      ]
+    },
+    {
+      "name": "owner payout create",
+      "error": null,
+      "writes": [
+        {
+          "method": "POST",
+          "table": "owner_payouts",
+          "query": "?columns=%22owner_id%22%2C%22owner_name%22%2C%22vehicle_id%22%2C%22period%22%2C%22gross_revenue%22%2C%22expenses%22%2C%2",
+          "body": "[{\"owner_id\":\"o-0000-4000-8000-000000000007\",\"owner_name\":\"Synthetic Owner One\",\"vehicle_id\":null,\"period\":\"SYNTHETIC 2026-12\",\"gross_revenue\":200000,\"expenses\":20000,\"net_revenue\":180000,\"owner_share\":126000,\"psk_share\":54000,\"paid\":false,\"method\":\"M-Pesa\",\"notes\":null}]"
+        }
+      ],
+      "whatsapp": []
+    },
+    {
+      "name": "owner payout mark paid",
+      "error": null,
+      "writes": [
+        {
+          "method": "PATCH",
+          "table": "owner_payouts",
+          "query": "?id=eq.p-0000-4000-8000-000000000048",
+          "body": "{\"paid\":true,\"paid_date\":\"2026-12-03\"}"
+        }
+      ],
+      "whatsapp": [
+        "wa.me/<phone> text=Dear Synthetic Owner One,\nPSK Safaris Payout â 2026-11\nGross: KES 100,000\nExpenses: KES 10,000\nNet: KES 90,000\nYour 70%%: KES 63,000\nPaid via null.\nThank you â PSK Safaris\nTel: +254 751 855 180"
+      ]
+    }
+  ]
+}
