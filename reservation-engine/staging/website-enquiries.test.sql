@@ -171,10 +171,10 @@ do $$ declare ref uuid; r text; role_ text; can_read boolean; can_manage boolean
   begin perform public.website_enquiry_add_note(ref,'note by '||role_); if not can_manage then raise exception 'LEAK note %',role_; end if;
   exception when others then if sqlerrm is distinct from 'Forbidden' or can_manage then raise; end if; end;
  end loop;
- -- no MFA: no access even for the owner; no session: no access
+ -- routine enquiry work needs a signed-in authorised user but no second factor; no session: no access
  delete from digital_private.memberships; insert into digital_private.memberships values('00000000-0000-0000-0000-000000000001','owner',true,null);
  perform set_config('test.aal','aal1',false);
- begin perform * from public.website_enquiries(); raise exception 'LEAK without MFA'; exception when others then if sqlerrm is distinct from 'Forbidden' then raise; end if; end;
+ perform * from public.website_enquiries();
  perform set_config('test.aal','aal2',false); perform set_config('test.uid','',false);
  begin perform public.website_enquiry_detail(ref); raise exception 'LEAK without session'; exception when others then if sqlerrm is distinct from 'Forbidden' then raise; end if; end;
  perform set_config('test.uid','00000000-0000-0000-0000-000000000001',false);

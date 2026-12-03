@@ -1,7 +1,7 @@
 -- Staging only. PSK Studio: photo management and publishing for the public website gallery.
 -- Run AFTER digital-auth.sql and website-technical.sql (needs digital_private.audit). Additive: touches no existing business table.
 -- Roles: owner, digital_admin and (new) social_media may upload, edit, reorder, publish and unpublish. Deleting a photo: owner and digital_admin only.
--- Final permissions need PSK management approval. MFA (aal2) is required for every staff action through digital_can().
+-- Final permissions need PSK management approval. Routine Website Operations and Studio actions need a signed-in, active, authorised staff member (no mandatory two-step verification). Sensitive actions (staff.manage, finance.read, refund.*, system.*) still require an aal2 session.
 begin;
 alter table digital_private.memberships drop constraint if exists memberships_role_check;
 alter table digital_private.memberships add constraint memberships_role_check
@@ -18,7 +18,7 @@ language sql stable security definer set search_path=pg_catalog as $$
  else false end
  from digital_private.memberships m where m.user_id=auth.uid() and m.active
  and (m.expires_at is null or m.expires_at>now())
- and auth.jwt()->>'aal'='aal2'),false)
+ and (auth.jwt()->>'aal'='aal2' or p_action not in ('staff.manage','finance.read','refund.approve','refund.request','system.health','system.maintain'))),false)
 $$;
 
 create schema if not exists studio_private;

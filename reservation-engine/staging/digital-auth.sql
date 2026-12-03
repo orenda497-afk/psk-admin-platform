@@ -22,7 +22,7 @@ language sql stable security definer set search_path=pg_catalog as $$
  else false end
  from digital_private.memberships m where m.user_id=auth.uid() and m.active
  and (m.expires_at is null or m.expires_at>now())
- and auth.jwt()->>'aal'='aal2'),false)
+ and (auth.jwt()->>'aal'='aal2' or p_action not in ('staff.manage','finance.read','refund.approve','refund.request','system.health','system.maintain'))),false)
 $$;
 revoke all on function public.digital_can(text) from public,anon,authenticated;
 grant execute on function public.digital_can(text) to authenticated;

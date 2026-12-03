@@ -19,8 +19,10 @@ update digital_private.memberships set role='reservations';
 select public.website_approve_request('cccccccc-0000-0000-0000-000000000001',0,100000) \gset
 select public.website_approve_request('cccccccc-0000-0000-0000-000000000002',0,100000) \gset
 -- 1. Issuing: permissions, MFA, state checks
-select set_config('test.aal','aal1',false) \gset
-do $$ begin begin perform public.website_issue_quote_link('cccccccc-0000-0000-0000-000000000001',1); raise exception 'aal1 issued'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end; end $$;
+select current_setting('test.uid') as saved_uid \gset
+select set_config('test.uid','',false) \gset
+do $$ begin begin perform public.website_issue_quote_link('cccccccc-0000-0000-0000-000000000001',1); raise exception 'no-session issued'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end; end $$;
+select set_config('test.uid',:'saved_uid',false) \gset
 select set_config('test.aal','aal2',false) \gset
 do $$ begin
  begin perform public.website_issue_quote_link('cccccccc-0000-0000-0000-000000000003',0); raise exception 'unapproved issued'; exception when others then if sqlerrm<>'Stale request' then raise; end if; end;

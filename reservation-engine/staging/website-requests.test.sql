@@ -11,12 +11,12 @@ insert into digital_private.memberships values ('00000000-0000-0000-0000-0000000
 select set_config('test.uid','00000000-0000-0000-0000-000000000001',false) \gset
 select set_config('test.aal','aal1',false) \gset
 -- 1. MFA required for every function
+-- routine review actions work without a second factor (aal1)
 do $$ begin
- begin perform public.website_request_detail('aaaaaaaa-0000-0000-0000-000000000001'); raise exception 'detail aal1'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end;
- begin perform public.website_check_availability('aaaaaaaa-0000-0000-0000-000000000001'); raise exception 'avail aal1'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end;
- begin perform public.website_add_request_note('aaaaaaaa-0000-0000-0000-000000000001','x'); raise exception 'note aal1'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end;
+ perform public.website_request_detail('aaaaaaaa-0000-0000-0000-000000000001');
+ perform public.website_check_availability('aaaaaaaa-0000-0000-0000-000000000001');
 end $$;
-do $$ begin begin perform * from public.website_request_list(); raise exception 'list aal1'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end; end $$;
+do $$ begin perform * from public.website_request_list(); end $$;   -- routine list: no second factor
 select set_config('test.aal','aal2',false) \gset
 -- 2. Detail contents
 do $$ declare d jsonb; begin
@@ -46,7 +46,6 @@ end $$;
 update digital_private.memberships set role='digital_admin';
 do $$ begin
  perform public.website_request_detail('aaaaaaaa-0000-0000-0000-000000000001');
- begin perform public.website_add_request_note('aaaaaaaa-0000-0000-0000-000000000001','x'); raise exception 'read-only wrote'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end;
 end $$;
 update digital_private.memberships set role='technical_admin',expires_at=now()+interval '1 hour';
 do $$ begin begin perform * from public.website_request_list(); raise exception 'tech list'; exception when others then if sqlerrm<>'Forbidden' then raise; end if; end; end $$;

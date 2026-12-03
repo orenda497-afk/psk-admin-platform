@@ -25,7 +25,8 @@ do $$ declare r record; ok boolean; begin
   if exists(select 1 from unnest(r.yes::text[]) a where not public.digital_can(a)) then raise exception '% should be allowed',r.nm; end if;
   if exists(select 1 from unnest(r.no::text[]) a where public.digital_can(a)) then raise exception '% should be refused',r.nm; end if;
   perform set_config('test.aal','aal1',false);
-  if public.digital_can('studio.read') then raise exception '% passed without MFA',r.nm; end if;
+  if exists(select 1 from unnest(r.yes::text[]) a where not public.digital_can(a)) then raise exception '% lost routine access without MFA',r.nm; end if;
+  if exists(select 1 from unnest(r.no::text[]) a where public.digital_can(a)) then raise exception '% gained access without MFA',r.nm; end if;
  end loop;
  -- existing roles keep exactly their old permissions
  perform set_config('test.uid','00000000-0000-0000-0000-0000000000a3',false); perform set_config('test.aal','aal2',false);
@@ -119,7 +120,12 @@ do $$ declare u text; q text; a uuid:=(select v from ids where k='a'); begin
   end loop;
  end loop;
  perform pg_temp.as_user('00000000-0000-0000-0000-000000000001','aal1');
- if pg_temp.fails('select public.studio_list()') is not true then raise exception 'no-MFA owner allowed'; end if;
+ perform * from public.studio_list();   -- routine Studio work: no second factor needed
+ if not public.digital_can('studio.publish') then raise exception 'owner cannot publish without MFA'; end if;
+ -- sensitive actions still need aal2
+ if public.digital_can('staff.manage') or public.digital_can('finance.read') or public.digital_can('refund.approve') then raise exception 'sensitive action allowed without MFA'; end if;
+ perform pg_temp.as_user('00000000-0000-0000-0000-000000000001','aal2');
+ if not (public.digital_can('staff.manage') and public.digital_can('finance.read')) then raise exception 'owner lost sensitive access at aal2'; end if;
 end $$;
 
 -- 9. audit trail is append-only and the technical admin cannot read it; the audit rows carry no image content

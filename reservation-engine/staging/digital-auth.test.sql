@@ -13,3 +13,8 @@ update digital_private.memberships set role='owner',expires_at=null;
 do $$ begin if not public.digital_can('staff.manage') or public.digital_can('system.maintain') then raise exception 'Owner permissions incorrect'; end if; end $$;
 update digital_private.memberships set active=false;
 do $$ begin if public.digital_can('staff.manage') then raise exception 'Inactive grant accepted'; end if; end $$;
+
+-- routine vs sensitive step-up
+update digital_private.memberships set active=true;
+select set_config('test.aal','aal1',false);
+do $$ begin if not public.digital_can('dashboard.read') or public.digital_can('finance.read') or public.digital_can('staff.manage') then raise exception 'step-up rule'; end if; end $$;
