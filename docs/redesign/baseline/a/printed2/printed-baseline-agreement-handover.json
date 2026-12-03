@@ -1,0 +1,50 @@
+{
+ "capturedAt": "2026-12-03T09:30:00+03:00",
+ "res": [
+  {
+   "name": "rental-agreement-eldoret",
+   "status": "ok",
+   "markupHash": "4cf7794c33f784cd",
+   "printPdfPages": 2,
+   "inPagePrintShowsDocument": false,
+   "size": {
+    "w": 794,
+    "h": 2272
+   },
+   "externalRequests": 1,
+   "writes": 0
+  },
+  {
+   "name": "handover-checkout-kisumu-with-damage",
+   "status": "ok",
+   "markupHash": "1b7b3be58a4991f4",
+   "printPdfPages": 2,
+   "inPagePrintShowsDocument": false,
+   "size": {
+    "w": 720,
+    "h": 776
+   },
+   "externalRequests": 1,
+   "writes": 0
+  },
+  {
+   "name": "handover-checkin-eldoret",
+   "status": "ok",
+   "markupHash": "a868f03f06404ee5",
+   "printPdfPages": 2,
+   "inPagePrintShowsDocument": false,
+   "size": {
+    "w": 720,
+    "h": 598
+   },
+   "externalRequests": 1,
+   "writes": 0
+  }
+ ],
+ "agreementsListed": {
+  "n": 1,
+  "t": [
+   "SYN-AGR-001 Synthetic Client 1 0710000000 KSY 001A Toyot"
+  ]
+ }
+}
