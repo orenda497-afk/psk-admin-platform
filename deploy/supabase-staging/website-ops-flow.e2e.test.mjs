@@ -174,3 +174,35 @@ test('role split: social media sees Studio only; owner needs two-step verificati
   const v = await open({ aal: 'aal2' }); await nav(v.page, '/website-operations?tab=pricing'); await v.page.waitForTimeout(1500)
   assert.ok(!/needs two-step verification/i.test(await v.page.locator('[data-testid=website-operations]').innerText())); await v.browser.close()
 })
+// Light theme sweep: every main page renders, throws nothing, and has no text that is (nearly) invisible against its own background.
+const SCAN = () => {
+  const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]) }
+  const alpha = (c) => { const m = c.match(/[\d.]+/g); return m.length > 3 ? Number(m[3]) : 1 }
+  const bad = []
+  for (const el of document.querySelectorAll('main *, [data-sidebar] *, header *')) {
+    if (!el.childNodes.length || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue
+    const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue
+    const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) continue
+    let bg = null, n = el, unknown = false
+    while (n && n !== document.documentElement) { const s = getComputedStyle(n); if (s.backgroundImage !== 'none') { unknown = true; break } if (alpha(s.backgroundColor) > 0.6) { bg = s.backgroundColor; break } n = n.parentElement }
+    if (unknown) continue; bg = bg || 'rgb(248,247,243)'
+    const fg0 = cs.color; if (alpha(fg0) < 0.3) continue
+    const bgv = bg.match(/[\d.]+/g).map(Number), fgv = fg0.match(/[\d.]+/g).map(Number), fa = fgv.length > 3 ? fgv[3] : 1, fg = `rgb(${[0, 1, 2].map((i) => Math.round(fgv[i] * fa + bgv[i] * (1 - fa))).join(',')})`
+    const a = lum(fg), b = lum(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    if (ratio < 3) bad.push(`${(el.textContent || '').trim().slice(0, 30)} | ${fg} on ${bg} | ${ratio.toFixed(1)}`)
+  }
+  return bad
+}
+const ROUTES = ['/registry', '/bookings', '/clients/individual', '/fleet/vehicles', '/partners/drivers', '/finance', '/agreements', '/handover', '/documents', '/reminders', '/website-operations?tab=bookings']
+test('light theme: every main page renders without errors and without invisible text', { skip }, async () => {
+  const { browser, page, state } = await open(); await page.waitForTimeout(4200)
+  const report = []
+  for (const r of ROUTES) {
+    await nav(page, r); await page.waitForTimeout(900)
+    if (/finance/.test(r)) await page.waitForTimeout(300)
+    const bad = await page.evaluate(SCAN); if (bad.length) report.push(r + '\n   ' + [...new Set(bad)].slice(0, 12).join('\n   '))
+    await shot(page, '20-page-' + r.replace(/[^a-z]+/gi, '-').replace(/^-|-$/g, ''))
+  }
+  if (report.length) console.log('CONTRAST FLAGS:\n' + report.join('\n'))
+  assert.deepEqual(state.errors, []); assert.deepEqual(report, [], 'text with insufficient contrast found'); await browser.close()
+})

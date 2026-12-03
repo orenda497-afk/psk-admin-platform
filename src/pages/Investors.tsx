@@ -195,14 +195,14 @@ export default function Investors() {
 
   return (
     <div className="space-y-6 pb-8">
-      <section className="flex flex-col gap-4 rounded-2xl border border-slate-700 bg-[#121a24] px-6 py-5 shadow-[0_18px_48px_rgba(0,0,0,0.22)] lg:flex-row lg:items-center lg:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#D3DBD1] bg-[#121a24] px-6 py-5 shadow-[0_18px_48px_rgba(0,0,0,0.22)] lg:flex-row lg:items-center lg:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-rose-400 shadow-[0_0_0_4px_rgba(244,63,94,0.08)]" />
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-rose-300">Investor Relations</span>
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight text-white">Manage investor portfolio.</h2>
-          <p className="mt-1 text-sm text-slate-400">Track investments, equity stakes, ROI, and investor relationships in one place.</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-[#1F3A32]">Manage investor portfolio.</h2>
+          <p className="mt-1 text-sm text-[#4A5D55]">Track investments, equity stakes, ROI, and investor relationships in one place.</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
@@ -219,10 +219,10 @@ export default function Investors() {
       </section>
 
       {showForm && (
-        <section className="rounded-2xl border border-slate-700 bg-[#121a24] p-6 shadow-[0_18px_48px_rgba(0,0,0,0.22)]">
+        <section className="rounded-2xl border border-[#D3DBD1] bg-[#121a24] p-6 shadow-[0_18px_48px_rgba(0,0,0,0.22)]">
           <div className="mb-5 flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-white">Add new investor</h3>
-            <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-white">
+            <h3 className="text-lg font-semibold text-[#1F3A32]">Add new investor</h3>
+            <button onClick={() => setShowForm(false)} className="text-[#4A5D55] hover:text-[#1F3A32]">
               <X size={20} />
             </button>
           </div>
@@ -234,7 +234,7 @@ export default function Investors() {
                 value={newInvestor.name}
                 onChange={(e) => setNewInvestor({ ...newInvestor, name: e.target.value })}
                 placeholder="Name or company"
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
               />
             </FormField>
 
@@ -242,7 +242,7 @@ export default function Investors() {
               <select
                 value={newInvestor.type}
                 onChange={(e) => setNewInvestor({ ...newInvestor, type: e.target.value as InvestorType })}
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60"
               >
                 <option value="individual">Individual</option>
                 <option value="institutional">Institutional</option>
@@ -256,7 +256,7 @@ export default function Investors() {
                 value={newInvestor.email}
                 onChange={(e) => setNewInvestor({ ...newInvestor, email: e.target.value })}
                 placeholder="email@example.com"
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
               />
             </FormField>
 
@@ -266,7 +266,7 @@ export default function Investors() {
                 value={newInvestor.phone}
                 onChange={(e) => setNewInvestor({ ...newInvestor, phone: e.target.value })}
                 placeholder="+254 712 345 678"
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
               />
             </FormField>
 
@@ -276,7 +276,7 @@ export default function Investors() {
                 value={newInvestor.location}
                 onChange={(e) => setNewInvestor({ ...newInvestor, location: e.target.value })}
                 placeholder="City or country"
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
               />
             </FormField>
 
@@ -286,7 +286,7 @@ export default function Investors() {
                 value={newInvestor.investmentAmount}
                 onChange={(e) => setNewInvestor({ ...newInvestor, investmentAmount: Number(e.target.value) })}
                 placeholder="1000000"
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
               />
             </FormField>
 
@@ -295,7 +295,7 @@ export default function Investors() {
                 type="date"
                 value={newInvestor.investmentDate}
                 onChange={(e) => setNewInvestor({ ...newInvestor, investmentDate: e.target.value })}
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60"
               />
             </FormField>
 
@@ -306,7 +306,7 @@ export default function Investors() {
                 value={newInvestor.equityPercentage}
                 onChange={(e) => setNewInvestor({ ...newInvestor, equityPercentage: Number(e.target.value) })}
                 placeholder="5"
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
               />
             </FormField>
           </div>
@@ -316,14 +316,14 @@ export default function Investors() {
               value={newInvestor.notes}
               onChange={(e) => setNewInvestor({ ...newInvestor, notes: e.target.value })}
               placeholder="Investment terms, conditions, or other notes..."
-              className="min-h-[100px] w-full resize-none rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-3 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+              className="min-h-[100px] w-full resize-none rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-3 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
             />
           </FormField>
 
           <div className="mt-6 flex gap-3">
             <button
               onClick={() => setShowForm(false)}
-              className="flex-1 rounded-xl border border-slate-600 px-4 py-3 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:text-white"
+              className="flex-1 rounded-xl border border-[#D3DBD1] px-4 py-3 text-sm font-bold text-[#1F3A32] transition hover:border-[#D3DBD1] hover:text-[#1F3A32]"
             >
               Cancel
             </button>
@@ -337,27 +337,27 @@ export default function Investors() {
         </section>
       )}
 
-      <section className="rounded-2xl border border-slate-700 bg-[#121a24] p-5 shadow-[0_18px_48px_rgba(0,0,0,0.18)]">
+      <section className="rounded-2xl border border-[#D3DBD1] bg-[#121a24] p-5 shadow-[0_18px_48px_rgba(0,0,0,0.18)]">
         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Investors</span>
-            <span className="inline-flex rounded-full bg-slate-700 px-2.5 py-1 text-xs font-bold text-slate-300">{filteredInvestors.length}</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A5D55]">Investors</span>
+            <span className="inline-flex rounded-full bg-[#EEF1EC] px-2.5 py-1 text-xs font-bold text-[#1F3A32]">{filteredInvestors.length}</span>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1 sm:flex-none">
-              <Search size={16} className="absolute left-3.5 top-3.5 text-slate-500" />
+              <Search size={16} className="absolute left-3.5 top-3.5 text-[#4A5D55]" />
               <input
                 type="text"
                 placeholder="Search by name, email, or phone..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-[#0e151f] pl-10 pr-3.5 py-2.5 text-sm text-slate-200 outline-none transition focus:border-rose-400/60 placeholder:text-slate-600"
+                className="w-full rounded-xl border border-[#D3DBD1] bg-[#0e151f] pl-10 pr-3.5 py-2.5 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60 placeholder:text-[#4A5D55]"
               />
             </div>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as InvestorType | 'all')}
-              className="rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-2.5 text-sm text-slate-200 outline-none transition focus:border-rose-400/60"
+              className="rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-2.5 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60"
             >
               <option value="all">All types</option>
               {(Object.keys(typeConfig) as InvestorType[]).map((type) => (
@@ -369,7 +369,7 @@ export default function Investors() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value as 'all' | 'active' | 'inactive')}
-              className="rounded-xl border border-slate-700 bg-[#0e151f] px-3.5 py-2.5 text-sm text-slate-200 outline-none transition focus:border-rose-400/60"
+              className="rounded-xl border border-[#D3DBD1] bg-[#0e151f] px-3.5 py-2.5 text-sm text-[#1F3A32] outline-none transition focus:border-rose-400/60"
             >
               <option value="all">All statuses</option>
               <option value="active">Active</option>
@@ -391,8 +391,8 @@ export default function Investors() {
 
         {filteredInvestors.length === 0 && (
           <div className="py-12 text-center">
-            <AlertCircle size={32} className="mx-auto mb-3 text-slate-600" />
-            <p className="text-slate-400">No investors found matching your filters.</p>
+            <AlertCircle size={32} className="mx-auto mb-3 text-[#4A5D55]" />
+            <p className="text-[#4A5D55]">No investors found matching your filters.</p>
           </div>
         )}
       </section>
@@ -414,7 +414,7 @@ export default function Investors() {
 function FormField({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.13em] text-slate-500">
+      <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.13em] text-[#4A5D55]">
         {label} {required && <span className="text-rose-400">*</span>}
       </span>
       {children}
@@ -425,14 +425,14 @@ function FormField({ label, required, children }: { label: string; required?: bo
 function MetricCard({ icon, label, value, trend, accent }: { icon: React.ReactNode; label: string; value: string; trend: string; accent: 'rose' | 'emerald' | 'amber' }) {
   const tones = { rose: 'bg-rose-400/10 border-rose-400/20 text-rose-300', emerald: 'bg-emerald-400/10 border-emerald-400/20 text-emerald-300', amber: 'bg-amber-400/10 border-amber-400/20 text-amber-300' }
   return (
-    <div className="rounded-2xl border border-slate-700 bg-[#121a24] p-5 shadow-[0_16px_36px_rgba(0,0,0,0.16)]">
+    <div className="rounded-2xl border border-[#D3DBD1] bg-[#121a24] p-5 shadow-[0_16px_36px_rgba(0,0,0,0.16)]">
       <div className="flex items-center justify-between">
         <span className={`rounded-xl border p-2.5 ${tones[accent]}`}>{icon}</span>
-        <TrendingUp size={16} className="text-slate-500" />
+        <TrendingUp size={16} className="text-[#4A5D55]" />
       </div>
-      <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tracking-tight text-white">{value}</p>
-      <p className="mt-2 text-xs text-slate-400">{trend}</p>
+      <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#4A5D55]">{label}</p>
+      <p className="mt-1 text-2xl font-semibold tracking-tight text-[#1F3A32]">{value}</p>
+      <p className="mt-2 text-xs text-[#4A5D55]">{trend}</p>
     </div>
   )
 }
@@ -450,15 +450,15 @@ function InvestorCard({
   const statusColor = investor.status === 'active' ? 'bg-emerald-400/10 border-emerald-400/20 text-emerald-300' : 'bg-slate-400/10 border-slate-400/20 text-slate-300'
 
   return (
-    <div className="rounded-xl border border-slate-700 bg-[#0e151f] p-4 transition hover:border-slate-600 hover:bg-slate-800/30">
+    <div className="rounded-xl border border-[#D3DBD1] bg-[#0e151f] p-4 transition hover:border-[#D3DBD1] hover:bg-[#EEF1EC]">
       <div className="mb-4 flex items-start justify-between">
         <div>
-          <p className="font-semibold text-white">{investor.name}</p>
-          <p className="mt-1 text-xs text-slate-500">{type.icon} {type.label}</p>
+          <p className="font-semibold text-[#1F3A32]">{investor.name}</p>
+          <p className="mt-1 text-xs text-[#4A5D55]">{type.icon} {type.label}</p>
         </div>
         <button
           onClick={onDelete}
-          className="rounded p-1.5 text-slate-500 hover:bg-slate-700 hover:text-rose-300"
+          className="rounded p-1.5 text-[#4A5D55] hover:bg-[#EEF1EC] hover:text-rose-300"
           title="Delete investor"
         >
           <Trash2 size={16} />
@@ -471,35 +471,35 @@ function InvestorCard({
         </span>
       </div>
 
-      <div className="space-y-2 border-t border-slate-700 pt-3 text-xs">
-        <div className="flex items-center gap-2 text-slate-400">
+      <div className="space-y-2 border-t border-[#D3DBD1] pt-3 text-xs">
+        <div className="flex items-center gap-2 text-[#4A5D55]">
           <DollarSign size={14} />
           <span>{formatKES(investor.investmentAmount)}</span>
         </div>
-        <div className="flex items-center gap-2 text-slate-400">
+        <div className="flex items-center gap-2 text-[#4A5D55]">
           <TrendingUp size={14} />
           <span>{investor.equityPercentage}% equity</span>
         </div>
-        <div className="flex items-center gap-2 text-slate-400">
+        <div className="flex items-center gap-2 text-[#4A5D55]">
           <Calendar size={14} />
           <span>{investor.investmentDate}</span>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-700 pt-3 text-center">
+      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#D3DBD1] pt-3 text-center">
         <div>
           <p className="text-lg font-bold text-rose-300">{investor.roi.toFixed(1)}%</p>
-          <p className="text-[10px] text-slate-500">ROI</p>
+          <p className="text-[10px] text-[#4A5D55]">ROI</p>
         </div>
         <div>
           <p className="text-lg font-bold text-amber-300">{investor.equityPercentage}%</p>
-          <p className="text-[10px] text-slate-500">Equity</p>
+          <p className="text-[10px] text-[#4A5D55]">Equity</p>
         </div>
       </div>
 
       <button
         onClick={onSelect}
-        className="mt-4 w-full flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-3 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white"
+        className="mt-4 w-full flex items-center justify-center gap-2 rounded-lg border border-[#D3DBD1] px-3 py-2.5 text-sm font-semibold text-[#1F3A32] transition hover:border-[#D3DBD1] hover:text-[#1F3A32]"
       >
         View details <ChevronRight size={14} />
       </button>
@@ -520,24 +520,24 @@ function InvestorDetailPanel({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/50 sm:items-center sm:justify-center">
-      <div className="w-full max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-[#121a24] shadow-[0_25px_50px_rgba(0,0,0,0.3)] sm:max-w-2xl">
-        <div className="sticky top-0 border-b border-slate-700 bg-[#0e151f] px-6 py-5 flex items-center justify-between">
+      <div className="w-full max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[#D3DBD1] bg-[#121a24] shadow-[0_25px_50px_rgba(0,0,0,0.3)] sm:max-w-2xl">
+        <div className="sticky top-0 border-b border-[#D3DBD1] bg-[#0e151f] px-6 py-5 flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Investor profile</p>
-            <h3 className="mt-1 text-xl font-semibold text-white">{investor.name}</h3>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A5D55]">Investor profile</p>
+            <h3 className="mt-1 text-xl font-semibold text-[#1F3A32]">{investor.name}</h3>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white">
+          <button onClick={onClose} className="text-[#4A5D55] hover:text-[#1F3A32]">
             <X size={24} />
           </button>
         </div>
 
         <div className="space-y-6 p-6">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 text-lg font-semibold text-white">
+            <span className="inline-flex items-center gap-2 text-lg font-semibold text-[#1F3A32]">
               <span className="text-2xl">{type.icon}</span>
               {type.label}
             </span>
-            <span className={`inline-flex rounded-full border px-3 py-1.5 text-sm font-bold uppercase ${investor.status === 'active' ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' : 'border-slate-400/30 bg-slate-400/10 text-slate-300'}`}>
+            <span className={`inline-flex rounded-full border px-3 py-1.5 text-sm font-bold uppercase ${investor.status === 'active' ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' : 'border-slate-400/30 bg-slate-400/10 text-[#1F3A32]'}`}>
               {investor.status === 'active' ? '🟢' : '⚪'} {investor.status === 'active' ? 'Active' : 'Inactive'}
             </span>
           </div>
@@ -556,16 +556,16 @@ function InvestorDetailPanel({
           </div>
 
           {investor.notes && (
-            <div className="rounded-xl border border-slate-700 bg-[#0e151f] p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 mb-2">Investment terms & notes</p>
-              <p className="text-sm leading-6 text-slate-300">{investor.notes}</p>
+            <div className="rounded-xl border border-[#D3DBD1] bg-[#0e151f] p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A5D55] mb-2">Investment terms & notes</p>
+              <p className="text-sm leading-6 text-[#1F3A32]">{investor.notes}</p>
             </div>
           )}
 
-          <div className="flex gap-3 border-t border-slate-700 pt-6">
+          <div className="flex gap-3 border-t border-[#D3DBD1] pt-6">
             <button
               onClick={onClose}
-              className="flex-1 rounded-xl border border-slate-600 px-4 py-3 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:text-white"
+              className="flex-1 rounded-xl border border-[#D3DBD1] px-4 py-3 text-sm font-bold text-[#1F3A32] transition hover:border-[#D3DBD1] hover:text-[#1F3A32]"
             >
               Close
             </button>
@@ -592,12 +592,12 @@ function DetailCard({
   value: string
 }) {
   return (
-    <div className="rounded-xl border border-slate-700 bg-[#0e151f] p-4">
+    <div className="rounded-xl border border-[#D3DBD1] bg-[#0e151f] p-4">
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-slate-500">{icon}</span>
-        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">{label}</p>
+        <span className="text-[#4A5D55]">{icon}</span>
+        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A5D55]">{label}</p>
       </div>
-      <p className="text-sm font-semibold text-slate-200">{value}</p>
+      <p className="text-sm font-semibold text-[#1F3A32]">{value}</p>
     </div>
   )
 }
@@ -617,9 +617,9 @@ function StatCard({
     emerald: 'text-emerald-300',
   }
   return (
-    <div className="rounded-xl border border-slate-700 bg-[#0e151f] p-4 text-center">
+    <div className="rounded-xl border border-[#D3DBD1] bg-[#0e151f] p-4 text-center">
       <p className={`text-2xl font-bold ${colors[accent]}`}>{value}</p>
-      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">{label}</p>
+      <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A5D55]">{label}</p>
     </div>
   )
 }

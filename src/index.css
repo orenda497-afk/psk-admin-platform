@@ -11,133 +11,67 @@ html, body, #root {
 }
 
 /* ══════════════════════════════════════════
-   PSK ADMIN — REDESIGNED PALETTE
-   Background: forest green (#0B392F)
-   Cards: slate blue-grey (#11483B / #165546)
-   Text: white primary, #CBD5E1 secondary
-   Accent: PSK Gold #F29A13, ivory #F8F7F3, sage #EAF2E7
+   PSK ADMIN — LIGHT PREMIUM THEME
+   Workspace: warm ivory #F8F7F3 · Cards: white glass · Sidebar: botanical green
+   Accents: champagne gold #F29A13 / #D9A441 · Text: forest ink #1F3A32
+   Fonts: Plus Jakarta Sans (headings, numbers) + Inter (body)
    ══════════════════════════════════════════ */
-
+:root {
+  --ivory: #F8F7F3; --ivory-2: #F1EEE6; --sage: #EAF2E7; --forest: #0B392F; --forest-2: #14513F; --forest-3: #072A22;
+  --gold: #F29A13; --champagne: #E3BF73; --ink: #1F3A32; --muted: #4A5D55; --faint: #66766E; --line: rgba(11,57,47,0.12);
+  --card-bg: #FFFFFF; --card-bg-alt: #F3F6F0; --card-border: rgba(11,57,47,0.12);
+  --card-shadow: 0 1px 2px rgba(11,57,47,0.06), 0 8px 24px rgba(11,57,47,0.08);
+  --text-primary: #1F3A32; --text-secondary: #4A5D55; --text-muted: #66766E;
+  --teal: #165546; --green: #2D5F3F; --orange: #F29A13; --danger: #B42318; --success: #15803D;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
 body {
-  background: #0B392F;
+  background: var(--ivory);
   background-image:
-    radial-gradient(ellipse 70% 50% at 80% -10%, rgba(242,154,19,0.08) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(234,242,231,0.06) 0%, transparent 55%);
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(227,191,115,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(234,242,231,0.9) 0%, transparent 60%);
+  background-attachment: fixed;
   min-height: 100vh;
-  color: #F1F5F9;
+  color: var(--ink);
 }
-
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(242,154,19,0.25); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(242,154,19,0.45); }
-
-/* ── Animations ── */
-@keyframes logoPulse {
-  0%, 100% { opacity: 0.65; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.10); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+::-webkit-scrollbar-thumb { background: rgba(11,57,47,0.22); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(11,57,47,0.38); }
+@keyframes logoPulse { 0%, 100% { opacity: 0.65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.10); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 .page-enter { animation: fadeIn 0.22s ease forwards; }
 
-/* ── Global card style ──
-   Every surface that appears as a "panel" or "card" in the app
-   gets this treatment via the CSS variables */
-:root {
-  --card-bg:      #11483B;
-  --card-bg-alt:  #165546;
-  --card-border:  rgba(255,255,255,0.10);
-  --card-shadow:  0 2px 16px rgba(0,0,0,0.35);
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted:   #64748B;
-  --gold:         #F29A13;
-  --teal:         #165546;
-  --green:        #2D5F3F;
-  --orange:       #F29A13;
-  --danger:       #EF4444;
-  --success:      #22C55E;
-}
-
-/* ── Typography — clear hierarchy ── */
-h1, h2, h3 { color: #F1F5F9; font-weight: 700; }
+h1, h2, h3, h4 { color: var(--forest); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
 p, span, div, li, td, th, label, a { color: inherit; }
 
-/* Force all inline dim text up to readable levels */
-[style*="rgba(255,255,255,0.15)"] { color: rgba(255,255,255,0.55) !important; }
-[style*="rgba(255,255,255,0.20)"] { color: rgba(255,255,255,0.60) !important; }
-[style*="rgba(255,255,255,0.25)"] { color: rgba(255,255,255,0.65) !important; }
-[style*="rgba(255,255,255,0.28)"] { color: rgba(255,255,255,0.68) !important; }
-[style*="rgba(255,255,255,0.30)"] { color: rgba(255,255,255,0.70) !important; }
-[style*="rgba(255,255,255,0.32)"] { color: rgba(255,255,255,0.72) !important; }
-[style*="rgba(255,255,255,0.35)"] { color: rgba(255,255,255,0.78) !important; }
-[style*="rgba(255,255,255,0.38)"] { color: rgba(255,255,255,0.80) !important; }
-[style*="rgba(255,255,255,0.40)"] { color: rgba(255,255,255,0.82) !important; }
-[style*="rgba(255,255,255,0.42)"] { color: rgba(255,255,255,0.84) !important; }
-[style*="rgba(255,255,255,0.45)"] { color: rgba(255,255,255,0.85) !important; }
-[style*="rgba(255,255,255,0.50)"] { color: rgba(255,255,255,0.88) !important; }
-[style*="rgba(255,255,255,0.55)"] { color: rgba(255,255,255,0.90) !important; }
-[style*="rgba(255,255,255,0.58)"] { color: rgba(255,255,255,0.92) !important; }
-
-/* Lift dark card backgrounds */
-[style*="rgba(10,22,34"],
-[style*="rgba(8,18,30"],
-[style*="rgba(5,15,24"] {
-  background: var(--card-bg) !important;
-  border-color: var(--card-border) !important;
-}
-[style*="rgba(255,255,255,0.032)"],
-[style*="rgba(255,255,255,0.04)"],
-[style*="rgba(255,255,255,0.05)"] {
-  background: rgba(255,255,255,0.07) !important;
-}
-[style*="rgba(255,255,255,0.06)"] {
-  background: rgba(255,255,255,0.09) !important;
-}
-
-/* ── Inputs ── */
+/* ── Inputs, dropdowns and date pickers ── */
 input, textarea, select {
   font-size: 15px !important;
-  color: #F1F5F9 !important;
-  background: rgba(255,255,255,0.07) !important;
-  border: 1px solid rgba(255,255,255,0.14) !important;
-  border-radius: 9px !important;
+  color: var(--ink) !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(11,57,47,0.22) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 2px rgba(11,57,47,0.05);
 }
+input::placeholder, textarea::placeholder { color: #7A8A83 !important; }
 input:focus, textarea:focus, select:focus {
-  border-color: rgba(242,154,19,0.50) !important;
+  border-color: var(--gold) !important;
   outline: none !important;
-  box-shadow: 0 0 0 2px rgba(242,154,19,0.08) !important;
+  box-shadow: 0 0 0 3px rgba(242,154,19,0.20) !important;
 }
-input[type="date"], input[type="time"] {
-  color-scheme: dark;
-  color: #F1F5F9 !important;
-}
-select {
-  background: rgba(17,72,59,0.95) !important;
-  color: #F1F5F9 !important;
-  cursor: pointer !important;
-}
-select option {
-  background: #11483B !important;
-  color: #F1F5F9 !important;
-}
+input[type="date"], input[type="time"] { color-scheme: light; color: var(--ink) !important; }
+select { background: #FFFFFF !important; color: var(--ink) !important; cursor: pointer !important; }
+select option { background: #FFFFFF !important; color: var(--ink) !important; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--forest); }
 
 /* ── Tables ── */
-td:not(.psk-document td) {
-  font-size: 14px !important;
-  color: #E2E8F0 !important;
-}
-th:not(.psk-document th) {
-  font-size: 12px !important;
-  color: #94A3B8 !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-}
+td:not(.psk-document td) { font-size: 14px !important; color: var(--ink) !important; }
+th:not(.psk-document th) { font-size: 12px !important; color: var(--muted) !important; font-weight: 700 !important; letter-spacing: 0.6px; text-transform: uppercase; }
+
+/* ── Glass utilities used by the shell ── */
+.glass { background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(255,255,255,0.62)); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 10px 30px rgba(11,57,47,0.12), 0 2px 6px rgba(11,57,47,0.06); }
+.gold-btn { background: linear-gradient(180deg, #F7B84A 0%, #F29A13 55%, #D9820A 100%); color: #3A2400; border: 1px solid rgba(255,255,255,0.55); box-shadow: 0 6px 16px rgba(217,130,10,0.35), 0 1px 0 rgba(255,255,255,0.6) inset; }
 
 /* ── Font size scale ── */
 [style*="font-size: 9px"],  [style*="fontSize:'9px'"]  { font-size: 11px !important; }
@@ -149,30 +83,12 @@ th:not(.psk-document th) {
 [style*="font-size: 14px"], [style*="fontSize:'14px'"] { font-size: 16px !important; }
 
 /* ── Sidebar ── */
-.psk-sidebar {
-  background: #072A22 !important;
-  border-right: 1px solid rgba(255,255,255,0.08) !important;
-}
-
-/* ── Active nav item ── */
-.psk-nav-active {
-  background: rgba(242,154,19,0.12) !important;
-  border-left-color: #F29A13 !important;
-  color: #F29A13 !important;
-}
+.psk-sidebar { background: linear-gradient(165deg, #0F4A3B 0%, #0B392F 45%, #072A22 100%) !important; border-right: none !important; }
+.psk-nav-active { background: linear-gradient(180deg, #F7B84A, #F29A13 60%, #D9820A) !important; color: #3A2400 !important; }
 
 /* ── Buttons ── */
-button {
-  font-family: inherit;
-}
-
-/* Stat numbers */
-[style*="fontSize:'28px'"],
-[style*="fontSize:'32px'"],
-[style*="fontSize:'36px'"] {
-  font-weight: 800 !important;
-  color: #F1F5F9 !important;
-}
+button { font-family: inherit; }
+[style*="fontSize:'28px'"], [style*="fontSize:'32px'"], [style*="fontSize:'36px'"] { font-weight: 800 !important; font-family: var(--font-display); }
 
 /* ── Print ── */
 /* Force browser to print background colors */

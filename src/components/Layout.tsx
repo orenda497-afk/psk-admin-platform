@@ -32,7 +32,7 @@ export default function Layout({ userRole = 'owner', userName = '',
 
 
   return (
-    <div style={{ display: 'flex', height: '100vh' }} className="bg-psk-bg-base overflow-hidden">
+    <div style={{ display: 'flex', height: '100vh' }} className="overflow-hidden">
       {/* Sidebar — fixed width 210px, full height */}
       <aside style={{ width: '210px', minWidth: '210px', flexShrink: 0 }}>
         <Sidebar userRole={userRole} onLogout={onLogout} currentUser={currentUser} userName={userName} userEmail={currentUser} userTitle={userRole} userBranch={displayBranch} />
@@ -48,8 +48,8 @@ export default function Layout({ userRole = 'owner', userName = '',
         </header>
 
         {/* Page content */}
-        <main style={{ flex: 1, overflowY: 'auto', background: '#0B392F' }}>
-          <div className="p-6">
+        <main style={{ flex: 1, overflowY: 'auto', background: 'transparent' }}>
+          <div style={{ padding: "4px 32px 32px" }}>
             {children}
           </div>
         </main>

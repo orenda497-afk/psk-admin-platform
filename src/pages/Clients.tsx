@@ -28,15 +28,15 @@ interface Client {
 }
 
 const gl = {
-  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
-  label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
+  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
 const TYPE_COLORS: Record<ClientType,{color:string;bg:string;border:string;label:string}> = {
-  individual: { color:'rgba(129,199,132,0.95)', bg:'rgba(129,199,132,0.09)', border:'rgba(129,199,132,0.25)', label:'Individual' },
-  corporate:  { color:'rgba(100,181,246,0.95)', bg:'rgba(100,181,246,0.08)', border:'rgba(100,181,246,0.25)', label:'Corporate' },
-  agency:     { color:'rgba(206,147,216,0.95)', bg:'rgba(206,147,216,0.08)', border:'rgba(206,147,216,0.25)', label:'Agency' },
-  government: { color:'rgba(255,183,77,0.95)',  bg:'rgba(255,183,77,0.08)',  border:'rgba(255,183,77,0.25)',  label:'Government' },
+  individual: { color:'#166534', bg:'rgba(129,199,132,0.09)', border:'rgba(129,199,132,0.25)', label:'Individual' },
+  corporate:  { color:'#1E4E79', bg:'rgba(100,181,246,0.08)', border:'rgba(100,181,246,0.25)', label:'Corporate' },
+  agency:     { color:'#5B3A8C', bg:'rgba(206,147,216,0.08)', border:'rgba(206,147,216,0.25)', label:'Agency' },
+  government: { color:'#8A5200',  bg:'rgba(255,183,77,0.08)',  border:'rgba(255,183,77,0.25)',  label:'Government' },
 }
 
 const TYPE_FIELDS: Record<ClientType, { showIdFields:boolean; showKRA:boolean; showContact:boolean; showCredit:boolean }> = {
@@ -233,8 +233,8 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
 
   const fld = (label:string, children:React.ReactNode, req=false) => (
     <div style={{ marginBottom:'13px' }}>
-      <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(255,255,255,0.38)', letterSpacing:'0.5px', marginBottom:'5px', textTransform:'uppercase' }}>
-        {label}{req && <span style={{ color:'rgba(239,154,154,0.80)', marginLeft:'3px' }}>*</span>}
+      <div style={{ fontSize:'10px', fontWeight:600, color:'#66766E', letterSpacing:'0.5px', marginBottom:'5px', textTransform:'uppercase' }}>
+        {label}{req && <span style={{ color:'#9B2C2C', marginLeft:'3px' }}>*</span>}
       </div>
       {children}
     </div>
@@ -242,7 +242,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
   const inp = (key:string, type='text', placeholder='') => (
     <input type={type} placeholder={placeholder} value={(form as any)[key]}
       onChange={e => setForm(f=>({...f,[key]: type==='number'?Number(e.target.value):e.target.value}))}
-      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit' }} />
+      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
   )
 
   const fields = TYPE_FIELDS[clientType]
@@ -285,7 +285,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
         onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
         onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'#8A5200', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       {/* Tabs + toolbar */}
@@ -299,7 +299,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                 padding:'6px 14px', borderRadius:'20px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit',
                 background: tab===t ? (tc ? tc.bg : 'rgba(242,154,19,0.12)') : 'rgba(255,255,255,0.05)',
                 border:`1px solid ${tab===t ? (tc ? tc.border : 'rgba(242,154,19,0.35)') : 'rgba(255,255,255,0.10)'}`,
-                color: tab===t ? (tc ? tc.color : 'rgba(242,154,19,0.90)') : 'rgba(255,255,255,0.40)',
+                color: tab===t ? (tc ? tc.color:'#8A5200') : 'rgba(255,255,255,0.40)',
               }}>
                 {t === 'all' ? `All (${count})` : `${TYPE_COLORS[t].label} (${count})`}
               </button>
@@ -307,25 +307,25 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
           })}
         </div>
         <div style={{ display:'flex', gap:'10px' }}>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, phone, email..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', width:'210px' }} />
-          <button onClick={() => setShowAdd(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ New client</button>
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, phone, email..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', width:'210px' }} />
+          <button onClick={() => setShowAdd(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>+ New client</button>
         </div>
       </div>
 
       {/* Table */}
       <div style={{ ...gl.panel, padding:'18px' }}>
-        {loading ? <div style={{ textAlign:'center', padding:'40px', color:'rgba(255,255,255,0.30)', fontSize:'12px' }}>Loading clients...</div>
+        {loading ? <div style={{ textAlign:'center', padding:'40px', color:'#66766E', fontSize:'12px' }}>Loading clients...</div>
         : filtered.length === 0 ? (
           <div style={{ textAlign:'center', padding:'60px 20px' }}>
             <div style={{ fontSize:'36px', marginBottom:'14px' }}>👥</div>
-            <div style={{ fontSize:'15px', fontWeight:600, color:'rgba(255,255,255,0.50)', marginBottom:'8px' }}>{clients.length === 0 ? 'No clients yet' : 'No clients match your search'}</div>
-            <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.28)', marginBottom:'20px' }}>Add your first client to get started</div>
-            <button onClick={()=>setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add first client</button>
+            <div style={{ fontSize:'15px', fontWeight:600, color:'#4A5D55', marginBottom:'8px' }}>{clients.length === 0 ? 'No clients yet' : 'No clients match your search'}</div>
+            <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'20px' }}>Add your first client to get started</div>
+            <button onClick={()=>setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>+ Add first client</button>
           </div>
         ) : (
           <table style={{ width:'100%', borderCollapse:'collapse' }}>
             <thead>
-              <tr style={{ borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
                 {['Name','Type','Phone','Email','City','Branch','Action'].map(h=>(
                   <th key={h} style={{ ...gl.label, padding:'0 12px 10px', textAlign:'left' }}>{h}</th>
                 ))}
@@ -335,21 +335,21 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
               {filtered.map(c => {
                 const tc = TYPE_COLORS[c.type]
                 return (
-                  <tr key={c.id} onClick={()=>openClient(c)} style={{ borderBottom:'1px solid rgba(255,255,255,0.05)', cursor:'pointer' }}
+                  <tr key={c.id} onClick={()=>openClient(c)} style={{ borderBottom:'1px solid rgba(11,57,47,0.14)', cursor:'pointer' }}
                     onMouseEnter={e=>(e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.03)'}
                     onMouseLeave={e=>(e.currentTarget as HTMLElement).style.background='transparent'}>
                     <td style={{ padding:'12px' }}>
-                      <div style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,255,255,0.92)' }}>{c.name}</div>
-                      {c.contact_person && <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)', marginTop:'1px' }}>c/o {c.contact_person}</div>}
+                      <div style={{ fontSize:'13px', fontWeight:600, color:'#1F3A32' }}>{c.name}</div>
+                      {c.contact_person && <div style={{ fontSize:'10px', color:'#66766E', marginTop:'1px' }}>c/o {c.contact_person}</div>}
                     </td>
                     <td style={{ padding:'12px' }}><span style={{ fontSize:'10px', fontWeight:600, padding:'3px 9px', borderRadius:'20px', color:tc.color, background:tc.bg, border:`1px solid ${tc.border}` }}>{tc.label}</span></td>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', color:'rgba(255,255,255,0.65)' }}>{c.phone}</div></td>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', color:'rgba(255,255,255,0.45)' }}>{c.email || '—'}</div></td>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.45)' }}>{c.city || '—'}</div></td>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.45)' }}>{c.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu'}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', color:'#4A5D55' }}>{c.phone}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', color:'#66766E' }}>{c.email || '—'}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'#66766E' }}>{c.city || '—'}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'#66766E' }}>{c.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu'}</div></td>
                     <td style={{ padding:'12px' }}>
                       <div style={{ display:'flex', gap:'5px' }}>
-                        <button onClick={e=>{e.stopPropagation();openClient(c)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'rgba(242,154,19,0.80)', cursor:'pointer', fontFamily:'inherit' }}>View</button>
+                        <button onClick={e=>{e.stopPropagation();openClient(c)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>View</button>
                         <button onClick={e=>{e.stopPropagation(); const msg=`Hi ${c.name}, this is PSK Safaris. How can we assist you today?`; window.open(`https://wa.me/${c.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank')}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(37,211,102,0.08)', border:'1px solid rgba(37,211,102,0.22)', color:'rgba(37,211,102,0.80)', cursor:'pointer', fontFamily:'inherit' }}>📱</button>
                       </div>
                     </td>
@@ -365,29 +365,29 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
       {selected && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={()=>setSelected(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(7,42,34,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1 }}>
+          <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(11,57,47,0.07)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', overflowY:'auto', zIndex:1 }}>
             <div style={{ padding:'24px' }}>
-              <button onClick={()=>setSelected(null)} style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', padding:'6px 12px', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', marginBottom:'20px' }}>✕ Close</button>
+              <button onClick={()=>setSelected(null)} style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', marginBottom:'20px' }}>✕ Close</button>
 
               <span style={{ fontSize:'10px', fontWeight:600, padding:'3px 10px', borderRadius:'20px', color:TYPE_COLORS[selected.type].color, background:TYPE_COLORS[selected.type].bg, border:`1px solid ${TYPE_COLORS[selected.type].border}` }}>{TYPE_COLORS[selected.type].label}</span>
-              <div style={{ fontSize:'22px', fontWeight:800, color:'rgba(255,255,255,0.95)', margin:'12px 0 2px' }}>{selected.name}</div>
-              {selected.contact_person && <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.40)', marginBottom:'2px' }}>c/o {selected.contact_person}{selected.contact_title ? ` — ${selected.contact_title}` : ''}</div>}
-              <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.35)', marginBottom:'20px' }}>{selected.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu Branch'}</div>
+              <div style={{ fontSize:'22px', fontWeight:800, color:'#1F3A32', margin:'12px 0 2px' }}>{selected.name}</div>
+              {selected.contact_person && <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'2px' }}>c/o {selected.contact_person}{selected.contact_title ? ` — ${selected.contact_title}` : ''}</div>}
+              <div style={{ fontSize:'13px', color:'#66766E', marginBottom:'20px' }}>{selected.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu Branch'}</div>
 
               {/* Quick action buttons */}
               <div style={{ display:'flex', gap:'7px', flexWrap:'wrap', marginBottom:'20px' }}>
-                <button onClick={()=>{ navigate('/bookings', { state:{ openAdd:true, clientId:selected.id, clientName:selected.name } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)' }}>+ New booking</button>
-                <button onClick={()=>{ navigate('/documents', { state:{ openAdd:true, clientName:selected.name, clientPhone:selected.phone } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'rgba(100,181,246,0.88)' }}>📄 New quote</button>
-                <button onClick={()=>{ navigate('/documents', { state:{ openAdd:true, docType:'invoice', clientName:selected.name, clientPhone:selected.phone } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.60)' }}>🧾 Invoice</button>
-                <button onClick={()=>{ navigate('/agreements', { state:{ openAdd:true, clientName:selected.name, clientPhone:selected.phone, clientIdNumber:selected.id_number } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'rgba(242,154,19,0.90)' }}>📋 Rental Agreement</button>
+                <button onClick={()=>{ navigate('/bookings', { state:{ openAdd:true, clientId:selected.id, clientName:selected.name } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1px solid rgba(242,154,19,0.32)', color:'#8A5200' }}>+ New booking</button>
+                <button onClick={()=>{ navigate('/documents', { state:{ openAdd:true, clientName:selected.name, clientPhone:selected.phone } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'#1E4E79' }}>📄 New quote</button>
+                <button onClick={()=>{ navigate('/documents', { state:{ openAdd:true, docType:'invoice', clientName:selected.name, clientPhone:selected.phone } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55' }}>🧾 Invoice</button>
+                <button onClick={()=>{ navigate('/agreements', { state:{ openAdd:true, clientName:selected.name, clientPhone:selected.phone, clientIdNumber:selected.id_number } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'#8A5200' }}>📋 Rental Agreement</button>
               </div>
 
               {/* Share actions */}
               <div style={{ display:'flex', gap:'7px', flexWrap:'wrap', marginBottom:'20px' }}>
                 <button onClick={()=>{ const msg=`Hi ${selected.name}, this is PSK Safaris & Car Rentals. How can we assist you today? Tel: +254 751 855 180`; window.open(`https://wa.me/${selected.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank') }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(37,211,102,0.10)', border:'1px solid rgba(37,211,102,0.28)', color:'rgba(37,211,102,0.90)' }}>📱 WhatsApp</button>
-                {selected.email && <button onClick={()=>{ window.open(`mailto:${selected.email}?subject=PSK Safaris — Hello ${selected.name}`,'_blank') }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'rgba(100,181,246,0.88)' }}>✉️ Email</button>}
-                <button onClick={()=>printClient(selected)} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'rgba(242,154,19,0.80)' }}>🖨 Print profile</button>
-                <button onClick={()=>{ const tel=`tel:${selected.phone}`; window.open(tel) }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(129,199,132,0.10)', border:'1px solid rgba(129,199,132,0.25)', color:'rgba(129,199,132,0.88)' }}>📞 Call</button>
+                {selected.email && <button onClick={()=>{ window.open(`mailto:${selected.email}?subject=PSK Safaris — Hello ${selected.name}`,'_blank') }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'#1E4E79' }}>✉️ Email</button>}
+                <button onClick={()=>printClient(selected)} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'#8A5200' }}>🖨 Print profile</button>
+                <button onClick={()=>{ const tel=`tel:${selected.phone}`; window.open(tel) }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(129,199,132,0.10)', border:'1px solid rgba(129,199,132,0.25)', color:'#166534' }}>📞 Call</button>
               </div>
 
               {/* Details */}
@@ -405,8 +405,8 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                   { label:'Payment terms',  value: selected.payment_terms && selected.payment_terms > 0 ? `${selected.payment_terms} days` : '—', show: !!selected.payment_terms },
                 ].filter(r => r.show !== false).map((row,i,arr) => (
                   <div key={i} style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderBottom:i<arr.length-1?'1px solid rgba(255,255,255,0.06)':'none', gap:'16px' }}>
-                    <span style={{ fontSize:'11px', color:'rgba(255,255,255,0.35)', flexShrink:0 }}>{row.label}</span>
-                    <span style={{ fontSize:'12px', fontWeight:500, color:'rgba(255,255,255,0.75)', textAlign:'right' }}>{row.value}</span>
+                    <span style={{ fontSize:'11px', color:'#66766E', flexShrink:0 }}>{row.label}</span>
+                    <span style={{ fontSize:'12px', fontWeight:500, color:'#4A5D55', textAlign:'right' }}>{row.value}</span>
                   </div>
                 ))}
               </div>
@@ -421,7 +421,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                       : [selected.id_photo_url]
                     ).filter(Boolean).map((url: string, idx: number) => (
                       <img key={idx} src={url} alt={`Photo ${idx+1}`}
-                        style={{ width:'100%', aspectRatio:'1', objectFit:'cover', borderRadius:'8px', border:'1px solid rgba(255,255,255,0.10)', cursor:'pointer' }}
+                        style={{ width:'100%', aspectRatio:'1', objectFit:'cover', borderRadius:'8px', border:'1px solid rgba(11,57,47,0.14)', cursor:'pointer' }}
                         onClick={() => {
                         if (url.startsWith('data:')) {
                           const arr=url.split(','), mime=arr[0].match(/:(.*?);/)?.[1]||'image/jpeg'
@@ -438,7 +438,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
               {selected.notes && (
                 <div style={{ ...gl.panel, padding:'14px', marginBottom:'16px' }}>
                   <div style={{ ...gl.label, marginBottom:'8px' }}>Notes</div>
-                  <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.55)', lineHeight:'1.6' }}>{selected.notes}</div>
+                  <div style={{ fontSize:'12px', color:'#4A5D55', lineHeight:'1.6' }}>{selected.notes}</div>
                 </div>
               )}
 
@@ -447,13 +447,13 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                 <div style={{ marginBottom:'16px' }}>
                   <div style={{ ...gl.label, marginBottom:'8px' }}>Saved Contracts ({clientAgreements.length})</div>
                   {clientAgreements.map((a:any) => (
-                    <div key={a.id} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'10px 12px', marginBottom:'6px', background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'8px' }}>
+                    <div key={a.id} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'10px 12px', marginBottom:'6px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px' }}>
                       <div>
-                        <div style={{ fontSize:'12px', fontWeight:600, color:'rgba(255,255,255,0.80)' }}>{a.agreement_ref || 'Contract'}</div>
-                        <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)', marginTop:'2px' }}>{a.vehicle_reg} · {a.pickup_date ? new Date(a.pickup_date).toLocaleDateString('en-GB') : ''}</div>
+                        <div style={{ fontSize:'12px', fontWeight:600, color:'#1F3A32' }}>{a.agreement_ref || 'Contract'}</div>
+                        <div style={{ fontSize:'10px', color:'#66766E', marginTop:'2px' }}>{a.vehicle_reg} · {a.pickup_date ? new Date(a.pickup_date).toLocaleDateString('en-GB') : ''}</div>
                       </div>
                       <button onClick={()=>{ setSelected(null); setTimeout(()=>{ window.location.href='/agreements?view='+a.id }, 100) }}
-                        style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'rgba(242,154,19,0.90)', cursor:'pointer', fontFamily:'inherit' }}>
+                        style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>
                         📋 Open
                       </button>
                     </div>
@@ -462,7 +462,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
               )}
 
               {/* Delete */}
-              <button onClick={()=>deleteClient(selected.id)} style={{ width:'100%', padding:'10px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(231,76,60,0.08)', border:'1px solid rgba(231,76,60,0.20)', color:'rgba(239,154,154,0.70)', marginTop:'8px' }}>🗑 Delete client</button>
+              <button onClick={()=>deleteClient(selected.id)} style={{ width:'100%', padding:'10px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(231,76,60,0.08)', border:'1px solid rgba(231,76,60,0.20)', color:'#9B2C2C', marginTop:'8px' }}>🗑 Delete client</button>
             </div>
           </div>
         </div>
@@ -471,10 +471,10 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
       {/* ADD CLIENT MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(7,42,34,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'560px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
-            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(7,42,34,0.97)', zIndex:1 }}>
-              <div style={{ fontSize:'15px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>New Client</div>
-              <button onClick={()=>setShowAdd(false)} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.45)', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
+          <div style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'560px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.23)' }}>
+            <div style={{ padding:'20px 26px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(11,57,47,0.07)', zIndex:1 }}>
+              <div style={{ fontSize:'15px', fontWeight:700, color:'#1F3A32' }}>New Client</div>
+              <button onClick={()=>setShowAdd(false)} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>✕</button>
             </div>
 
             <div style={{ padding:'22px 26px' }}>
@@ -485,34 +485,34 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                   {(['individual','corporate','agency','government'] as ClientType[]).map(t => (
                     <button key={t} onClick={()=>setClientType(t)} style={{ padding:'9px 6px', borderRadius:'9px', fontSize:'10px', fontWeight:600, cursor:'pointer', fontFamily:'inherit',
                       background: clientType===t ? TYPE_COLORS[t].bg : 'rgba(255,255,255,0.04)',
-                      border:`1px solid ${clientType===t ? TYPE_COLORS[t].border : 'rgba(255,255,255,0.09)'}`,
-                      color: clientType===t ? TYPE_COLORS[t].color : 'rgba(255,255,255,0.35)',
+                      border:`1px solid ${clientType===t ? TYPE_COLORS[t].border : 'rgba(11,57,47,0.14)'}`,
+                      color: clientType===t ? TYPE_COLORS[t].color:'#66766E',
                     }}>{TYPE_COLORS[t].label}</button>
                   ))}
                 </div>
               </div>
 
-              <div style={{ ...gl.label, marginBottom:'12px', paddingBottom:'8px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>Basic Info</div>
+              <div style={{ ...gl.label, marginBottom:'12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Basic Info</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                 {fld('Full name *', inp('name','text','e.g. Sarah Mutai'), true)}
-                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
+                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
                 {fld('Phone number *', inp('phone','tel','+254...'), true)}
                 {fld('Secondary phone', inp('secondary_phone','tel','+254...'))}
                 {fld('Email (optional)', inp('email','email','client@email.com'))}
                 {fld('County', (
-                  <select value={county} onChange={e=>{setCounty(e.target.value);setForm(f=>({...f,city:''}));setCustomTown('');setShowCustomTown(false)}} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:county?'rgba(255,255,255,0.80)':'rgba(255,255,255,0.35)', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                  <select value={county} onChange={e=>{setCounty(e.target.value);setForm(f=>({...f,city:''}));setCustomTown('');setShowCustomTown(false)}} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:county?'rgba(255,255,255,0.80)':'rgba(255,255,255,0.35)', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                     <option value=''>Select county...</option>
                     {KENYA_COUNTIES.map(c=><option key={c} value={c}>{c}</option>)}
                   </select>
                 ))}
                 {county && fld('Town / Area', (
                   <>
-                    <select value={showCustomTown?'__other__':form.city} onChange={e=>{if(e.target.value==='__other__'){setShowCustomTown(true);setForm(f=>({...f,city:''}))}else{setShowCustomTown(false);setForm(f=>({...f,city:e.target.value}))}}} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', cursor:'pointer', marginBottom:'6px' }}>
+                    <select value={showCustomTown?'__other__':form.city} onChange={e=>{if(e.target.value==='__other__'){setShowCustomTown(true);setForm(f=>({...f,city:''}))}else{setShowCustomTown(false);setForm(f=>({...f,city:e.target.value}))}}} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer', marginBottom:'6px' }}>
                       <option value=''>Select town...</option>
                       {(KENYA_TOWNS[county]||[]).map(t=><option key={t} value={t}>{t}</option>)}
                       <option value='__other__'>Other (type below)</option>
                     </select>
-                    {showCustomTown && <input type='text' value={customTown} onChange={e=>setCustomTown(e.target.value)} placeholder='Enter town name...' style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(242,154,19,0.30)', color:'rgba(255,255,255,0.88)', outline:'none', fontFamily:'inherit' }} />}
+                    {showCustomTown && <input type='text' value={customTown} onChange={e=>setCustomTown(e.target.value)} placeholder='Enter town name...' style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(242,154,19,0.30)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />}
                   </>
                 ))}
               </div>
@@ -520,15 +520,15 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
 
               {/* Individual fields */}
               {fields.showIdFields && <>
-                <div style={{ ...gl.label, margin:'14px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>ID Document</div>
+                <div style={{ ...gl.label, margin:'14px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>ID Document</div>
                 <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
-                  {fld('ID type', <select value={form.id_type} onChange={e=>setForm(f=>({...f,id_type:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option>National ID</option><option>Passport</option><option>Driving Licence</option></select>)}
+                  {fld('ID type', <select value={form.id_type} onChange={e=>setForm(f=>({...f,id_type:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option>National ID</option><option>Passport</option><option>Driving Licence</option></select>)}
                   {fld('ID number', inp('id_number','text','e.g. 12345678'))}
                 </div>
 
                 {/* Photo capture - 5 slots */}
                 <div style={{ marginBottom:'14px' }}>
-                  <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(255,255,255,0.38)', letterSpacing:'0.5px', marginBottom:'10px', textTransform:'uppercase' }}>Documents & Photos — up to 5 slots (images or PDF)</div>
+                  <div style={{ fontSize:'10px', fontWeight:600, color:'#66766E', letterSpacing:'0.5px', marginBottom:'10px', textTransform:'uppercase' }}>Documents & Photos — up to 5 slots (images or PDF)</div>
                   <div style={{ display:'grid', gridTemplateColumns:'repeat(5,1fr)', gap:'8px' }}>
                     {photos.map((photo,idx)=>(
                       <div key={idx} style={{ aspectRatio:'1', borderRadius:'8px', border:`1.5px dashed ${photo?'rgba(129,199,132,0.50)':'rgba(255,255,255,0.14)'}`, background:photo?'transparent':'rgba(255,255,255,0.03)', overflow:'hidden', position:'relative', cursor:'pointer' }}
@@ -540,28 +540,28 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                           style={{ display:'none' }} />
                         {photo
                           ? (photo.startsWith('data:application/pdf') || photo.startsWith('data:application/msword')
-                              ? <div style={{ width:'100%', height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'4px', background:'rgba(255,255,255,0.06)' }}>
+                              ? <div style={{ width:'100%', height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'4px', background:'rgba(11,57,47,0.07)' }}>
                                   <span style={{ fontSize:'24px' }}>📄</span>
-                                  <span style={{ fontSize:'8px', color:'rgba(255,255,255,0.50)', textAlign:'center' }}>PDF/Doc</span>
+                                  <span style={{ fontSize:'8px', color:'#4A5D55', textAlign:'center' }}>PDF/Doc</span>
                                 </div>
                               : <img src={photo} alt={`Photo ${idx+1}`} style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                             )
                           : <div style={{ width:'100%', height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'4px' }}>
                               <span style={{ fontSize:'18px' }}>{idx < 3 ? '📷' : '📎'}</span>
-                              <span style={{ fontSize:'9px', color:'rgba(255,255,255,0.25)' }}>{idx===0?'ID front':idx===1?'ID back':idx===2?'Licence':idx===3?'Contract':'Doc '+(idx+1)}</span>
+                              <span style={{ fontSize:'9px', color:'#66766E' }}>{idx===0?'ID front':idx===1?'ID back':idx===2?'Licence':idx===3?'Contract':'Doc '+(idx+1)}</span>
                             </div>}
                         {photo && <button onClick={e=>{e.stopPropagation();const arr=[...photos];arr[idx]='';setPhotos(arr);if(idx===0)setIdPhoto('')}}
-                          style={{ position:'absolute', top:'2px', right:'2px', width:'16px', height:'16px', borderRadius:'50%', background:'rgba(231,76,60,0.80)', border:'none', color:'white', fontSize:'9px', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:700 }}>✕</button>}
+                          style={{ position:'absolute', top:'2px', right:'2px', width:'16px', height:'16px', borderRadius:'50%', background:'rgba(231,76,60,0.80)', border:'none', color:'#1F3A32', fontSize:'9px', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:700 }}>✕</button>}
                       </div>
                     ))}
                   </div>
-                  <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.25)', marginTop:'6px' }}>Tap any slot to upload image or PDF. Accepts: JPG, PNG, PDF. First slot is the primary ID photo.</div>
+                  <div style={{ fontSize:'10px', color:'#66766E', marginTop:'6px' }}>Tap any slot to upload image or PDF. Accepts: JPG, PNG, PDF. First slot is the primary ID photo.</div>
                 </div>
               </>}
 
               {/* Corporate/Agency/Government fields */}
               {fields.showKRA && <>
-                <div style={{ ...gl.label, margin:'14px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>Organisation Details</div>
+                <div style={{ ...gl.label, margin:'14px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Organisation Details</div>
                 <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                   {fld('KRA PIN', inp('kra_pin','text','e.g. P051234567A'))}
                   {fields.showContact && fld('Contact person', inp('contact_person','text','e.g. John Kamau'))}
@@ -572,13 +572,13 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
               </>}
 
               <div style={{ marginBottom:'13px', marginTop:'8px' }}>
-                <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(255,255,255,0.38)', letterSpacing:'0.5px', marginBottom:'5px', textTransform:'uppercase' }}>Notes</div>
-                <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Any notes about this client..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', height:'60px', resize:'none' }} />
+                <div style={{ fontSize:'10px', fontWeight:600, color:'#66766E', letterSpacing:'0.5px', marginBottom:'5px', textTransform:'uppercase' }}>Notes</div>
+                <textarea value={form.notes} onChange={e=>setForm(f=>({...f,notes:e.target.value}))} placeholder="Any notes about this client..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'60px', resize:'none' }} />
               </div>
 
               <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
-                <button onClick={()=>setShowAdd(false)} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-                <button onClick={saveClient} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'rgba(242,154,19,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Client'}</button>
+                <button onClick={()=>setShowAdd(false)} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                <button onClick={saveClient} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'#8A5200', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Client'}</button>
               </div>
             </div>
           </div>

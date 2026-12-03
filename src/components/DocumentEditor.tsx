@@ -143,16 +143,16 @@ export default function DocumentEditor({ fileUrl, fileName = 'document', onSave,
     document.body.appendChild(a); a.click(); document.body.removeChild(a)
   }
 
-  const btn: React.CSSProperties = { padding:'9px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', border:'1px solid rgba(255,255,255,0.14)', background:'rgba(255,255,255,0.06)', color:'rgba(255,255,255,0.70)' }
-  const btnGold: React.CSSProperties = { ...btn, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'rgba(255,215,0,0.95)', fontWeight:700 }
+  const btn: React.CSSProperties = { padding:'9px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', border:'1px solid rgba(11,57,47,0.14)', background:'rgba(11,57,47,0.07)', color:'#4A5D55' }
+  const btnGold: React.CSSProperties = { ...btn, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'#8A5200', fontWeight:700 }
 
   return (
     <div style={{ position:'fixed', inset:0, zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.78)', backdropFilter:'blur(10px)', padding:'20px' }}>
-      <div style={{ background:'rgba(10,20,32,0.98)', border:'1px solid rgba(255,255,255,0.10)', borderRadius:'18px', width:'min(720px, 100%)', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.6)' }}>
+      <div style={{ background:'rgba(10,20,32,0.98)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'min(720px, 100%)', maxHeight:'92vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.21)' }}>
 
-        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'18px 22px', borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
-          <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>{pdf ? '📄 Document' : '🖼️ Edit Image'}</div>
-          <button onClick={onClose} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.45)', cursor:'pointer' }}>✕</button>
+        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'18px 22px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
+          <div style={{ fontSize:'14px', fontWeight:700, color:'#1F3A32' }}>{pdf ? '📄 Document' : '🖼️ Edit Image'}</div>
+          <button onClick={onClose} style={{ width:'28px', height:'28px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer' }}>✕</button>
         </div>
 
         <div style={{ padding:'20px 22px' }}>
@@ -177,11 +177,11 @@ export default function DocumentEditor({ fileUrl, fileName = 'document', onSave,
 
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px', marginTop:'16px' }}>
                 <div>
-                  <div style={{ fontSize:'10px', fontWeight:600, letterSpacing:'0.5px', textTransform:'uppercase', color:'rgba(255,255,255,0.40)', marginBottom:'6px' }}>Brightness {brightness}%</div>
+                  <div style={{ fontSize:'10px', fontWeight:600, letterSpacing:'0.5px', textTransform:'uppercase', color:'#66766E', marginBottom:'6px' }}>Brightness {brightness}%</div>
                   <input type="range" min={50} max={150} value={brightness} onChange={e => setBrightness(Number(e.target.value))} style={{ width:'100%' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize:'10px', fontWeight:600, letterSpacing:'0.5px', textTransform:'uppercase', color:'rgba(255,255,255,0.40)', marginBottom:'6px' }}>Contrast {contrast}%</div>
+                  <div style={{ fontSize:'10px', fontWeight:600, letterSpacing:'0.5px', textTransform:'uppercase', color:'#66766E', marginBottom:'6px' }}>Contrast {contrast}%</div>
                   <input type="range" min={50} max={150} value={contrast} onChange={e => setContrast(Number(e.target.value))} style={{ width:'100%' }} />
                 </div>
               </div>
@@ -189,10 +189,10 @@ export default function DocumentEditor({ fileUrl, fileName = 'document', onSave,
           )}
 
           {error && (
-            <div style={{ fontSize:'12px', color:'rgba(239,154,154,0.90)', marginTop:'14px', padding:'10px 13px', background:'rgba(231,76,60,0.10)', borderRadius:'8px', lineHeight:1.5 }}>
+            <div style={{ fontSize:'12px', color:'#9B2C2C', marginTop:'14px', padding:'10px 13px', background:'rgba(231,76,60,0.10)', borderRadius:'8px', lineHeight:1.5 }}>
               {error}
               <div style={{ marginTop:'8px' }}>
-                <button onClick={handleSaveOriginal} style={{ padding:'6px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.08)', border:'1px solid rgba(255,255,255,0.16)', color:'rgba(255,255,255,0.80)' }}>Save original (no edits)</button>
+                <button onClick={handleSaveOriginal} style={{ padding:'6px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32' }}>Save original (no edits)</button>
               </div>
             </div>
           )}

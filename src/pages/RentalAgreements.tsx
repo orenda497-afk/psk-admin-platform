@@ -31,15 +31,15 @@ interface Agreement {
 }
 
 const gl = {
-  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
-  label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
+  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
 const STATUS_CFG = {
-  draft:     { label:'Draft',     color:'rgba(255,255,255,0.45)', bg:'rgba(255,255,255,0.05)', border:'rgba(255,255,255,0.12)' },
-  sent:      { label:'Sent',      color:'rgba(100,181,246,0.95)', bg:'rgba(100,181,246,0.08)', border:'rgba(100,181,246,0.25)' },
-  signed:    { label:'Signed',    color:'rgba(129,199,132,0.95)', bg:'rgba(129,199,132,0.09)', border:'rgba(129,199,132,0.25)' },
-  expired:   { label:'Expired',   color:'rgba(239,154,154,0.80)', bg:'rgba(231,76,60,0.07)',   border:'rgba(231,76,60,0.18)'   },
+  draft:     { label:'Draft',     color:'#66766E', bg:'rgba(255,255,255,0.05)', border:'rgba(11,57,47,0.14)' },
+  sent:      { label:'Sent',      color:'#1E4E79', bg:'rgba(100,181,246,0.08)', border:'rgba(100,181,246,0.25)' },
+  signed:    { label:'Signed',    color:'#166534', bg:'rgba(129,199,132,0.09)', border:'rgba(129,199,132,0.25)' },
+  expired:   { label:'Expired',   color:'#9B2C2C', bg:'rgba(231,76,60,0.07)',   border:'rgba(231,76,60,0.18)'   },
   cancelled: { label:'Cancelled', color:'rgba(150,150,150,0.70)', bg:'rgba(150,150,150,0.06)', border:'rgba(150,150,150,0.15)' },
 }
 
@@ -60,7 +60,7 @@ const TERMS = [
 /* ── Print/PDF document primitives — fixed A4 at 96dpi (794 × 1123 px) ── */
 const PAGE: any = {
   width:'794px', height:'1123px', background:'#fff', position:'relative',
-  overflow:'hidden', marginBottom:'26px', boxShadow:'0 6px 28px rgba(0,0,0,0.35)',
+  overflow:'hidden', marginBottom:'26px', boxShadow:'0 6px 28px rgba(11,57,47,0.12)',
   printColorAdjust:'exact', WebkitPrintColorAdjust:'exact',
 }
 const SEC: any = {
@@ -349,8 +349,8 @@ export default function RentalAgreements() {
 
   const fld = (label: string, children: React.ReactNode, required=false) => (
     <div style={{ marginBottom:'13px' }}>
-      <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(255,255,255,0.38)', letterSpacing:'0.5px', marginBottom:'5px', textTransform:'uppercase' }}>
-        {label}{required && <span style={{ color:'rgba(239,154,154,0.80)', marginLeft:'3px' }}>*</span>}
+      <div style={{ fontSize:'10px', fontWeight:600, color:'#66766E', letterSpacing:'0.5px', marginBottom:'5px', textTransform:'uppercase' }}>
+        {label}{required && <span style={{ color:'#9B2C2C', marginLeft:'3px' }}>*</span>}
       </div>
       {children}
     </div>
@@ -359,7 +359,7 @@ export default function RentalAgreements() {
   const inp = (key: string, type='text', placeholder='') => (
     <input type={type} placeholder={placeholder} value={(form as any)[key]}
       onChange={e => setForm(f => ({...f, [key]: type==='number' ? Number(e.target.value) : e.target.value}))}
-      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit' }} />
+      style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit' }} />
   )
 
   const BRANCH = form.branch === 'eldoret'
@@ -372,15 +372,15 @@ export default function RentalAgreements() {
         onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
         onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'#8A5200', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       {/* Toolbar */}
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'18px', flexWrap:'wrap', gap:'10px' }}>
-        <div style={{ fontSize:'17px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>
-          Rental Agreements <span style={{ fontSize:'12px', fontWeight:400, color:'rgba(255,255,255,0.35)', marginLeft:'8px' }}>{agreements.length} total</span>
+        <div style={{ fontSize:'17px', fontWeight:700, color:'#1F3A32' }}>
+          Rental Agreements <span style={{ fontSize:'12px', fontWeight:400, color:'#66766E', marginLeft:'8px' }}>{agreements.length} total</span>
         </div>
-        <button onClick={() => setShowAdd(true)} style={{ padding:'7px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>
+        <button onClick={() => setShowAdd(true)} style={{ padding:'7px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>
           + New agreement
         </button>
       </div>
@@ -388,18 +388,18 @@ export default function RentalAgreements() {
       {/* Table */}
       <div style={{ ...gl.panel, padding:'18px' }}>
         {loading ? (
-          <div style={{ textAlign:'center', padding:'40px', color:'rgba(255,255,255,0.30)', fontSize:'12px' }}>Loading agreements...</div>
+          <div style={{ textAlign:'center', padding:'40px', color:'#66766E', fontSize:'12px' }}>Loading agreements...</div>
         ) : agreements.length === 0 ? (
           <div style={{ textAlign:'center', padding:'60px 20px' }}>
             <div style={{ fontSize:'36px', marginBottom:'14px' }}>📋</div>
-            <div style={{ fontSize:'15px', fontWeight:600, color:'rgba(255,255,255,0.50)', marginBottom:'8px' }}>No rental agreements yet</div>
-            <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.28)', marginBottom:'20px' }}>Create a rental agreement for a booking. Client signs digitally — no paper needed.</div>
-            <button onClick={() => setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Create first agreement</button>
+            <div style={{ fontSize:'15px', fontWeight:600, color:'#4A5D55', marginBottom:'8px' }}>No rental agreements yet</div>
+            <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'20px' }}>Create a rental agreement for a booking. Client signs digitally — no paper needed.</div>
+            <button onClick={() => setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>+ Create first agreement</button>
           </div>
         ) : (
           <table style={{ width:'100%', borderCollapse:'collapse' }}>
             <thead>
-              <tr style={{ borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
+              <tr style={{ borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
                 {['Agreement ref','Client','Vehicle','Pickup','Return','Trip','Status','Signed','Action'].map(h => (
                   <th key={h} style={{ ...gl.label, padding:'0 12px 10px', textAlign:'left' }}>{h}</th>
                 ))}
@@ -409,21 +409,21 @@ export default function RentalAgreements() {
               {agreements.map(a => {
                 const sc = STATUS_CFG[a.status] || STATUS_CFG.draft
                 return (
-                  <tr key={a.id} style={{ borderBottom:'1px solid rgba(255,255,255,0.05)', cursor:'pointer' }}
+                  <tr key={a.id} style={{ borderBottom:'1px solid rgba(11,57,47,0.14)', cursor:'pointer' }}
                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.03)'}
                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background='transparent'}>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', fontWeight:700, color:'rgba(255,215,0,0.80)' }}>{a.agreement_ref}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', fontWeight:700, color:'#8A5200' }}>{a.agreement_ref}</div></td>
                     <td style={{ padding:'12px' }}>
-                      <div style={{ fontSize:'12px', fontWeight:600, color:'rgba(255,255,255,0.85)' }}>{a.client_name}</div>
-                      <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)', marginTop:'1px' }}>{a.client_phone}</div>
+                      <div style={{ fontSize:'12px', fontWeight:600, color:'#1F3A32' }}>{a.client_name}</div>
+                      <div style={{ fontSize:'10px', color:'#66766E', marginTop:'1px' }}>{a.client_phone}</div>
                     </td>
                     <td style={{ padding:'12px' }}>
-                      <div style={{ fontSize:'12px', fontWeight:600, color:'rgba(255,255,255,0.82)' }}>{a.vehicle_reg}</div>
-                      <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)', marginTop:'1px' }}>{a.vehicle_make} {a.vehicle_model}</div>
+                      <div style={{ fontSize:'12px', fontWeight:600, color:'#1F3A32' }}>{a.vehicle_reg}</div>
+                      <div style={{ fontSize:'10px', color:'#66766E', marginTop:'1px' }}>{a.vehicle_make} {a.vehicle_model}</div>
                     </td>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.55)' }}>{a.pickup_date ? new Date(a.pickup_date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '—'}</div></td>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.55)' }}>{a.return_date ? new Date(a.return_date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '—'}</div></td>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.50)' }}>{a.trip_type}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'#4A5D55' }}>{a.pickup_date ? new Date(a.pickup_date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '—'}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'#4A5D55' }}>{a.return_date ? new Date(a.return_date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '—'}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'#4A5D55' }}>{a.trip_type}</div></td>
                     <td style={{ padding:'12px' }}><span style={{ fontSize:'10px', fontWeight:600, padding:'3px 9px', borderRadius:'20px', color:sc.color, background:sc.bg, border:`1px solid ${sc.border}` }}>{sc.label}</span></td>
                     <td style={{ padding:'12px' }}>
                       <div style={{ display:'flex', gap:'6px' }}>
@@ -432,8 +432,8 @@ export default function RentalAgreements() {
                     </td>
                     <td style={{ padding:'12px' }}>
                       <div style={{ display:'flex', gap:'6px' }}>
-                        <button onClick={() => setSelected(a)} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.65)', cursor:'pointer', fontFamily:'inherit' }}>View</button>
-                        <button onClick={() => setPreview(a)} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.25)', color:'rgba(255,215,0,0.80)', cursor:'pointer', fontFamily:'inherit' }}>Preview</button>
+                        <button onClick={() => setSelected(a)} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>View</button>
+                        <button onClick={() => setPreview(a)} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.25)', color:'#8A5200', cursor:'pointer', fontFamily:'inherit' }}>Preview</button>
                       </div>
                     </td>
                   </tr>
@@ -448,11 +448,11 @@ export default function RentalAgreements() {
       {selected && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', justifyContent:'flex-end' }}>
           <div onClick={() => setSelected(null)} style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.45)' }} />
-          <div style={{ position:'relative', width:'420px', height:'100vh', background:'rgba(7,42,34,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
-            <button onClick={() => setSelected(null)} style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', padding:'6px 12px', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', marginBottom:'20px' }}>✕ Close</button>
+          <div style={{ position:'relative', width:'420px', height:'100vh', background:'rgba(11,57,47,0.07)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(11,57,47,0.14)', overflowY:'auto', zIndex:1, padding:'24px' }}>
+            <button onClick={() => setSelected(null)} style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', padding:'6px 12px', color:'#4A5D55', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', marginBottom:'20px' }}>✕ Close</button>
             <span style={{ fontSize:'10px', fontWeight:600, padding:'3px 10px', borderRadius:'20px', color:STATUS_CFG[selected.status]?.color, background:STATUS_CFG[selected.status]?.bg, border:`1px solid ${STATUS_CFG[selected.status]?.border}` }}>{STATUS_CFG[selected.status]?.label}</span>
-            <div style={{ fontSize:'20px', fontWeight:800, color:'rgba(255,215,0,0.85)', margin:'12px 0 4px' }}>{selected.agreement_ref}</div>
-            <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.40)', marginBottom:'24px' }}>{selected.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu Branch'}</div>
+            <div style={{ fontSize:'20px', fontWeight:800, color:'#8A5200', margin:'12px 0 4px' }}>{selected.agreement_ref}</div>
+            <div style={{ fontSize:'13px', color:'#66766E', marginBottom:'24px' }}>{selected.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu Branch'}</div>
             <div style={{ ...gl.panel, padding:'16px', marginBottom:'16px' }}>
               {[
                 { label:'Client',          value: selected.client_name },
@@ -468,8 +468,8 @@ export default function RentalAgreements() {
                 { label:'Client signed',   value: selected.client_signed ? '✓ Yes' : '✗ Not yet' },
               ].map((r,i,arr) => (
                 <div key={i} style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderBottom:i<arr.length-1?'1px solid rgba(255,255,255,0.06)':'none' }}>
-                  <span style={{ fontSize:'11px', color:'rgba(255,255,255,0.35)' }}>{r.label}</span>
-                  <span style={{ fontSize:'12px', fontWeight:500, color:'rgba(255,255,255,0.75)' }}>{r.value}</span>
+                  <span style={{ fontSize:'11px', color:'#66766E' }}>{r.label}</span>
+                  <span style={{ fontSize:'12px', fontWeight:500, color:'#4A5D55' }}>{r.value}</span>
                 </div>
               ))}
             </div>
@@ -493,7 +493,7 @@ export default function RentalAgreements() {
           <div style={{ width:'794px', maxWidth:'100%' }}>
             <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:'16px', gap:'10px' }}>
               <button onClick={downloadPDF} disabled={pdfBusy}
-                style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.22),rgba(255,149,0,0.14))', border:'1.5px solid rgba(255,215,0,0.45)', color:'rgba(255,215,0,0.98)', cursor:pdfBusy?'wait':'pointer', fontFamily:'inherit', opacity:pdfBusy?0.7:1 }}>
+                style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.22),rgba(255,149,0,0.14))', border:'1.5px solid rgba(255,215,0,0.45)', color:'#8A5200', cursor:pdfBusy?'wait':'pointer', fontFamily:'inherit', opacity:pdfBusy?0.7:1 }}>
                 {pdfBusy ? '⏳ Generating...' : '⬇ Download PDF'}
               </button>
               <button onClick={async () => {
@@ -528,7 +528,7 @@ export default function RentalAgreements() {
                 win.print()
                 setTimeout(() => win.close(), 2000)
               }} disabled={pdfBusy}
-                style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.14)', color:'rgba(255,255,255,0.70)', cursor:'pointer', fontFamily:'inherit' }}>
+                style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>
                 🖨 Print
               </button>
               <button onClick={shareWhatsApp} disabled={pdfBusy}
@@ -536,10 +536,10 @@ export default function RentalAgreements() {
                 📱 WhatsApp
               </button>
               <button onClick={shareEmail} disabled={pdfBusy}
-                style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:700, background:'rgba(100,181,246,0.10)', border:'1.5px solid rgba(100,181,246,0.30)', color:'rgba(100,181,246,0.92)', cursor:pdfBusy?'wait':'pointer', fontFamily:'inherit', opacity:pdfBusy?0.7:1 }}>
+                style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:700, background:'rgba(100,181,246,0.10)', border:'1.5px solid rgba(100,181,246,0.30)', color:'#1E4E79', cursor:pdfBusy?'wait':'pointer', fontFamily:'inherit', opacity:pdfBusy?0.7:1 }}>
                 ✉️ Email
               </button>
-              <button onClick={() => setPreview(null)} style={{ padding:'8px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.60)', cursor:'pointer', fontFamily:'inherit' }}>✕ Close</button>
+              <button onClick={() => setPreview(null)} style={{ padding:'8px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>✕ Close</button>
             </div>
 
             {/* THE DOCUMENT — PSK Trip Contract, fixed 2 × A4 pages */}
@@ -655,7 +655,7 @@ export default function RentalAgreements() {
                     <div style={{ fontSize:'9.5px', fontWeight:700, color:'#444', textAlign:'center', marginTop:'10px' }}>See full Terms &amp; Conditions on page 2 of this contract.</div>
                   </div>
                   <div style={{ background:'#FF9500', padding:'7px 20px', textAlign:'center', printColorAdjust:'exact', WebkitPrintColorAdjust:'exact' }}>
-                    <div style={{ fontSize:'11px', color:'#fff', fontWeight:700 }}>Easy car rentals · Self drive/chauffeur driven · Airport transfers · Safaris and excursion</div>
+                    <div style={{ fontSize:'11px', color:'#1F3A32', fontWeight:700 }}>Easy car rentals · Self drive/chauffeur driven · Airport transfers · Safaris and excursion</div>
                   </div>
                 </div>
               </div>
@@ -674,7 +674,7 @@ export default function RentalAgreements() {
 
                   {TERMS.map((term, i) => (
                     <div key={i} style={{ display:'flex', gap:'10px', marginBottom:'9px', paddingBottom:'8px', borderBottom: i < TERMS.length - 1 ? '1px solid #ddd' : 'none' }}>
-                      <div style={{ fontSize:'12px', fontWeight:800, color:'#FF9500', minWidth:'19px', flexShrink:0, printColorAdjust:'exact', WebkitPrintColorAdjust:'exact' }}>{i + 1}.</div>
+                      <div style={{ fontSize:'12px', fontWeight:800, color:'#8A5200', minWidth:'19px', flexShrink:0, printColorAdjust:'exact', WebkitPrintColorAdjust:'exact' }}>{i + 1}.</div>
                       <div style={{ fontSize:'11.5px', color:'#111', lineHeight:'1.55', textAlign:'justify' }}>{term}</div>
                     </div>
                   ))}
@@ -704,7 +704,7 @@ export default function RentalAgreements() {
                     </div>
                   </div>
                   <div style={{ background:'#FF9500', padding:'7px 20px', textAlign:'center', printColorAdjust:'exact', WebkitPrintColorAdjust:'exact' }}>
-                    <div style={{ fontSize:'11px', color:'#fff', fontWeight:700 }}>
+                    <div style={{ fontSize:'11px', color:'#1F3A32', fontWeight:700 }}>
                       PSK Safaris &amp; Car Rentals | {preview.branch === 'eldoret' ? 'Tel: +254 751 855 180' : 'Tel: +254 741 186 538'} | PIN: P051664556P
                     </div>
                   </div>
@@ -718,37 +718,37 @@ export default function RentalAgreements() {
       {/* NEW AGREEMENT MODAL */}
       {showAdd && (
         <div style={{ position:'fixed', inset:0, zIndex:100, display:'flex', alignItems:'center', justifyContent:'center', background:'rgba(0,0,0,0.65)', backdropFilter:'blur(8px)' }}>
-          <div style={{ background:'rgba(7,42,34,0.97)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'18px', width:'600px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(0,0,0,0.65)' }}>
-            <div style={{ padding:'22px 28px', borderBottom:'1px solid rgba(255,255,255,0.08)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(7,42,34,0.97)', zIndex:1 }}>
-              <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>New Rental Agreement</div>
-              <button onClick={() => { setShowAdd(false); resetForm() }} style={{ width:'30px', height:'30px', borderRadius:'8px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.45)', cursor:'pointer', fontFamily:'inherit', fontSize:'16px' }}>✕</button>
+          <div style={{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', width:'600px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 24px 80px rgba(11,57,47,0.23)' }}>
+            <div style={{ padding:'22px 28px', borderBottom:'1px solid rgba(11,57,47,0.14)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'rgba(11,57,47,0.07)', zIndex:1 }}>
+              <div style={{ fontSize:'16px', fontWeight:700, color:'#1F3A32' }}>New Rental Agreement</div>
+              <button onClick={() => { setShowAdd(false); resetForm() }} style={{ width:'30px', height:'30px', borderRadius:'8px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#66766E', cursor:'pointer', fontFamily:'inherit', fontSize:'16px' }}>✕</button>
             </div>
             <div style={{ padding:'24px 28px' }}>
 
               {/* Link to existing booking */}
               {fld('Select booking *',
-                <select value={form.booking_id} onChange={e => onBookingSelect(e.target.value)} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
+                <select value={form.booking_id} onChange={e => onBookingSelect(e.target.value)} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>
                   <option value="">Select a booking...</option>
                   {bookings.map(b => <option key={b.id} value={b.id}>{b.booking_ref} — {clients.find(c=>c.id===b.client_id)?.name || 'Unknown client'}</option>)}
                 </select>
               )}
 
-              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>Branch & Client</div>
+              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Branch & Client</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
-                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
+                {fld('Branch', <select value={form.branch} onChange={e=>setForm(f=>({...f,branch:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}><option value="eldoret">Eldoret HQ</option><option value="kisumu">Kisumu Branch</option></select>)}
                 {fld('Client full name *', inp('client_name','text','e.g. Sarah Mutai'), true)}
                 {fld('Client ID/DL/Passport no.', inp('client_id_number','text','e.g. 12345678'))}
                 {fld('Client phone', inp('client_phone','tel','e.g. +254 712 345 678'))}
               </div>
 
-              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>Vehicle</div>
+              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Vehicle</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:'12px' }}>
                 {fld('Registration *', inp('vehicle_reg','text','e.g. KCA 123B'), true)}
                 {fld('Make', inp('vehicle_make','text','e.g. Toyota'))}
                 {fld('Model', inp('vehicle_model','text','e.g. Prado'))}
               </div>
 
-              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>Rental Period</div>
+              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Rental Period</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
                 {fld('Pickup date *', inp('pickup_date','date'), true)}
                 {fld('Return date *', inp('return_date','date'), true)}
@@ -756,20 +756,20 @@ export default function RentalAgreements() {
                 {fld('Dropoff location', inp('dropoff_location','text','e.g. Kisumu, Nairobi'))}
               </div>
 
-              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>Financial</div>
+              <div style={{ ...gl.label, margin:'16px 0 12px', paddingBottom:'8px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>Financial</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:'12px' }}>
-                {fld('Trip type', <select value={form.trip_type} onChange={e=>setForm(f=>({...f,trip_type:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>{['Chauffeured','Safari','Self-drive','Airport transfer'].map(t=><option key={t}>{t}</option>)}</select>)}
+                {fld('Trip type', <select value={form.trip_type} onChange={e=>setForm(f=>({...f,trip_type:e.target.value}))} style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', cursor:'pointer' }}>{['Chauffeured','Safari','Self-drive','Airport transfer'].map(t=><option key={t}>{t}</option>)}</select>)}
                 {fld('Total amount (KES)', inp('total_amount','number','0'))}
                 {fld('Deposit (KES)', inp('deposit_amount','number','5000'))}
               </div>
 
               {fld('Special conditions (optional)',
-                <textarea value={form.special_conditions} onChange={e=>setForm(f=>({...f,special_conditions:e.target.value}))} placeholder="Any special terms for this agreement..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', height:'72px', resize:'none' }} />
+                <textarea value={form.special_conditions} onChange={e=>setForm(f=>({...f,special_conditions:e.target.value}))} placeholder="Any special terms for this agreement..." style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#1F3A32', outline:'none', fontFamily:'inherit', height:'72px', resize:'none' }} />
               )}
 
               <div style={{ display:'flex', gap:'12px', marginTop:'24px' }}>
-                <button onClick={() => { setShowAdd(false); resetForm() }} style={{ flex:1, padding:'13px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-                <button onClick={saveAgreement} disabled={saving} style={{ flex:2, padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'rgba(255,215,0,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving ? 'Saving...' : 'Create Agreement'}</button>
+                <button onClick={() => { setShowAdd(false); resetForm() }} style={{ flex:1, padding:'13px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
+                <button onClick={saveAgreement} disabled={saving} style={{ flex:2, padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'#8A5200', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving ? 'Saving...' : 'Create Agreement'}</button>
               </div>
             </div>
           </div>

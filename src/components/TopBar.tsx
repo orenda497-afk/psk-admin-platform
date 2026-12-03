@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { format } from 'date-fns'
+import { MapPin, CalendarDays, Bell } from 'lucide-react'
 
 interface TopBarProps {
   currentBranch?: 'eldoret' | 'kisumu'
@@ -56,57 +57,28 @@ export default function TopBar({ currentBranch = 'eldoret' }: TopBarProps) {
     navigate('/bookings', { state: { openAdd: true } })
   }
 
+  const pill: React.CSSProperties = { background: 'linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.72))', border: '1px solid rgba(255,255,255,0.95)', boxShadow: '0 1px 0 #fff inset, 0 6px 16px rgba(11,57,47,0.12)', borderRadius: 16, display: 'flex', alignItems: 'center', gap: 8, height: 46, padding: '0 18px', fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 700, color: '#0B392F' }
   return (
     <header style={{
-      minHeight: '68px', padding: '0 28px',
-      background: '#072A22',
-      borderBottom: '1px solid rgba(255,255,255,0.10)',
+      minHeight: '80px', padding: '0 32px',
+      background: 'transparent',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       flexShrink: 0,
     }}>
-      {/* Left */}
       <div>
-        <div style={{ fontSize:'17px', fontWeight:700, color:'#F1F5F9', letterSpacing:'-0.3px' }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 800, color: '#0B392F', letterSpacing: '-0.6px' }}>
           {pageInfo.title}
         </div>
-        <div style={{ fontSize:'11px', color:'#64748B', marginTop:'3px' }}>
+        <div style={{ fontSize: '15px', color: '#4A5D55', marginTop: '1px' }}>
           {pageInfo.subtitle}
         </div>
       </div>
-
-      {/* Right */}
-      <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-        {/* Branch pill */}
-        <div style={{ display:'flex', alignItems:'center', gap:'7px', fontSize:'11.5px', color:'#CBD5E1', fontWeight:600, background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.22)', borderRadius:'8px', padding:'7px 14px' }}>
-          <div style={{ width:'6px', height:'6px', borderRadius:'50%', background:'#F29A13', boxShadow:'0 0 7px rgba(242,154,19,0.65)', flexShrink:0 }} />
-          {branchLabel}
-        </div>
-
-        {/* Date chip */}
-        <div style={{ fontSize:'11px', color:'#94A3B8', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.10)', borderRadius:'7px', padding:'7px 14px' }}>
-          {format(new Date(), 'd MMM')}
-        </div>
-
-        {/* Bell */}
-        <div style={{ position:'relative', width:'38px', height:'38px', borderRadius:'10px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer' }}>
-          <span style={{ fontSize:'16px' }}>🔔</span>
-        </div>
-
-        {/* + New booking — navigates to bookings and opens modal */}
-        <button
-          onClick={handleNewBooking}
-          style={{
-            height:'38px', padding:'0 20px',
-            background:'linear-gradient(135deg, rgba(242,154,19,0.18), rgba(242,154,19,0.10))',
-            border:'1.5px solid rgba(242,154,19,0.38)',
-            borderRadius:'10px',
-            color:'rgba(242,154,19,0.98)',
-            fontSize:'12px', fontWeight:700,
-            cursor:'pointer', fontFamily:'inherit',
-            whiteSpace:'nowrap',
-          }}
-        >
-          + New booking
+      <div style={{ display:'flex', alignItems:'center', gap:'14px' }}>
+        <div style={pill}><MapPin size={18} color="#D98A0B" />{branchLabel}</div>
+        <div style={pill}><CalendarDays size={18} color="#0B392F" />{format(new Date(), 'd MMM')}</div>
+        <div aria-label="Notifications" style={{ ...pill, width: 46, padding: 0, justifyContent: 'center', cursor: 'default' }}><Bell size={20} color="#0B392F" /></div>
+        <button onClick={handleNewBooking} className="gold-btn" style={{ height: 48, padding: '0 24px', borderRadius: 16, fontSize: 16, fontWeight: 800, cursor: 'pointer', fontFamily: 'var(--font-display)', whiteSpace: 'nowrap' }}>
+          + New Booking
         </button>
       </div>
     </header>

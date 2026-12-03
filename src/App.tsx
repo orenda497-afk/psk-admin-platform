@@ -122,8 +122,8 @@ function App() {
   const ComingSoon = ({ title }: { title: string }) => (
     <div style={{ padding: '40px', textAlign: 'center' }}>
       <div style={{ fontSize: '32px', marginBottom: '16px' }}>🚧</div>
-      <div style={{ fontSize: '16px', fontWeight: 700, color: 'rgba(255,255,255,0.60)', marginBottom: '8px' }}>{title}</div>
-      <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.28)' }}>This screen is being built. Check back soon.</div>
+      <div style={{ fontSize: '16px', fontWeight: 700, color:'#4A5D55', marginBottom: '8px' }}>{title}</div>
+      <div style={{ fontSize: '12px', color:'#66766E' }}>This screen is being built. Check back soon.</div>
     </div>
   )
 
@@ -131,8 +131,8 @@ function App() {
   const FinanceBlocked = () => (
     <div style={{ padding:'60px', textAlign:'center' }}>
       <div style={{ fontSize:'40px', marginBottom:'16px' }}>🔒</div>
-      <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.60)', marginBottom:'8px' }}>Finance Access Restricted</div>
-      <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.30)' }}>You do not have permission to access the Finance section. Contact Ken or Miriam.</div>
+      <div style={{ fontSize:'16px', fontWeight:700, color:'#4A5D55', marginBottom:'8px' }}>Finance Access Restricted</div>
+      <div style={{ fontSize:'12px', color:'#66766E' }}>You do not have permission to access the Finance section. Contact Ken or Miriam.</div>
     </div>
   )
 
@@ -240,15 +240,15 @@ function App() {
 
     return (
       <div style={{ minHeight:'70vh', display:'flex', alignItems:'center', justifyContent:'center' }}>
-        <div style={{ background:'rgba(7,42,34,0.92)', border:'1.5px solid rgba(242,154,19,0.25)', borderRadius:'18px', padding:'40px 36px', width:'340px', textAlign:'center', backdropFilter:'blur(20px)', boxShadow:'0 24px 60px rgba(0,0,0,0.60)' }}>
+        <div style={{ background:'rgba(11,57,47,0.07)', border:'1.5px solid rgba(242,154,19,0.25)', borderRadius:'18px', padding:'40px 36px', width:'340px', textAlign:'center', backdropFilter:'blur(20px)', boxShadow:'0 24px 60px rgba(11,57,47,0.21)' }}>
           <div style={{ fontSize:'40px', marginBottom:'12px' }}>{mode==='enter'?'\u{1F510}':'\u{1F511}'}</div>
-          <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.92)', marginBottom:'4px' }}>{titleMap[mode]}</div>
-          <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.40)', marginBottom:'6px' }}>{user?.name} \u2014 {user?.title}</div>
-          <div style={{ fontSize:'11px', color:'rgba(242,154,19,0.55)', marginBottom:'24px' }}>{subMap[mode]}</div>
+          <div style={{ fontSize:'16px', fontWeight:700, color:'#1F3A32', marginBottom:'4px' }}>{titleMap[mode]}</div>
+          <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'6px' }}>{user?.name} \u2014 {user?.title}</div>
+          <div style={{ fontSize:'11px', color:'#8A5200', marginBottom:'24px' }}>{subMap[mode]}</div>
 
           <div style={{ display:'flex', gap:'10px', justifyContent:'center', marginBottom:'20px' }}>
             {Array.from({length: pinLength}).map((_,i)=>(
-              <div key={i} style={{ width:'38px', height:'46px', borderRadius:'10px', background:'rgba(255,255,255,0.06)', border:`1.5px solid ${pin.length>i ? 'rgba(242,154,19,0.70)' : 'rgba(255,255,255,0.12)'}`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'22px', color:'rgba(242,154,19,0.90)', transition:'border 0.15s' }}>
+              <div key={i} style={{ width:'38px', height:'46px', borderRadius:'10px', background:'rgba(11,57,47,0.07)', border:`1.5px solid ${pin.length>i ? 'rgba(242,154,19,0.70)' : 'rgba(255,255,255,0.12)'}`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'22px', color:'#8A5200', transition:'border 0.15s' }}>
                 {pin.length > i ? '\u25CF' : ''}
               </div>
             ))}
@@ -257,26 +257,26 @@ function App() {
           <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'8px', marginBottom:'14px' }}>
             {['1','2','3','4','5','6','7','8','9','','0','\u232B'].map((k,i)=>(
               <button key={i} onClick={()=>handleKey(k)}
-                style={{ padding:'15px', borderRadius:'10px', fontSize:'20px', fontWeight:600, background:k?'rgba(255,255,255,0.08)':'transparent', border:k?'1px solid rgba(255,255,255,0.10)':'none', color:'rgba(255,255,255,0.88)', cursor:k?'pointer':'default', fontFamily:'inherit' }}
+                style={{ padding:'15px', borderRadius:'10px', fontSize:'20px', fontWeight:600, background:k?'rgba(255,255,255,0.08)':'transparent', border:k?'1px solid rgba(255,255,255,0.10)':'none', color:'#1F3A32', cursor:k?'pointer':'default', fontFamily:'inherit' }}
                 onMouseEnter={e=>k&&((e.target as HTMLElement).style.background='rgba(242,154,19,0.12)')}
                 onMouseLeave={e=>k&&((e.target as HTMLElement).style.background='rgba(255,255,255,0.08)')}>{k}</button>
             ))}
           </div>
 
-          {error && <div style={{ fontSize:'11px', color:'rgba(239,154,154,0.92)', marginBottom:'12px', padding:'8px', background:'rgba(231,76,60,0.10)', borderRadius:'8px' }}>{error}</div>}
-          {success && <div style={{ fontSize:'11px', color:'rgba(129,199,132,0.92)', marginBottom:'12px', padding:'8px', background:'rgba(45,95,63,0.15)', borderRadius:'8px' }}>{success}</div>}
+          {error && <div style={{ fontSize:'11px', color:'#9B2C2C', marginBottom:'12px', padding:'8px', background:'rgba(231,76,60,0.10)', borderRadius:'8px' }}>{error}</div>}
+          {success && <div style={{ fontSize:'11px', color:'#166534', marginBottom:'12px', padding:'8px', background:'rgba(45,95,63,0.15)', borderRadius:'8px' }}>{success}</div>}
 
           <button
             onClick={mode === 'enter' ? tryPin : saveNewPin}
             disabled={pin.length < pinLength || busy}
-            style={{ width:'100%', padding:'13px', borderRadius:'11px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.20),rgba(242,154,19,0.12))', border:'1.5px solid rgba(242,154,19,0.40)', color:'rgba(242,154,19,0.95)', cursor:(pin.length<pinLength||busy)?'not-allowed':'pointer', fontFamily:'inherit', opacity:(pin.length<pinLength||busy)?0.45:1, marginBottom:'10px' }}>
+            style={{ width:'100%', padding:'13px', borderRadius:'11px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.20),rgba(242,154,19,0.12))', border:'1.5px solid rgba(242,154,19,0.40)', color:'#8A5200', cursor:(pin.length<pinLength||busy)?'not-allowed':'pointer', fontFamily:'inherit', opacity:(pin.length<pinLength||busy)?0.45:1, marginBottom:'10px' }}>
             {busy ? 'Checking\u2026' : btnMap[mode]}
           </button>
 
-          <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.20)', marginTop:'8px' }}>
+          <div style={{ fontSize:'10px', color:'#66766E', marginTop:'8px' }}>
             {mode === 'enter' ? 'Every attempt is recorded in the audit log' : 'Stored securely \u2014 nobody can read it back'}
           </div>
-          <button onClick={()=>window.history.back()} style={{ marginTop:'16px', background:'none', border:'none', color:'rgba(255,255,255,0.30)', cursor:'pointer', fontSize:'13px', fontFamily:'inherit', textDecoration:'underline' }}>
+          <button onClick={()=>window.history.back()} style={{ marginTop:'16px', background:'none', border:'none', color:'#66766E', cursor:'pointer', fontSize:'13px', fontFamily:'inherit', textDecoration:'underline' }}>
             \u2190 Back to dashboard
           </button>
         </div>
@@ -295,7 +295,7 @@ function App() {
 
   if (checking) {
     return (
-      <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', background:'#0A1622', color:'rgba(242,154,19,0.55)', fontSize:'13px' }}>
+      <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', background:'#0A1622', color:'#8A5200', fontSize:'13px' }}>
         Loading PSK Admin\u2026
       </div>
     )
@@ -319,7 +319,7 @@ function App() {
         position: 'fixed', inset: 0, zIndex: 9999,
         display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center',
-        background: 'linear-gradient(135deg, #072A22 0%, #0B392F 55%, #14513F 100%)',
+        background: 'linear-gradient(135deg, #F1F4EE 0%, #F8F7F3 55%, #EEF3EA 100%)',
         transition: 'opacity 0.7s ease',
         opacity: splashFading ? 0 : 1,
         pointerEvents: splashFading ? 'none' : 'all',
@@ -331,14 +331,14 @@ function App() {
             width: '132px', height: '132px', borderRadius: '50%',
             border: '3px solid #F29A13',
             animation: 'splashBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards',
-            boxShadow: '0 12px 40px rgba(0,0,0,0.35)',
+            boxShadow: '0 12px 40px rgba(11,57,47,0.12)',
           }}
         />
         <div style={{
           marginTop: '32px',
           fontSize: '22px',
           fontWeight: 700,
-          color: 'rgba(242,154,19,0.90)',
+          color:'#8A5200',
           letterSpacing: '1px',
           animation: 'splashFadeUp 0.8s 0.3s ease both',
           fontFamily: 'Inter, sans-serif',

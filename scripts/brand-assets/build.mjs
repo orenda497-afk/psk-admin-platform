@@ -1,0 +1,55 @@
+// Generates the original banner and category-card illustrations (vector art rendered to JPEG) plus graded crops of the two supplied safari photographs.
+// Run: node scripts/brand-assets/build.mjs   (needs playwright-core, Chrome, Pillow). Output: public/branding/ui/*.jpg
+import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'
+const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../..'), out = path.join(root, 'public/branding/ui'); fs.mkdirSync(out, { recursive: true })
+let chromium; try { ({ chromium } = await import('playwright-core')) } catch { ({ chromium } = await import(path.join(root, 'website/node_modules/playwright-core/index.mjs'))) }
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+const grass = (x0, x1, y0, y1, n, cols) => Array.from({ length: n }, () => { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), h = 6 + rnd() * 26, l = (rnd() - .5) * 8; return `<path d="M${x.toFixed(1)} ${y.toFixed(1)} q${(l / 2).toFixed(1)} ${(-h / 2).toFixed(1)} ${l.toFixed(1)} ${-h.toFixed(1)}" stroke="${cols[Math.floor(rnd() * cols.length)]}" stroke-width="${(1 + rnd() * 1.6).toFixed(1)}" fill="none" opacity="${(.35 + rnd() * .5).toFixed(2)}" stroke-linecap="round"/>` }).join('')
+const elephant = (x, y, s, flip = 1) => `<g transform="translate(${x} ${y}) scale(${s * flip} ${s})" fill="#2B1A10"><ellipse cx="0" cy="-62" rx="78" ry="48"/><ellipse cx="68" cy="-82" rx="34" ry="30"/><path d="M92 -78 q34 6 30 52 q-2 22 -12 30 q-6 -20 -4 -38 q-4 -20 -22 -22z"/><path d="M52 -88 q-30 -10 -34 26 q10 30 36 22z" fill="#3A2416"/><rect x="-62" y="-30" width="26" height="62" rx="9"/><rect x="-26" y="-30" width="26" height="62" rx="9"/><rect x="20" y="-30" width="26" height="62" rx="9"/><rect x="52" y="-32" width="24" height="64" rx="9"/><path d="M-76 -70 q-18 10 -14 40" stroke="#2B1A10" stroke-width="5" fill="none"/><path d="M96 -60 q14 18 8 32" stroke="#F3E6C8" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-104" rx="70" ry="9" fill="#FBD38A" opacity=".55"/></g>`
+const acacia = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0 C-8 -80 -2 -140 -30 -210 C-4 -170 6 -130 10 -100 C16 -150 34 -190 70 -226 C40 -180 22 -140 14 -70 C18 -40 14 -20 12 0z" fill="#241608"/><g fill="#2E2A12"><ellipse cx="-70" cy="-236" rx="120" ry="30"/><ellipse cx="50" cy="-262" rx="150" ry="34"/><ellipse cx="150" cy="-232" rx="110" ry="26"/><ellipse cx="-10" cy="-218" rx="100" ry="22"/></g><g fill="none" stroke="#F7C46A" stroke-width="3" opacity=".7"><path d="M-170 -250 q100 -34 220 -40"/><path d="M-100 -296 q120 -24 280 6"/></g><g fill="#4B4A1E" opacity=".8"><ellipse cx="40" cy="-286" rx="110" ry="14"/><ellipse cx="-80" cy="-258" rx="70" ry="10"/></g></g>`
+const banner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 440" width="2880" height="440"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EBD4"/><stop offset=".45" stop-color="#FBD9A0"/><stop offset=".8" stop-color="#F6B24E"/><stop offset="1" stop-color="#E88A1C"/></linearGradient>
+<radialGradient id="sun" cx="1940" cy="262" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".12" stop-color="#FFE9A8"/><stop offset=".4" stop-color="#FDC463" stop-opacity=".65"/><stop offset="1" stop-color="#F6B24E" stop-opacity="0"/></radialGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2A545"/><stop offset=".5" stop-color="#B27A2E"/><stop offset="1" stop-color="#6B4A1E"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FBF3E2" stop-opacity=".85"/><stop offset=".38" stop-color="#FBF3E2" stop-opacity="0"/></linearGradient></defs>
+<rect width="2880" height="440" fill="url(#sky)"/><rect width="2880" height="440" fill="url(#sun)"/>
+<g fill="#fff" opacity=".35"><ellipse cx="500" cy="70" rx="300" ry="20"/><ellipse cx="1500" cy="52" rx="360" ry="16"/><ellipse cx="2500" cy="86" rx="320" ry="22"/></g>
+<circle cx="1940" cy="262" r="46" fill="#FFF8DC"/><circle cx="1940" cy="262" r="92" fill="#FFF3C4" opacity=".4"/>
+<path d="M0 300 C300 262 520 290 820 272 C1100 254 1320 292 1600 268 C1900 246 2200 292 2500 270 C2680 258 2800 270 2880 262 L2880 440 L0 440z" fill="#C79A6A" opacity=".55"/>
+<path d="M0 322 C260 296 560 320 860 304 C1180 288 1400 326 1700 306 C2000 288 2320 326 2620 304 C2740 296 2820 302 2880 298 L2880 440 L0 440z" fill="#A97C4A" opacity=".75"/>
+<path d="M0 346 C380 326 700 350 1060 336 C1400 324 1700 352 2060 336 C2400 322 2680 346 2880 334 L2880 440 L0 440z" fill="url(#gnd)"/>
+${[[380, 332, .22], [760, 336, .26], [1040, 338, .2], [2380, 334, .24], [2620, 336, .2]].map(([x, y, s]) => acacia(x, y, s)).join('')}
+${acacia(1650, 372, .92)}
+${elephant(1180, 388, .62)}${elephant(1318, 394, .78)}${elephant(1010, 378, .4, -1)}
+<path d="M0 392 C500 372 900 398 1500 384 C2000 372 2500 398 2880 380 L2880 440 L0 440z" fill="#7A5322" opacity=".9"/>
+${grass(0, 2880, 392, 440, 900, ['#F3C46B', '#D79A3A', '#8A6226', '#FBE3A6'])}
+<g fill="#2B1A10" opacity=".7"><path d="M2230 120 q8 -8 16 0 q8 -8 16 0 q-16 4 -16 10 q0 -6 -16 -10z"/><path d="M2290 90 q6 -6 12 0 q6 -6 12 0 q-12 3 -12 8 q0 -5 -12 -8z"/><path d="M2160 150 q6 -6 12 0 q6 -6 12 0 q-12 3 -12 8 q0 -5 -12 -8z"/></g>
+<rect width="2880" height="440" fill="url(#fade)"/></svg>`
+const card = {
+ clients: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 256"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E2B0"/><stop offset=".5" stop-color="#F2B456"/><stop offset="1" stop-color="#C98524"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14513F"/><stop offset="1" stop-color="#072A22"/></linearGradient></defs><rect width="1280" height="256" fill="url(#b)"/>${Array.from({ length: 22 }, () => `<circle cx="${(rnd() * 1280) | 0}" cy="${(rnd() * 256) | 0}" r="${(10 + rnd() * 40) | 0}" fill="#FFF6D8" opacity="${(.12 + rnd() * .22).toFixed(2)}"/>`).join('')}${[[300, 1, '#0B392F'], [520, 1.12, '#165546'], [760, 1.12, '#1F3A32'], [980, 1, '#0B392F']].map(([x, s, c]) => `<g transform="translate(${x} 256) scale(${s})"><circle cx="0" cy="-168" r="42" fill="#C98A5E"/><path d="M-96 0 C-96 -70 -60 -112 0 -112 C60 -112 96 -70 96 0z" fill="${c}"/><path d="M-18 -112 L0 -60 L18 -112z" fill="#F8F7F3"/><path d="M0 -60 l-10 14 l10 40 l10 -40z" fill="#F29A13"/></g>`).join('')}<path d="M0 232 C300 210 700 246 1280 214 L1280 256 L0 256z" fill="#072A22" opacity=".35"/></svg>`,
+ finance: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 256"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF3E2"/><stop offset="1" stop-color="#F0DDB0"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9770E"/><stop offset=".45" stop-color="#FBD372"/><stop offset="1" stop-color="#C98524"/></linearGradient></defs><rect width="1280" height="256" fill="url(#b)"/><g opacity=".5">${Array.from({ length: 14 }, () => `<circle cx="${(rnd() * 1280) | 0}" cy="${(rnd() * 200) | 0}" r="${(14 + rnd() * 36) | 0}" fill="#F7C46A" opacity=".25"/>`).join('')}</g>${[[760, 6], [900, 9], [1030, 5], [1150, 8], [640, 3]].map(([x, n]) => Array.from({ length: n }, (_, i) => { const y = 240 - i * 22; return `<ellipse cx="${x}" cy="${y + 8}" rx="62" ry="17" fill="#8A5200"/><rect x="${x - 62}" y="${y - 6}" width="124" height="14" fill="url(#c)"/><ellipse cx="${x}" cy="${y - 6}" rx="62" ry="17" fill="#FBD372"/><ellipse cx="${x}" cy="${y - 6}" rx="46" ry="11" fill="none" stroke="#C98524" stroke-width="3"/>` }).join('')).join('')}</svg>`,
+ website: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 256"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6C56E"/><stop offset=".6" stop-color="#C98524"/><stop offset="1" stop-color="#6B4A1E"/></linearGradient><radialGradient id="l" cx=".4" cy=".35"><stop offset="0" stop-color="#5A6B8A"/><stop offset=".25" stop-color="#1C2540"/><stop offset=".7" stop-color="#0A0F1E"/><stop offset="1" stop-color="#000"/></radialGradient></defs><rect width="1280" height="256" fill="url(#b)"/>${Array.from({ length: 26 }, () => `<circle cx="${(rnd() * 800) | 0}" cy="${(rnd() * 256) | 0}" r="${(8 + rnd() * 34) | 0}" fill="#FFF3C4" opacity="${(.12 + rnd() * .3).toFixed(2)}"/>`).join('')}<rect x="720" y="40" width="420" height="190" rx="26" fill="#161616"/><rect x="760" y="22" width="150" height="30" rx="10" fill="#222"/><circle cx="940" cy="136" r="104" fill="#0E0E0E"/><circle cx="940" cy="136" r="92" fill="url(#l)"/><circle cx="940" cy="136" r="58" fill="none" stroke="#2C3E73" stroke-width="5"/><circle cx="940" cy="136" r="30" fill="#0B1226" stroke="#5B7BD0" stroke-width="3"/><circle cx="912" cy="104" r="12" fill="#fff" opacity=".6"/><circle cx="974" cy="168" r="6" fill="#F29A13" opacity=".8"/><rect x="1060" y="62" width="48" height="14" rx="5" fill="#F29A13"/></svg>`,
+}
+const html = (svg, w, h) => `<body style="margin:0;background:#000">${svg.replace('<svg ', `<svg style="display:block;width:${w}px;height:${h}px" `)}</body>`
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true })
+async function render(name, svg, w, h) { const p = await browser.newPage({ viewport: { width: w, height: h } }); await p.setContent(html(svg, w, h)); await p.screenshot({ path: path.join(out, name + '.png'), type: 'png' }); await p.close() }
+await render('banner', banner, 2880, 440); for (const [k, v] of Object.entries(card)) await render(k, v, 1280, 256); await browser.close()
+// graded crops of the two supplied photographs, then everything to JPEG
+fs.writeFileSync(path.join(out, '_crop.py'), `
+from PIL import Image, ImageEnhance
+import os
+b=r'${path.join(root, 'public/branding')}'; o=r'${out}'
+def warm(im):
+    im=ImageEnhance.Color(im).enhance(1.25); im=ImageEnhance.Contrast(im).enhance(1.08)
+    r,g,bl=im.split(); r=r.point(lambda v:min(255,int(v*1.06))); bl=bl.point(lambda v:int(v*0.93)); return Image.merge('RGB',(r,g,bl))
+def crop(src,box,name,size=(1280,256),bright=1.0):
+    im=Image.open(os.path.join(b,src)).convert('RGB').crop(box).resize(size,Image.LANCZOS); im=warm(im); im=ImageEnhance.Brightness(im).enhance(bright); im.save(os.path.join(o,name+'.jpg'),quality=86)
+crop('registry-landrover-bg.jpg',(1100,380,2560,672),'operations',bright=1.3)
+crop('safari-car-background.jpg',(900,560,2400,860),'fleet',bright=1.15)
+crop('safari-car-background.jpg',(0,0,2400,480),'partners',bright=1.1)
+for n in ['banner','clients','finance','website']:
+    im=Image.open(os.path.join(o,n+'.png')).convert('RGB'); im.save(os.path.join(o,n+'.jpg'),quality=88); os.remove(os.path.join(o,n+'.png'))
+os.remove(os.path.join(o,'_crop.py'))
+`)
+execFileSync('python3', [path.join(out, '_crop.py')])
+console.log(fs.readdirSync(out))

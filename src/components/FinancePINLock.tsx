@@ -132,12 +132,12 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
         </div>
 
         {/* Title */}
-        <h2 className="text-lg font-bold text-white text-center">
+        <h2 className="text-lg font-bold text-[#1F3A32] text-center">
           Finance is protected
         </h2>
 
         {/* Subtitle */}
-        <p className="text-xs text-slate-400 text-center">
+        <p className="text-xs text-[#4A5D55] text-center">
           Enter your 4-digit PIN to continue
         </p>
 
@@ -175,9 +175,9 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
               disabled={!!lockedUntil}
               className="py-3 rounded-lg font-semibold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
               style={{
-                background: 'rgba(255,255,255,0.055)',
-                border: '1px solid rgba(255,255,255,0.09)',
-                color: 'rgba(255,255,255,0.82)',
+                background: 'rgba(11,57,47,0.07)',
+                border: '1px solid rgba(11,57,47,0.14)',
+                color:'#1F3A32',
               }}
             >
               {num}
@@ -193,9 +193,9 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
             disabled={!!lockedUntil}
             className="py-3 rounded-lg font-semibold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
             style={{
-              background: 'rgba(255,255,255,0.055)',
-              border: '1px solid rgba(255,255,255,0.09)',
-              color: 'rgba(255,255,255,0.82)',
+              background: 'rgba(11,57,47,0.07)',
+              border: '1px solid rgba(11,57,47,0.14)',
+              color:'#1F3A32',
             }}
           >
             0
@@ -205,9 +205,9 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
             disabled={!!lockedUntil}
             className="py-3 rounded-lg font-semibold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
             style={{
-              background: 'rgba(255,255,255,0.055)',
-              border: '1px solid rgba(255,255,255,0.09)',
-              color: 'rgba(255,255,255,0.82)',
+              background: 'rgba(11,57,47,0.07)',
+              border: '1px solid rgba(11,57,47,0.14)',
+              color:'#1F3A32',
             }}
           >
             ⌫
@@ -217,7 +217,7 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
         {/* Cancel Link */}
         <button
           onClick={onCancel}
-          className="text-xs text-slate-400 hover:text-slate-200 transition"
+          className="text-xs text-[#4A5D55] hover:text-[#1F3A32] transition"
         >
           Cancel
         </button>

@@ -4,11 +4,11 @@ import { supabase } from '../lib/supabase'
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts'
 
 const gl = {
-  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
-  label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
+  panel: { background:'linear-gradient(150deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07))', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'18px', backdropFilter:'blur(14px)', boxShadow:'0 1px 0 #fff inset, 0 10px 28px rgba(11,57,47,0.10), 0 2px 6px rgba(11,57,47,0.05)' } as React.CSSProperties,
+  label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'#66766E' },
 }
 
-const TIP = { contentStyle:{ background:'rgba(7,42,34,0.96)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', fontSize:'11px' }, labelStyle:{ color:'rgba(255,255,255,0.80)' }, itemStyle:{ color:'rgba(255,255,255,0.65)' } }
+const TIP = { contentStyle:{ background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)', borderRadius:'8px', fontSize:'11px' }, labelStyle:{ color:'#1F3A32' }, itemStyle:{ color:'#4A5D55' } }
 
 export default function Analytics() {
   const navigate = useNavigate()
@@ -79,10 +79,10 @@ export default function Analytics() {
 
   // Vehicle status breakdown
   const statusData = [
-    { name:'Available',  value:vehicles.filter(v=>v.status==='available').length,  color:'rgba(129,199,132,0.85)' },
-    { name:'Out on hire',value:onHire,                                               color:'rgba(100,181,246,0.85)' },
-    { name:'In service', value:vehicles.filter(v=>v.status==='service').length,     color:'rgba(255,183,77,0.85)' },
-    { name:'Grounded',   value:vehicles.filter(v=>v.status==='grounded').length,    color:'rgba(239,154,154,0.85)' },
+    { name:'Available',  value:vehicles.filter(v=>v.status==='available').length,  color:'#166534' },
+    { name:'Out on hire',value:onHire,                                               color:'#1E4E79' },
+    { name:'In service', value:vehicles.filter(v=>v.status==='service').length,     color:'#8A5200' },
+    { name:'Grounded',   value:vehicles.filter(v=>v.status==='grounded').length,    color:'#9B2C2C' },
   ].filter(s=>s.value>0)
 
   // Clients by type
@@ -102,7 +102,7 @@ export default function Analytics() {
 
   if (loading) return (
     <div style={{padding:'24px 28px'}}>
-      <div style={{textAlign:'center',padding:'80px',color:'rgba(255,255,255,0.30)',fontSize:'12px'}}>Loading analytics...</div>
+      <div style={{textAlign:'center',padding:'80px',color:'#66766E',fontSize:'12px'}}>Loading analytics...</div>
     </div>
   )
 
@@ -114,17 +114,17 @@ export default function Analytics() {
         onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
         onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'#8A5200', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       {noData ? (
         <div style={{...gl.panel,padding:'60px',textAlign:'center'}}>
           <div style={{fontSize:'40px',marginBottom:'16px'}}>📊</div>
-          <div style={{fontSize:'16px',fontWeight:700,color:'rgba(255,255,255,0.55)',marginBottom:'8px'}}>No data yet</div>
-          <div style={{fontSize:'12px',color:'rgba(255,255,255,0.28)',marginBottom:'24px'}}>Analytics populate automatically as you add vehicles, bookings, invoices and expenses. Start using the platform and check back here.</div>
+          <div style={{fontSize:'16px',fontWeight:700,color:'#4A5D55',marginBottom:'8px'}}>No data yet</div>
+          <div style={{fontSize:'12px',color:'#66766E',marginBottom:'24px'}}>Analytics populate automatically as you add vehicles, bookings, invoices and expenses. Start using the platform and check back here.</div>
           <div style={{display:'flex',gap:'10px',justifyContent:'center',flexWrap:'wrap'}}>
             {[{label:'Register vehicles',go:'/registry'},{label:'Add clients',go:'/clients/individual'},{label:'Create bookings',go:'/bookings'},{label:'Log expenses',go:'/finance'}].map((b,i)=>(
-              <button key={i} onClick={()=>navigate(b.go)} style={{padding:'9px 18px',borderRadius:'9px',fontSize:'11px',fontWeight:600,background:'rgba(242,154,19,0.08)',border:'1px solid rgba(242,154,19,0.22)',color:'rgba(242,154,19,0.80)',cursor:'pointer',fontFamily:'inherit'}}>{b.label}</button>
+              <button key={i} onClick={()=>navigate(b.go)} style={{padding:'9px 18px',borderRadius:'9px',fontSize:'11px',fontWeight:600,background:'rgba(242,154,19,0.08)',border:'1px solid rgba(242,154,19,0.22)',color:'#8A5200',cursor:'pointer',fontFamily:'inherit'}}>{b.label}</button>
             ))}
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function Analytics() {
               <div key={i} style={{...gl.panel,padding:'16px'}}>
                 <div style={{...gl.label,marginBottom:'8px'}}>{s.label}</div>
                 <div style={{fontSize:'20px',fontWeight:800,color:s.c,marginBottom:'3px'}}>{s.value}</div>
-                <div style={{fontSize:'10px',color:'rgba(255,255,255,0.32)'}}>{s.sub}</div>
+                <div style={{fontSize:'10px',color:'#66766E'}}>{s.sub}</div>
               </div>
             ))}
           </div>
@@ -150,9 +150,9 @@ export default function Analytics() {
           {/* Revenue vs Expenses — 6 months */}
           <div style={{display:'grid',gridTemplateColumns:'1.5fr 1fr',gap:'16px',marginBottom:'16px'}}>
             <div style={{...gl.panel,padding:'20px'}}>
-              <div style={{fontSize:'12px',fontWeight:700,color:'rgba(255,255,255,0.80)',marginBottom:'16px'}}>📈 Revenue vs Expenses — Last 6 months</div>
+              <div style={{fontSize:'12px',fontWeight:700,color:'#1F3A32',marginBottom:'16px'}}>📈 Revenue vs Expenses — Last 6 months</div>
               {revenueByMonth.every(m=>m.revenue===0&&m.expenses===0) ? (
-                <div style={{textAlign:'center',padding:'40px',color:'rgba(255,255,255,0.25)',fontSize:'12px'}}>No financial data yet. Create paid invoices and log expenses to see trends.</div>
+                <div style={{textAlign:'center',padding:'40px',color:'#66766E',fontSize:'12px'}}>No financial data yet. Create paid invoices and log expenses to see trends.</div>
               ) : (
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={revenueByMonth} barGap={4}>
@@ -170,9 +170,9 @@ export default function Analytics() {
 
             {/* Fleet status donut */}
             <div style={{...gl.panel,padding:'20px'}}>
-              <div style={{fontSize:'12px',fontWeight:700,color:'rgba(255,255,255,0.80)',marginBottom:'16px'}}>🚗 Fleet Status</div>
+              <div style={{fontSize:'12px',fontWeight:700,color:'#1F3A32',marginBottom:'16px'}}>🚗 Fleet Status</div>
               {statusData.length===0 ? (
-                <div style={{textAlign:'center',padding:'40px',color:'rgba(255,255,255,0.25)',fontSize:'12px'}}>No vehicles registered yet.</div>
+                <div style={{textAlign:'center',padding:'40px',color:'#66766E',fontSize:'12px'}}>No vehicles registered yet.</div>
               ) : (
                 <ResponsiveContainer width="100%" height={220}>
                   <PieChart>
@@ -189,9 +189,9 @@ export default function Analytics() {
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:'16px',marginBottom:'16px'}}>
             {/* Bookings by trip type */}
             <div style={{...gl.panel,padding:'20px'}}>
-              <div style={{fontSize:'12px',fontWeight:700,color:'rgba(255,255,255,0.80)',marginBottom:'16px'}}>📅 Bookings by Type</div>
+              <div style={{fontSize:'12px',fontWeight:700,color:'#1F3A32',marginBottom:'16px'}}>📅 Bookings by Type</div>
               {bookingsByType.length===0 ? (
-                <div style={{textAlign:'center',padding:'40px',color:'rgba(255,255,255,0.25)',fontSize:'12px'}}>No bookings yet.</div>
+                <div style={{textAlign:'center',padding:'40px',color:'#66766E',fontSize:'12px'}}>No bookings yet.</div>
               ) : (
                 <ResponsiveContainer width="100%" height={180}>
                   <PieChart>
@@ -206,19 +206,19 @@ export default function Analytics() {
 
             {/* Expenses by category */}
             <div style={{...gl.panel,padding:'20px'}}>
-              <div style={{fontSize:'12px',fontWeight:700,color:'rgba(255,255,255,0.80)',marginBottom:'16px'}}>💸 Top Expense Categories</div>
+              <div style={{fontSize:'12px',fontWeight:700,color:'#1F3A32',marginBottom:'16px'}}>💸 Top Expense Categories</div>
               {expCats.length===0 ? (
-                <div style={{textAlign:'center',padding:'40px',color:'rgba(255,255,255,0.25)',fontSize:'12px'}}>No expenses logged yet.</div>
+                <div style={{textAlign:'center',padding:'40px',color:'#66766E',fontSize:'12px'}}>No expenses logged yet.</div>
               ) : (
                 expCats.slice(0,6).map((c,i)=>{
                   const pct = Math.round((c.value/totalExpenses)*100)
                   return (
                     <div key={i} style={{marginBottom:'10px'}}>
                       <div style={{display:'flex',justifyContent:'space-between',marginBottom:'4px'}}>
-                        <span style={{fontSize:'11px',color:'rgba(255,255,255,0.65)'}}>{c.name}</span>
-                        <span style={{fontSize:'11px',fontWeight:600,color:'rgba(255,183,77,0.85)'}}>KES {c.value.toLocaleString()}</span>
+                        <span style={{fontSize:'11px',color:'#4A5D55'}}>{c.name}</span>
+                        <span style={{fontSize:'11px',fontWeight:600,color:'#8A5200'}}>KES {c.value.toLocaleString()}</span>
                       </div>
-                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(255,255,255,0.07)'}}>
+                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(11,57,47,0.07)'}}>
                         <div style={{height:'100%',borderRadius:'2px',background:`rgba(255,183,77,${0.4+pct/200})`,width:`${pct}%`,transition:'width 0.5s'}} />
                       </div>
                     </div>
@@ -229,19 +229,19 @@ export default function Analytics() {
 
             {/* Clients by type */}
             <div style={{...gl.panel,padding:'20px'}}>
-              <div style={{fontSize:'12px',fontWeight:700,color:'rgba(255,255,255,0.80)',marginBottom:'16px'}}>👥 Clients by Type</div>
+              <div style={{fontSize:'12px',fontWeight:700,color:'#1F3A32',marginBottom:'16px'}}>👥 Clients by Type</div>
               {clientTypes.length===0 ? (
-                <div style={{textAlign:'center',padding:'40px',color:'rgba(255,255,255,0.25)',fontSize:'12px'}}>No clients registered yet.</div>
+                <div style={{textAlign:'center',padding:'40px',color:'#66766E',fontSize:'12px'}}>No clients registered yet.</div>
               ) : (
                 clientTypes.map((c,i)=>{
                   const pct = Math.round((c.value/clients.length)*100)
                   return (
                     <div key={i} style={{marginBottom:'12px'}}>
                       <div style={{display:'flex',justifyContent:'space-between',marginBottom:'4px'}}>
-                        <span style={{fontSize:'11px',color:'rgba(255,255,255,0.65)'}}>{c.name}</span>
-                        <span style={{fontSize:'11px',fontWeight:600,color:'rgba(242,154,19,0.80)'}}>{c.value} ({pct}%)</span>
+                        <span style={{fontSize:'11px',color:'#4A5D55'}}>{c.name}</span>
+                        <span style={{fontSize:'11px',fontWeight:600,color:'#8A5200'}}>{c.value} ({pct}%)</span>
                       </div>
-                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(255,255,255,0.07)'}}>
+                      <div style={{height:'4px',borderRadius:'2px',background:'rgba(11,57,47,0.07)'}}>
                         <div style={{height:'100%',borderRadius:'2px',background:PIE_COLORS[i],width:`${pct}%`,transition:'width 0.5s'}} />
                       </div>
                     </div>
@@ -253,13 +253,13 @@ export default function Analytics() {
 
           {/* Top vehicles table */}
           <div style={{...gl.panel,padding:'20px'}}>
-            <div style={{fontSize:'12px',fontWeight:700,color:'rgba(255,255,255,0.80)',marginBottom:'16px'}}>🏆 Vehicle Performance</div>
+            <div style={{fontSize:'12px',fontWeight:700,color:'#1F3A32',marginBottom:'16px'}}>🏆 Vehicle Performance</div>
             {vehicleBookings.length===0 ? (
-              <div style={{textAlign:'center',padding:'30px',color:'rgba(255,255,255,0.25)',fontSize:'12px'}}>No vehicles registered yet.</div>
+              <div style={{textAlign:'center',padding:'30px',color:'#66766E',fontSize:'12px'}}>No vehicles registered yet.</div>
             ) : (
               <table style={{width:'100%',borderCollapse:'collapse'}}>
                 <thead>
-                  <tr style={{borderBottom:'1px solid rgba(255,255,255,0.08)'}}>
+                  <tr style={{borderBottom:'1px solid rgba(11,57,47,0.14)'}}>
                     {['Vehicle','Make/Model','Bookings','Services','Utilisation'].map(h=>(
                       <th key={h} style={{...gl.label,padding:'0 12px 10px',textAlign:h==='Bookings'||h==='Services'||h==='Utilisation'?'right':'left'}}>{h}</th>
                     ))}
@@ -269,19 +269,19 @@ export default function Analytics() {
                   {vehicleBookings.map((v,i)=>{
                     const bar = bookings.length>0?Math.round((v.bookings/Math.max(...vehicleBookings.map(x=>x.bookings),1))*100):0
                     return (
-                      <tr key={i} style={{borderBottom:'1px solid rgba(255,255,255,0.05)'}}
+                      <tr key={i} style={{borderBottom:'1px solid rgba(11,57,47,0.14)'}}
                         onMouseEnter={e=>(e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.03)'}
                         onMouseLeave={e=>(e.currentTarget as HTMLElement).style.background='transparent'}>
-                        <td style={{padding:'11px 12px',fontSize:'13px',fontWeight:700,color:'rgba(255,255,255,0.90)'}}>{v.reg}</td>
-                        <td style={{padding:'11px 12px',fontSize:'12px',color:'rgba(255,255,255,0.55)'}}>{v.make} {v.model}</td>
-                        <td style={{padding:'11px 12px',textAlign:'right',fontSize:'13px',fontWeight:700,color:'rgba(242,154,19,0.85)'}}>{v.bookings}</td>
-                        <td style={{padding:'11px 12px',textAlign:'right',fontSize:'12px',color:'rgba(255,183,77,0.75)'}}>{v.services}</td>
+                        <td style={{padding:'11px 12px',fontSize:'13px',fontWeight:700,color:'#1F3A32'}}>{v.reg}</td>
+                        <td style={{padding:'11px 12px',fontSize:'12px',color:'#4A5D55'}}>{v.make} {v.model}</td>
+                        <td style={{padding:'11px 12px',textAlign:'right',fontSize:'13px',fontWeight:700,color:'#8A5200'}}>{v.bookings}</td>
+                        <td style={{padding:'11px 12px',textAlign:'right',fontSize:'12px',color:'#8A5200'}}>{v.services}</td>
                         <td style={{padding:'11px 12px'}}>
                           <div style={{display:'flex',alignItems:'center',gap:'8px',justifyContent:'flex-end'}}>
-                            <div style={{width:'80px',height:'4px',borderRadius:'2px',background:'rgba(255,255,255,0.07)'}}>
+                            <div style={{width:'80px',height:'4px',borderRadius:'2px',background:'rgba(11,57,47,0.07)'}}>
                               <div style={{height:'100%',borderRadius:'2px',background:'rgba(129,199,132,0.70)',width:`${bar}%`}} />
                             </div>
-                            <span style={{fontSize:'10px',color:'rgba(255,255,255,0.45)',width:'28px',textAlign:'right'}}>{bar}%</span>
+                            <span style={{fontSize:'10px',color:'#66766E',width:'28px',textAlign:'right'}}>{bar}%</span>
                           </div>
                         </td>
                       </tr>

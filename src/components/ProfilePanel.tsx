@@ -177,8 +177,8 @@ export default function ProfilePanel({
   // Shared input style
   const inpStyle: React.CSSProperties = {
     width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'13px',
-    background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)',
-    color:'rgba(255,255,255,0.88)', outline:'none', fontFamily:'inherit',
+    background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)',
+    color:'#1F3A32', outline:'none', fontFamily:'inherit',
     marginBottom:'10px', boxSizing:'border-box',
   }
 
@@ -190,7 +190,7 @@ export default function ProfilePanel({
           style={{ ...inpStyle, marginBottom:0, paddingRight:'44px' }} />
         <button type="button" onClick={()=>setShow(!show)}
           style={{ position:'absolute', right:'8px', top:'50%', transform:'translateY(-50%)',
-            background:'none', border:'none', cursor:'pointer', color:'rgba(255,255,255,0.28)',
+            background:'none', border:'none', cursor:'pointer', color:'#66766E',
             fontSize:'9px', letterSpacing:'0.3px', lineHeight:1, padding:'3px 4px',
             fontFamily:'inherit', whiteSpace:'nowrap' }}>
           {show ? 'HIDE' : 'SHOW'}
@@ -218,17 +218,17 @@ export default function ProfilePanel({
         background:'rgba(0,0,0,0.45)', backdropFilter:'blur(2px)' }} />
 
       <div style={{ position:'fixed', top:0, left:0, bottom:0, width:'310px', zIndex:201,
-        background:'rgba(7,42,34,0.97)', borderRight:'1.5px solid rgba(242,154,19,0.15)',
-        boxShadow:'6px 0 40px rgba(0,0,0,0.60)', display:'flex', flexDirection:'column',
+        background:'rgba(11,57,47,0.07)', borderRight:'1.5px solid rgba(242,154,19,0.15)',
+        boxShadow:'6px 0 40px rgba(11,57,47,0.21)', display:'flex', flexDirection:'column',
         backdropFilter:'blur(24px)', overflowY:'auto' }}>
 
         {/* Header */}
-        <div style={{ padding:'28px 22px 20px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>
+        <div style={{ padding:'28px 22px 20px', borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'20px' }}>
-            <div style={{ fontSize:'12px', fontWeight:700, color:'rgba(255,255,255,0.45)',
+            <div style={{ fontSize:'12px', fontWeight:700, color:'#66766E',
               letterSpacing:'1px', textTransform:'uppercase' }}>My Profile</div>
             <button onClick={onClose} style={{ background:'none', border:'none',
-              color:'rgba(255,255,255,0.35)', cursor:'pointer', fontSize:'18px' }}>✕</button>
+              color:'#66766E', cursor:'pointer', fontSize:'18px' }}>✕</button>
           </div>
 
           {/* Avatar */}
@@ -253,12 +253,12 @@ export default function ProfilePanel({
             </div>
 
             <div style={{ flex:1, minWidth:0 }}>
-              <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.93)',
+              <div style={{ fontSize:'16px', fontWeight:700, color:'#1F3A32',
                 marginBottom:'3px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{userName}</div>
 
-              <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.40)', marginBottom:'5px' }}>
+              <div style={{ fontSize:'11px', color:'#66766E', marginBottom:'5px' }}>
                 {titleVal || userTitle || ''}
-                {titleSaved && <span style={{ color:'rgba(129,199,132,0.80)', fontSize:'10px', marginLeft:'4px' }}>✓ saved</span>}
+                {titleSaved && <span style={{ color:'#166534', fontSize:'10px', marginLeft:'4px' }}>✓ saved</span>}
               </div>
 
               <div style={{ display:'flex', gap:'5px', flexWrap:'wrap' }}>
@@ -267,8 +267,8 @@ export default function ProfilePanel({
                   {ROLE_LABEL[userRole] || userRole}
                 </span>
                 <span style={{ fontSize:'10px', fontWeight:600, padding:'2px 8px', borderRadius:'20px',
-                  background:'rgba(255,255,255,0.06)', color:'rgba(255,255,255,0.45)',
-                  border:'1px solid rgba(255,255,255,0.12)', textTransform:'capitalize' }}>
+                  background:'rgba(11,57,47,0.07)', color:'#66766E',
+                  border:'1px solid rgba(11,57,47,0.14)', textTransform:'capitalize' }}>
                   📍 {userBranch}
                 </span>
               </div>
@@ -278,8 +278,8 @@ export default function ProfilePanel({
           {/* Avatar picker */}
           {showAvatarPicker && (
             <div style={{ marginTop:'14px', padding:'14px', borderRadius:'12px',
-              background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.10)' }}>
-              <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.40)', marginBottom:'10px',
+              background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)' }}>
+              <div style={{ fontSize:'11px', color:'#66766E', marginBottom:'10px',
                 fontWeight:600, textTransform:'uppercase', letterSpacing:'0.5px' }}>Choose avatar</div>
               <div style={{ display:'grid', gridTemplateColumns:'repeat(5,1fr)', gap:'8px', marginBottom:'10px' }}>
                 {AVATAR_OPTIONS.map(e => (
@@ -295,8 +295,8 @@ export default function ProfilePanel({
                 onChange={e => e.target.files?.[0] && handlePhoto(e.target.files[0])} />
               <button onClick={()=>fileRef.current?.click()}
                 style={{ width:'100%', padding:'8px', borderRadius:'8px', fontSize:'12px',
-                  fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)',
-                  color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>
+                  fontWeight:600, background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)',
+                  color:'#4A5D55', cursor:'pointer', fontFamily:'inherit' }}>
                 📷 Upload a photo instead
               </button>
             </div>
@@ -305,7 +305,7 @@ export default function ProfilePanel({
 
         {/* Tabs */}
         <div style={{ display:'flex', gap:'4px', padding:'12px 16px 0',
-          borderBottom:'1px solid rgba(255,255,255,0.07)' }}>
+          borderBottom:'1px solid rgba(11,57,47,0.14)' }}>
           {([['profile','Profile'],['password','Password'],...(canFinance?[['pin','Finance PIN']]:[])] as [string,string][]).map(([id,label])=>(
             <button key={id} onClick={()=>setTab(id as any)}
               style={{ padding:'7px 12px', borderRadius:'8px 8px 0 0', fontSize:'12px', fontWeight:600,
@@ -330,15 +330,15 @@ export default function ProfilePanel({
               ].map(([label,value])=>(
                 <div key={label} style={{ marginBottom:'16px' }}>
                   <div style={{ fontSize:'10px', fontWeight:600, letterSpacing:'1px',
-                    textTransform:'uppercase', color:'rgba(255,255,255,0.30)', marginBottom:'4px' }}>{label}</div>
-                  <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.82)',
+                    textTransform:'uppercase', color:'#66766E', marginBottom:'4px' }}>{label}</div>
+                  <div style={{ fontSize:'13px', color:'#1F3A32',
                     fontWeight:label==='Full name'?600:400 }}>{value}</div>
                 </div>
               ))}
               {/* Title editor */}
               <div style={{ marginBottom:'16px' }}>
                 <div style={{ fontSize:'10px', fontWeight:600, letterSpacing:'1px',
-                  textTransform:'uppercase', color:'rgba(255,255,255,0.30)', marginBottom:'6px' }}>Job Title</div>
+                  textTransform:'uppercase', color:'#66766E', marginBottom:'6px' }}>Job Title</div>
                 {editingTitle ? (
                   <div>
                     <input value={titleVal} onChange={e=>setTitleVal(e.target.value)}
@@ -346,42 +346,42 @@ export default function ProfilePanel({
                       placeholder="e.g. Platform Developer"
                       autoFocus
                       style={{ width:'100%', padding:'9px 12px', borderRadius:'9px', fontSize:'13px',
-                        background:'rgba(255,255,255,0.08)', border:'1px solid rgba(242,154,19,0.40)',
-                        color:'rgba(255,255,255,0.90)', outline:'none', fontFamily:'inherit',
+                        background:'rgba(11,57,47,0.07)', border:'1px solid rgba(242,154,19,0.40)',
+                        color:'#1F3A32', outline:'none', fontFamily:'inherit',
                         boxSizing:'border-box', marginBottom:'8px' }} />
                     <div style={{ display:'flex', gap:'8px' }}>
                       <button onClick={saveTitle}
                         style={{ flex:1, padding:'8px', borderRadius:'8px', fontSize:'12px', fontWeight:700,
                           cursor:'pointer', fontFamily:'inherit',
                           background:'rgba(242,154,19,0.18)', border:'1.5px solid rgba(242,154,19,0.50)',
-                          color:'rgba(242,154,19,1)' }}>Save</button>
+                          color:'#8A5200' }}>Save</button>
                       <button onClick={()=>setEditingTitle(false)}
                         style={{ flex:1, padding:'8px', borderRadius:'8px', fontSize:'12px', fontWeight:600,
                           cursor:'pointer', fontFamily:'inherit',
-                          background:'transparent', border:'1px solid rgba(255,255,255,0.12)',
-                          color:'rgba(255,255,255,0.40)' }}>Cancel</button>
+                          background:'transparent', border:'1px solid rgba(11,57,47,0.14)',
+                          color:'#66766E' }}>Cancel</button>
                     </div>
-                    {titleSaved && <div style={{ fontSize:'11px', color:'rgba(129,199,132,0.85)',
+                    {titleSaved && <div style={{ fontSize:'11px', color:'#166534',
                       marginTop:'6px' }}>✓ Saved</div>}
                   </div>
                 ) : (
                   <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between',
                     padding:'9px 12px', borderRadius:'9px',
-                    background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)' }}>
-                    <span style={{ fontSize:'13px', color:'rgba(255,255,255,0.80)' }}>
-                      {titleVal || <span style={{ color:'rgba(255,255,255,0.30)' }}>Not set</span>}
+                    background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)' }}>
+                    <span style={{ fontSize:'13px', color:'#1F3A32' }}>
+                      {titleVal || <span style={{ color:'#66766E' }}>Not set</span>}
                     </span>
                     <button onClick={()=>setEditingTitle(true)}
                       style={{ background:'none', border:'none', cursor:'pointer', padding:'2px 6px',
-                        fontSize:'13px', color:'rgba(255,255,255,0.35)', lineHeight:1 }}
+                        fontSize:'13px', color:'#66766E', lineHeight:1 }}
                       title="Edit title">✏️</button>
                   </div>
                 )}
               </div>
 
-              <div style={{ padding:'12px', borderRadius:'10px', background:'rgba(255,255,255,0.03)',
-                border:'1px solid rgba(255,255,255,0.07)', fontSize:'11px',
-                color:'rgba(255,255,255,0.28)', lineHeight:'1.6' }}>
+              <div style={{ padding:'12px', borderRadius:'10px', background:'rgba(11,57,47,0.07)',
+                border:'1px solid rgba(11,57,47,0.14)', fontSize:'11px',
+                color:'#66766E', lineHeight:'1.6' }}>
                 To change your name, role or branch contact Kevin.
               </div>
             </div>
@@ -390,15 +390,15 @@ export default function ProfilePanel({
           {/* PASSWORD */}
           {tab==='password' && (
             <div>
-              <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.40)', marginBottom:'18px', lineHeight:'1.6' }}>
+              <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'18px', lineHeight:'1.6' }}>
                 Choose a strong password — at least 8 characters.
               </div>
               {pwField(curPw, setCurPw, 'Current password', showCurPw, setShowCurPw)}
               {pwField(newPw, setNewPw, 'New password (min 8 chars)', showNewPw, setShowNewPw)}
               {pwField(confirmPw, setConfirmPw, 'Confirm new password', showConPw, setShowConPw)}
-              {pwErr && <div style={{ fontSize:'12px', color:'rgba(239,154,154,0.90)', marginBottom:'10px',
+              {pwErr && <div style={{ fontSize:'12px', color:'#9B2C2C', marginBottom:'10px',
                 padding:'8px 12px', background:'rgba(231,76,60,0.10)', borderRadius:'8px' }}>{pwErr}</div>}
-              {pwMsg && <div style={{ fontSize:'12px', color:'rgba(129,199,132,0.90)', marginBottom:'10px',
+              {pwMsg && <div style={{ fontSize:'12px', color:'#166534', marginBottom:'10px',
                 padding:'8px 12px', background:'rgba(45,95,63,0.15)', borderRadius:'8px' }}>{pwMsg}</div>}
               {btn('Update password', handleChangePassword, pwBusy)}
             </div>
@@ -407,7 +407,7 @@ export default function ProfilePanel({
           {/* FINANCE PIN */}
           {tab==='pin' && canFinance && (
             <div>
-              <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.40)', marginBottom:'18px', lineHeight:'1.6' }}>
+              <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'18px', lineHeight:'1.6' }}>
                 {pinStep==='new'
                   ? `Choose a new ${pinLength}-digit Finance PIN.`
                   : 'Enter your new PIN again to confirm.'}
@@ -416,16 +416,16 @@ export default function ProfilePanel({
                 onChange={e=>pinStep==='new'?setNewPin(e.target.value):setConfirmPin(e.target.value)}
                 placeholder={`${pinLength}-digit PIN`} maxLength={pinLength}
                 style={inpStyle} />
-              {pinErr && <div style={{ fontSize:'12px', color:'rgba(239,154,154,0.90)', marginBottom:'10px',
+              {pinErr && <div style={{ fontSize:'12px', color:'#9B2C2C', marginBottom:'10px',
                 padding:'8px 12px', background:'rgba(231,76,60,0.10)', borderRadius:'8px' }}>{pinErr}</div>}
-              {pinMsg && <div style={{ fontSize:'12px', color:'rgba(129,199,132,0.90)', marginBottom:'10px',
+              {pinMsg && <div style={{ fontSize:'12px', color:'#166534', marginBottom:'10px',
                 padding:'8px 12px', background:'rgba(45,95,63,0.15)', borderRadius:'8px' }}>{pinMsg}</div>}
               {btn(pinStep==='new'?'Continue':'Save PIN', handleSetPin, pinBusy)}
               {pinStep==='confirm' && (
                 <button onClick={()=>{setPinStep('new');setNewPin('');setConfirmPin('');setPinErr('')}}
                   style={{ width:'100%', marginTop:'8px', padding:'9px', borderRadius:'9px', fontSize:'11px',
-                    background:'transparent', border:'1px solid rgba(255,255,255,0.10)',
-                    color:'rgba(255,255,255,0.35)', cursor:'pointer', fontFamily:'inherit' }}>
+                    background:'transparent', border:'1px solid rgba(11,57,47,0.14)',
+                    color:'#66766E', cursor:'pointer', fontFamily:'inherit' }}>
                   ← Start over
                 </button>
               )}
@@ -434,7 +434,7 @@ export default function ProfilePanel({
         </div>
 
         {/* Sign out */}
-        <div style={{ padding:'16px 20px', borderTop:'1px solid rgba(255,255,255,0.07)' }}>
+        <div style={{ padding:'16px 20px', borderTop:'1px solid rgba(11,57,47,0.14)' }}>
           {btn('🚪  Sign out', ()=>{ if(window.confirm('Sign out of PSK Admin?')) onLogout() }, false, true)}
         </div>
       </div>

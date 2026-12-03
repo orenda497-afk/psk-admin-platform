@@ -130,8 +130,8 @@ export default function LoginPage({ onLogin }: Props) {
 
   const inputStyle = {
     width:'100%', padding:'12px 14px', borderRadius:'10px', fontSize:'13px',
-    background:'rgba(255,255,255,0.07)', border:'1px solid rgba(255,255,255,0.12)',
-    color:'rgba(255,255,255,0.88)', outline:'none', fontFamily:'inherit',
+    background:'rgba(11,57,47,0.07)', border:'1px solid rgba(11,57,47,0.14)',
+    color:'#1F3A32', outline:'none', fontFamily:'inherit',
   }
   const btnPrimary = {
     width:'100%', padding:'14px', borderRadius:'11px', fontSize:'14px', fontWeight:700,
@@ -140,29 +140,29 @@ export default function LoginPage({ onLogin }: Props) {
   }
   const btnSecondary = {
     width:'100%', padding:'12px', borderRadius:'11px', fontSize:'13px', fontWeight:500,
-    background:'transparent', border:'1px solid rgba(255,255,255,0.12)',
-    color:'rgba(255,255,255,0.40)', cursor:'pointer', fontFamily:'inherit',
+    background:'transparent', border:'1px solid rgba(11,57,47,0.14)',
+    color:'#66766E', cursor:'pointer', fontFamily:'inherit',
   }
   const lbl = {
     display:'block' as const, fontSize:'10px', fontWeight:600,
-    color:'rgba(255,255,255,0.38)', letterSpacing:'1px',
+    color:'#66766E', letterSpacing:'1px',
     textTransform:'uppercase' as const, marginBottom:'7px',
   }
 
   return (
     <main style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', position:'relative', overflow:'hidden', fontFamily:'system-ui,sans-serif' }}>
       <div style={{ position:'absolute', inset:0, backgroundImage:'url(/branding/registry-landrover-bg.jpg)', backgroundSize:'cover', backgroundPosition:'center', filter:'brightness(1.0) saturate(1.3) contrast(1.05)' }} />
-      <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(7,42,34,0.10),rgba(22,85,70,0.08),rgba(7,42,34,0.15))' }} />
+      <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(11,57,47,0.07),rgba(11,57,47,0.07),rgba(11,57,47,0.07))' }} />
 
-      <div style={{ position:'relative', zIndex:10, width:'100%', maxWidth:'420px', margin:'0 20px', background:'rgba(7,42,34,0.88)', border:'1.5px solid rgba(255,255,255,0.10)', borderRadius:'20px', backdropFilter:'blur(32px)', boxShadow:'0 32px 80px rgba(0,0,0,0.60)', padding:'40px 36px' }}>
+      <div style={{ position:'relative', zIndex:10, width:'100%', maxWidth:'420px', margin:'0 20px', background:'rgba(11,57,47,0.07)', border:'1.5px solid rgba(11,57,47,0.14)', borderRadius:'20px', backdropFilter:'blur(32px)', boxShadow:'0 32px 80px rgba(11,57,47,0.21)', padding:'40px 36px' }}>
 
         {/* Logo — always visible */}
         <div style={{ textAlign:'center', marginBottom:'28px' }}>
           <div style={{ width:'72px', height:'72px', borderRadius:'50%', border:'3px solid rgba(242,154,19,0.45)', boxShadow:'0 0 24px rgba(242,154,19,0.25)', margin:'0 auto 14px', overflow:'hidden' }}>
             <img src="/branding/psk-logo.png" alt="PSK" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
           </div>
-          <div style={{ fontSize:'22px', fontWeight:800, color:'rgba(255,255,255,0.95)' }}>PSK Safaris</div>
-          <div style={{ fontSize:'13px', color:'rgba(242,154,19,0.75)', marginTop:'4px', fontWeight:500 }}>Admin Platform</div>
+          <div style={{ fontSize:'22px', fontWeight:800, color:'#1F3A32' }}>PSK Safaris</div>
+          <div style={{ fontSize:'13px', color:'#8A5200', marginTop:'4px', fontWeight:500 }}>Admin Platform</div>
         </div>
 
         {/* ── LOGIN ── */}
@@ -182,10 +182,10 @@ export default function LoginPage({ onLogin }: Props) {
                   onChange={e=>{setPassword(e.target.value);setError('')}}
                   placeholder="••••••••"
                   style={{ ...inputStyle, paddingRight:'44px', border:`1px solid ${error?'rgba(239,154,154,0.50)':'rgba(255,255,255,0.12)'}` }} />
-                <button type="button" onClick={()=>setShowPw(!showPw)} style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'rgba(255,255,255,0.35)', cursor:'pointer', fontSize:'12px' }}>{showPw ? '●' : '○'}</button>
+                <button type="button" onClick={()=>setShowPw(!showPw)} style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'#66766E', cursor:'pointer', fontSize:'12px' }}>{showPw ? '●' : '○'}</button>
               </div>
             </div>
-            {error && <div style={{ marginBottom:'16px', padding:'10px 14px', borderRadius:'9px', background:'rgba(231,76,60,0.12)', border:'1px solid rgba(231,76,60,0.30)', color:'rgba(239,154,154,0.95)', fontSize:'12px' }}>{error}</div>}
+            {error && <div style={{ marginBottom:'16px', padding:'10px 14px', borderRadius:'9px', background:'rgba(231,76,60,0.12)', border:'1px solid rgba(231,76,60,0.30)', color:'#9B2C2C', fontSize:'12px' }}>{error}</div>}
             <button type="submit" disabled={loading} style={{ ...btnPrimary, opacity:loading?0.75:1, marginBottom:'14px' }}>{loading?'Signing in...':'Sign In'}</button>
             <button type="button" onClick={()=>{setMode('forgot');setError('')}} style={{ ...btnSecondary }}>Forgot password?</button>
           </form>
@@ -194,8 +194,8 @@ export default function LoginPage({ onLogin }: Props) {
         {/* ── FORGOT PASSWORD ── */}
         {mode === 'forgot' && (
           <div>
-            <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.90)', marginBottom:'6px' }}>Forgot Password</div>
-            <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.38)', marginBottom:'22px', lineHeight:'1.6' }}>
+            <div style={{ fontSize:'16px', fontWeight:700, color:'#1F3A32', marginBottom:'6px' }}>Forgot Password</div>
+            <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'22px', lineHeight:'1.6' }}>
               Enter your work email. If you have a backup email saved, we'll show you what to do next.
             </div>
             <div style={{ marginBottom:'16px' }}>
@@ -216,8 +216,8 @@ export default function LoginPage({ onLogin }: Props) {
         {/* ── CHANGE PASSWORD (first login) ── */}
         {mode === 'change_pw' && (
           <div>
-            <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.90)', marginBottom:'4px' }}>Welcome, {loggedInUser?.name}!</div>
-            <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.38)', marginBottom:'22px', lineHeight:'1.6' }}>
+            <div style={{ fontSize:'16px', fontWeight:700, color:'#1F3A32', marginBottom:'4px' }}>Welcome, {loggedInUser?.name}!</div>
+            <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'22px', lineHeight:'1.6' }}>
               You're using a temporary password. We recommend setting your own personal password now.
             </div>
             <div style={{ marginBottom:'14px' }}>
@@ -225,7 +225,7 @@ export default function LoginPage({ onLogin }: Props) {
               <div style={{ position:'relative' }}>
                 <input type={showPw?'text':'password'} value={newPw} onChange={e=>{setNewPw(e.target.value);setPwError('')}}
                   placeholder="Choose a strong password" style={{ ...inputStyle, paddingRight:'44px' }} />
-                <button type="button" onClick={()=>setShowPw(!showPw)} style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'rgba(255,255,255,0.35)', cursor:'pointer', fontSize:'12px' }}>{showPw ? '●' : '○'}</button>
+                <button type="button" onClick={()=>setShowPw(!showPw)} style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'#66766E', cursor:'pointer', fontSize:'12px' }}>{showPw ? '●' : '○'}</button>
               </div>
             </div>
             <div style={{ marginBottom:'18px' }}>
@@ -233,10 +233,10 @@ export default function LoginPage({ onLogin }: Props) {
               <div style={{ position:'relative' }}>
                 <input type={showConfirmPw?'text':'password'} value={confirmPw} onChange={e=>{setConfirmPw(e.target.value);setPwError('')}}
                   placeholder="Type password again" style={{ ...inputStyle, paddingRight:'44px' }} />
-                <button type="button" onClick={()=>setShowConfirmPw(v=>!v)} style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'rgba(255,255,255,0.35)', cursor:'pointer', fontSize:'12px' }}>{showConfirmPw ? '●' : '○'}</button>
+                <button type="button" onClick={()=>setShowConfirmPw(v=>!v)} style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'#66766E', cursor:'pointer', fontSize:'12px' }}>{showConfirmPw ? '●' : '○'}</button>
               </div>
             </div>
-            {pwError && <div style={{ marginBottom:'14px', padding:'10px 14px', borderRadius:'9px', background:'rgba(231,76,60,0.12)', border:'1px solid rgba(231,76,60,0.30)', color:'rgba(239,154,154,0.95)', fontSize:'12px' }}>{pwError}</div>}
+            {pwError && <div style={{ marginBottom:'14px', padding:'10px 14px', borderRadius:'9px', background:'rgba(231,76,60,0.12)', border:'1px solid rgba(231,76,60,0.30)', color:'#9B2C2C', fontSize:'12px' }}>{pwError}</div>}
             <button onClick={()=>handleChangePassword(false)} style={{ ...btnPrimary, marginBottom:'10px' }}>Set my password</button>
             <button onClick={()=>handleChangePassword(true)} style={btnSecondary}>Skip for now — use temporary password</button>
           </div>
@@ -245,15 +245,15 @@ export default function LoginPage({ onLogin }: Props) {
         {/* ── BACKUP EMAIL ── */}
         {mode === 'backup_email' && (
           <div>
-            <div style={{ fontSize:'16px', fontWeight:700, color:'rgba(255,255,255,0.90)', marginBottom:'4px' }}>Add a Backup Email</div>
-            <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.38)', marginBottom:'22px', lineHeight:'1.6' }}>
+            <div style={{ fontSize:'16px', fontWeight:700, color:'#1F3A32', marginBottom:'4px' }}>Add a Backup Email</div>
+            <div style={{ fontSize:'12px', color:'#66766E', marginBottom:'22px', lineHeight:'1.6' }}>
               If you ever forget your password, we'll use this email to help you reset it. Use a personal email you always have access to — not your work email.
             </div>
             {backupSaved ? (
               <div style={{ padding:'16px', borderRadius:'10px', background:'rgba(129,199,132,0.10)', border:'1px solid rgba(129,199,132,0.28)', textAlign:'center' }}>
                 <div style={{ fontSize:'24px', marginBottom:'8px' }}>✅</div>
-                <div style={{ fontSize:'13px', fontWeight:600, color:'rgba(129,199,132,0.90)' }}>Backup email saved!</div>
-                <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.35)', marginTop:'4px' }}>Taking you in...</div>
+                <div style={{ fontSize:'13px', fontWeight:600, color:'#166534' }}>Backup email saved!</div>
+                <div style={{ fontSize:'11px', color:'#66766E', marginTop:'4px' }}>Taking you in...</div>
               </div>
             ) : (
               <>
@@ -261,7 +261,7 @@ export default function LoginPage({ onLogin }: Props) {
                   <label style={lbl}>Personal backup email</label>
                   <input type="email" value={backupEmail} onChange={e=>{setBackupEmail(e.target.value);setBackupError('')}}
                     placeholder="e.g. yourname@gmail.com" style={inputStyle} />
-                  {backupError && <div style={{ marginTop:'8px', fontSize:'11px', color:'rgba(239,154,154,0.90)' }}>{backupError}</div>}
+                  {backupError && <div style={{ marginTop:'8px', fontSize:'11px', color:'#9B2C2C' }}>{backupError}</div>}
                 </div>
                 <button onClick={()=>handleSaveBackup(false)} style={{ ...btnPrimary, marginBottom:'10px' }}>Save backup email</button>
                 <button onClick={()=>handleSaveBackup(true)} style={btnSecondary}>Skip — I'll do this later</button>
@@ -270,7 +270,7 @@ export default function LoginPage({ onLogin }: Props) {
           </div>
         )}
 
-        <div style={{ textAlign:'center', marginTop:'20px', fontSize:'11px', color:'rgba(255,255,255,0.18)', lineHeight:'1.6' }}>
+        <div style={{ textAlign:'center', marginTop:'20px', fontSize:'11px', color:'#66766E', lineHeight:'1.6' }}>
           PSK Safaris & Car Rentals · Secure admin access only
         </div>
       </div>

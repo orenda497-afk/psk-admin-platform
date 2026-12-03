@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { CalendarCheck, Users, Truck, HeartHandshake, Landmark, Globe, ArrowRight, Car, KeyRound, Wrench, CalendarDays, Repeat, ClipboardList, Smartphone, Bell, Monitor } from 'lucide-react'
 
 export default function Home() {
   const navigate = useNavigate()
@@ -12,6 +13,9 @@ export default function Home() {
   const greeting = firstName ? `${greetWord}, ${firstName}` : greetWord
 
   const [stats, setStats] = useState({ available:0, onHire:0, inService:0, pickups:0, returns:0, quotes:0, mpesa:0, reminders:0 })
+  // Real count of new website enquiries. Only shown to staff the database allows to see it; otherwise the tile is simply absent.
+  const [webEnq, setWebEnq] = useState<number | null>(null)
+  useEffect(() => { supabase.rpc('website_dashboard').then(({ data, error }) => { if (!error && data?.enquiries) setWebEnq(Number(data.enquiries.new)) }) }, [])
 
   useEffect(() => {
     async function loadStats() {
@@ -39,207 +43,75 @@ export default function Home() {
     loadStats()
   }, [])
 
-  const categories = [
-    {
-      id: 'operations',
-      title: 'Operations',
-      subtitle: 'Daily fleet & booking management',
-      accent: 'linear-gradient(90deg, #F29A13, #F29A13)',
-      borderColor: 'rgba(242,154,19,0.32)',
-      glowColor: 'rgba(242,154,19,0.07)',
-      arrowColor: 'rgba(242,154,19,0.95)',
-      description: 'Registry board, bookings, rental agreements, handover checklists, quotations and reminders.',
-      tags: [{ label: 'Bookings', c: 'd' }, { label: 'Registry', c: 'd' }, { label: 'Agreements', c: 'd' }, { label: 'Reminders', c: 'd' }],
-      onClick: () => navigate('/registry'),
-    },
-    {
-      id: 'clients',
-      title: 'Clients',
-      subtitle: 'Individual, corporate & government',
-      accent: 'linear-gradient(90deg, #165546, #2A7A8C)',
-      borderColor: 'rgba(22,85,70,0.50)',
-      glowColor: 'rgba(22,85,70,0.09)',
-      arrowColor: 'rgba(100,181,246,0.95)',
-      description: 'Manage individual, corporate, agency and government clients across both branches.',
-      tags: [{ label: 'Individual', c: 'd' }, { label: 'Corporate', c: 'd' }, { label: 'Agency', c: 'd' }, { label: 'Government', c: 'd' }],
-      onClick: () => navigate('/clients/individual'),
-    },
-    {
-      id: 'fleet',
-      title: 'PSK Fleet',
-      subtitle: 'Vehicles, maintenance & compliance',
-      accent: 'linear-gradient(90deg, #2D5F3F, #3A7A50)',
-      borderColor: 'rgba(45,95,63,0.50)',
-      glowColor: 'rgba(45,95,63,0.09)',
-      arrowColor: 'rgba(129,199,132,0.95)',
-      description: 'PSK vehicles, maintenance schedules, fuel consumption tracking and NTSA compliance.',
-      tags: [{ label: 'Vehicles', c: 'd' }, { label: 'Maintenance', c: 'd' }, { label: 'Fuel log', c: 'd' }, { label: 'Compliance', c: 'd' }],
-      onClick: () => navigate('/fleet/vehicles'),
-    },
-    {
-      id: 'partners',
-      title: 'Partners',
-      subtitle: 'Drivers, staff & vehicle owners',
-      accent: 'linear-gradient(90deg, #5C3D8C, #7B52B8)',
-      borderColor: 'rgba(92,61,140,0.50)',
-      glowColor: 'rgba(92,61,140,0.09)',
-      arrowColor: 'rgba(206,147,216,0.95)',
-      description: 'Drivers, staff management and private vehicle owners who partner with PSK.',
-      tags: [{ label: 'Drivers & Staff', c: 'd' }, { label: 'Vehicle Owners', c: 'd' }, { label: 'Payouts', c: 'd' }],
-      onClick: () => navigate('/partners/drivers'),
-    },
-    {
-      id: 'finance',
-      title: 'Finance',
-      subtitle: 'PIN protected — authorised access only',
-      accent: 'linear-gradient(90deg, #F29A13, #F29A13)',
-      borderColor: 'rgba(242,154,19,0.40)',
-      glowColor: 'rgba(242,154,19,0.06)',
-      arrowColor: 'rgba(242,154,19,0.95)',
-      description: 'P&L reports, invoices, M-Pesa reconciliation, expenses, owner payouts and exports.',
-      tags: [{ label: '🔒 PIN protected', c: 'gold' }, { label: 'Documents', c: 'd' }, { label: 'Tap to unlock', c: 'gold' }],
-      onClick: () => navigate('/finance'),
-    },
-    {
-      id: 'website-operations',
-      title: 'Website Operations',
-      subtitle: 'Enquiries, website bookings & PSK Studio',
-      accent: 'linear-gradient(90deg, #F29A13, #0B392F)',
-      borderColor: 'rgba(242,154,19,0.40)',
-      glowColor: 'rgba(242,154,19,0.06)',
-      arrowColor: 'rgba(242,154,19,0.95)',
-      description: 'Customer enquiries, website reservations, and the photos and videos shown on the public website.',
-      tags: [{ label: 'Enquiries', c: 'd' }, { label: 'Bookings', c: 'd' }, { label: 'PSK Studio', c: 'gold' }],
-      onClick: () => navigate('/website-operations'),
-    },
+  const cats = [
+    { id: 'operations', title: 'Operations', subtitle: 'Daily fleet & booking management', Icon: CalendarCheck, img: '/branding/ui/operations.jpg', chips: ['Bookings', 'Registry', 'Agreements', 'Reminders'], to: '/registry' },
+    { id: 'clients', title: 'Clients', subtitle: 'Individual, corporate & government', Icon: Users, img: '/branding/ui/clients.jpg', chips: ['Individual', 'Corporate', 'Agency', 'Government'], to: '/clients/individual' },
+    { id: 'fleet', title: 'PSK Fleet', subtitle: 'Vehicles, maintenance & compliance', Icon: Truck, img: '/branding/ui/fleet.jpg', chips: ['Vehicles', 'Maintenance', 'Fuel log', 'Compliance'], to: '/fleet/vehicles' },
+    { id: 'partners', title: 'Partners', subtitle: 'Drivers, staff & vehicle owners', Icon: HeartHandshake, img: '/branding/ui/partners.jpg', chips: ['Drivers & Staff', 'Vehicle Owners', 'Payouts'], to: '/partners/drivers' },
+    { id: 'finance', title: 'Finance', subtitle: 'P&L, invoices & reconciliation', Icon: Landmark, img: '/branding/ui/finance.jpg', chips: ['P&L reports', 'Invoices', 'M-Pesa', 'Reconciliation'], to: '/finance' },
+    { id: 'website', title: 'Website Operations', subtitle: 'Enquiries, website bookings & PSK Studio', Icon: Globe, img: '/branding/ui/website.jpg', chips: ['Enquiries', 'Bookings', 'PSK Studio'], to: '/website-operations', gold: 'PSK Studio' },
   ]
-
-  const tagStyle = (c: string) => {
-    if (c === 'gold') return { background: 'rgba(242,154,19,0.10)', border: '1px solid rgba(242,154,19,0.30)', color: 'rgba(242,154,19,0.88)' }
-    return { background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', color: '#CBD5E1' }
-  }
-
+  const strip = [
+    { Icon: CalendarDays, label: 'Pickups today', value: stats.pickups },
+    { Icon: Repeat, label: 'Returns today', value: stats.returns },
+    { Icon: ClipboardList, label: 'Quotes pending', value: stats.quotes },
+    { Icon: Smartphone, label: 'Unmatched M-Pesa', value: stats.mpesa },
+    ...(webEnq !== null ? [{ Icon: Monitor, label: 'New website enquiries', value: webEnq }] : []),
+    { Icon: Bell, label: 'Reminders', value: stats.reminders },
+  ]
+  const glass: React.CSSProperties = { background: 'linear-gradient(150deg, rgba(255,255,255,0.97), rgba(255,255,255,0.70))', backdropFilter: 'blur(14px) saturate(1.25)', border: '1px solid rgba(255,255,255,0.95)', boxShadow: '0 1px 0 rgba(255,255,255,1) inset, 0 12px 32px rgba(11,57,47,0.13), 0 2px 6px rgba(11,57,47,0.07)' }
+  const goldIcon = (Ic: any, size = 32) => (<span style={{ width: size + 12, height: size + 12, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 14, background: 'linear-gradient(160deg, #FFF4D6, #F6D58B)', boxShadow: 'inset 0 1px 0 #fff, 0 3px 8px rgba(217,138,11,0.25)' }}><Ic size={size} color="#B5700A" strokeWidth={2} /></span>)
   return (
-    <div style={{ padding: '26px 28px 22px' }}>
-      <style>{`
-        @keyframes monkeyBounce {
-          0%,100% { transform: translateY(0px); }
-          50%      { transform: translateY(-10px) rotate(2deg); }
-        }
-        .monkey-img { animation: monkeyBounce 1.4s ease-in-out infinite; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.35)); }
-        .cat-card { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; cursor: pointer; }
-        .cat-card:hover { transform: translateY(-5px); }
-      `}</style>
+    <div className="page-enter" data-testid="home" style={{ maxWidth: 1400, margin: '0 auto' }}>
+      {/* Welcome banner */}
+      <section data-testid="welcome-banner" style={{ position: 'relative', height: 224, borderRadius: 28, overflow: 'hidden', marginBottom: 22, backgroundImage: 'url(/branding/ui/banner.jpg)', backgroundSize: 'cover', backgroundPosition: '80% center', boxShadow: '0 14px 40px rgba(11,57,47,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 34px' }}>
+        <div style={{ position: 'relative', zIndex: 2, alignSelf: 'flex-start', marginTop: 40 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 800, color: '#0B392F', letterSpacing: '-0.8px', lineHeight: 1.1, textShadow: '0 1px 0 rgba(255,255,255,0.55)' }}>{greeting}</div>
+          <div style={{ fontSize: 16, color: '#1F3A32', marginTop: 8, fontWeight: 500, textShadow: '0 1px 0 rgba(255,255,255,0.5)' }}>Here&apos;s what&apos;s happening across both branches today.</div>
+        </div>
+        <div style={{ position: 'relative', zIndex: 2, display: 'flex', gap: 14 }}>
+          {[{ Icon: Car, label: 'Available', value: stats.available }, { Icon: KeyRound, label: 'Out on hire', value: stats.onHire }, { Icon: Wrench, label: 'In service', value: stats.inService }].map(t => (
+            <div key={t.label} data-testid={'fleet-' + t.label.toLowerCase().replace(/ /g, '-')} style={{ ...glass, width: 132, height: 134, borderRadius: 20, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+              <t.Icon size={26} color="#1B7A4B" strokeWidth={2.2} />
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 800, color: '#0B392F', lineHeight: 1.1 }}>{t.value}</div>
+              <div style={{ fontSize: 14, color: '#1F3A32', fontWeight: 500 }}>{t.label}</div>
+            </div>))}
+        </div>
+        <svg viewBox="0 0 1440 40" preserveAspectRatio="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, width: '100%', height: 34, zIndex: 1 }} aria-hidden="true">
+          <defs><linearGradient id="champ" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#F3D58C" /><stop offset=".5" stopColor="#D9A441" /><stop offset="1" stopColor="#F6E2A8" /></linearGradient></defs>
+          <path d="M0 22 C220 4 520 36 820 22 C1120 6 1300 30 1440 8 L1440 40 L0 40Z" fill="#F8F7F3" />
+          <path d="M0 22 C220 4 520 36 820 22 C1120 6 1300 30 1440 8" fill="none" stroke="url(#champ)" strokeWidth="4" />
+        </svg>
+      </section>
 
-      {/* Welcome Banner */}
-      <div style={{
-        background: 'rgba(255,255,255,0.09)',
-        border: '1.5px solid rgba(242,154,19,0.14)',
-        borderRadius: '16px', padding: '20px 26px', marginBottom: '18px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        boxShadow: '0 4px 24px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.06)',
-      }}>
-        <div>
-          <div style={{ fontSize: '22px', fontWeight: 800, color: 'rgba(255,255,255,0.95)', marginBottom: '4px', letterSpacing: '-0.4px' }}>
-            {greeting}
-          </div>
-          <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.72)' }}>
-            Here's what's happening across both branches today — {today}
-          </div>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexShrink: 0 }}>
-          <div style={{ display: 'flex', gap: '9px' }}>
-            {[
-              { label: 'Available',   value: stats.available, color: 'rgba(129,199,132,0.95)', bg: 'rgba(129,199,132,0.09)', border: 'rgba(129,199,132,0.25)' },
-              { label: 'Out on hire', value: stats.onHire, color: 'rgba(100,181,246,0.95)', bg: 'rgba(100,181,246,0.08)', border: 'rgba(100,181,246,0.25)' },
-              { label: 'In service',  value: stats.inService, color: 'rgba(255,183,77,0.92)',  bg: 'rgba(255,183,77,0.08)',  border: 'rgba(255,183,77,0.25)'  },
-            ].map(s => (
-              <div key={s.label} style={{
-                background: s.bg, border: `1px solid ${s.border}`,
-                borderRadius: '10px', padding: '9px 16px', textAlign: 'center', minWidth: '74px',
-              }}>
-                <div style={{ fontSize: '20px', fontWeight: 800, color: s.color, lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontSize: '11px', color: '#94A3B8', marginTop: '3px' }}>{s.label}</div>
+      {/* Six categories */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 20, marginBottom: 20 }}>
+        {cats.map(c => (
+          <article key={c.id} data-testid={'card-' + c.id} role="link" tabIndex={0} onClick={() => navigate(c.to)} onKeyDown={e => { if (e.key === 'Enter') navigate(c.to) }}
+            style={{ ...glass, borderRadius: 26, padding: 16, cursor: 'pointer', transition: 'transform .18s, box-shadow .18s', outline: '2px solid transparent' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)' }} onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'none' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+              {goldIcon(c.Icon, 28)}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 21, fontWeight: 800, color: '#0B392F', letterSpacing: '-0.4px' }}>{c.title}</div>
+                <div style={{ fontSize: 13.5, color: '#4A5D55', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.subtitle}</div>
               </div>
-            ))}
-          </div>
-        </div>
+              <span aria-hidden="true" style={{ width: 38, height: 38, borderRadius: 19, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(160deg, #FFF4D6, #F4CC78)', boxShadow: 'inset 0 1px 0 #fff, 0 3px 8px rgba(217,138,11,0.3)' }}><ArrowRight size={20} color="#8A5200" /></span>
+            </div>
+            <div style={{ height: 90, borderRadius: 16, backgroundImage: `url(${c.img})`, backgroundSize: 'cover', backgroundPosition: 'center', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.5), 0 4px 10px rgba(11,57,47,0.14)', marginBottom: 12 }} />
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {c.chips.map(t => (<span key={t} style={{ flex: '1 1 auto', textAlign: 'center', whiteSpace: 'nowrap', fontSize: 12.5, fontWeight: 600, padding: '7px 6px', borderRadius: 14, color: t === c.gold ? '#3A2400' : '#1F3A32', background: t === c.gold ? 'linear-gradient(180deg, #F7B84A, #F29A13 60%, #D9820A)' : 'linear-gradient(180deg, #FFFFFF, #F1EEE6)', boxShadow: '0 1px 0 #fff inset, 0 2px 6px rgba(11,57,47,0.12)', border: '1px solid rgba(11,57,47,0.07)' }}>{t}</span>))}
+            </div>
+          </article>))}
       </div>
 
-      {/* 6 Category Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '13px', marginBottom: '16px' }}>
-        {categories.map(cat => (
-          <div key={cat.id} className="cat-card" onClick={cat.onClick} style={{
-            background: 'rgba(7,42,34,0.70)',
-            border: `1.5px solid ${cat.borderColor}`,
-            borderRadius: '14px', overflow: 'hidden',
-            boxShadow: `0 4px 24px rgba(0,0,0,0.28), 0 0 40px ${cat.glowColor}, inset 0 1px 0 rgba(255,255,255,0.04)`,
-            backdropFilter: 'blur(14px)',
-          }}>
-            {/* Accent bar */}
-            <div style={{ height: '3px', background: cat.accent }} />
-
-            <div style={{ padding: '16px 18px 15px' }}>
-              {/* Title + arrow */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '4px' }}>
-                <div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: 'rgba(255,255,255,0.95)', letterSpacing: '-0.2px', lineHeight: 1.2 }}>
-                    {cat.title}
-                  </div>
-                  <div style={{ fontSize: '10px', color: '#94A3B8', marginTop: '3px', fontWeight: 400 }}>
-                    {cat.subtitle}
-                  </div>
-                </div>
-                {/* Arrow button */}
-                <div style={{
-                  width: '30px', height: '30px', borderRadius: '8px', flexShrink: 0, marginLeft: '10px',
-                  background: `rgba(255,255,255,0.06)`,
-                  border: `1.5px solid ${cat.borderColor}`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  boxShadow: `0 0 12px ${cat.glowColor}`,
-                }}>
-                  <span style={{ fontSize: '15px', color: cat.arrowColor, fontWeight: 800, lineHeight: 1 }}>→</span>
-                </div>
-              </div>
-
-              <div style={{ fontSize: '13px', color: '#CBD5E1', lineHeight: '1.55', margin: '10px 0 12px' }}>
-                {cat.description}
-              </div>
-
-              <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: '11px', display: 'flex', flexWrap: 'nowrap', gap: '5px', overflowX: 'auto', scrollbarWidth: 'none' }}>
-                {cat.tags.map((tag, i) => (
-                  <span key={i} style={{ fontSize: '10px', fontWeight: 600, padding: '3px 9px', borderRadius: '20px', whiteSpace: 'nowrap', flexShrink: 0, ...tagStyle(tag.c) }}>
-                    {tag.label}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Stats strip */}
-      <div style={{ display: 'flex', gap: '10px' }}>
-        {[
-          { emoji: '📅', label: 'Pickups today',      value: String(stats.pickups),   color: 'rgba(129,199,132,0.95)', border: 'rgba(129,199,132,0.20)' },
-          { emoji: '🔄', label: 'Returns today',      value: String(stats.returns),   color: 'rgba(100,181,246,0.95)', border: 'rgba(100,181,246,0.20)' },
-          { emoji: '📄', label: 'Quotes pending',     value: String(stats.quotes),    color: 'rgba(242,154,19,0.92)',   border: 'rgba(242,154,19,0.20)'   },
-          { emoji: '📱', label: 'Unmatched M-Pesa',   value: String(stats.mpesa),     color: 'rgba(239,154,154,0.95)', border: 'rgba(239,154,154,0.20)' },
-          { emoji: '🔔', label: 'Reminders',           value: String(stats.reminders), color: 'rgba(255,183,77,0.92)',  border: 'rgba(255,183,77,0.20)'  },
-        ].map((s, i) => (
-          <div key={i} style={{
-            flex: 1, background: 'rgba(7,42,34,0.65)',
-            border: `1.5px solid ${s.border}`, borderRadius: '12px',
-            padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '11px',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.20)', backdropFilter: 'blur(10px)',
-          }}>
-            <span style={{ fontSize: '19px', flexShrink: 0 }}>{s.emoji}</span>
-            <div>
-              <div style={{ fontSize: '17px', fontWeight: 800, color: s.color, lineHeight: 1, letterSpacing: '-0.3px' }}>{s.value}</div>
-              <div style={{ fontSize: '11px', color: '#94A3B8', marginTop: '3px' }}>{s.label}</div>
-            </div>
-          </div>
-        ))}
+      {/* Today strip — real counts only */}
+      <div data-testid="today-strip" style={{ ...glass, borderRadius: 24, padding: '16px 10px', display: 'flex', alignItems: 'center' }}>
+        {strip.map((x, i) => (
+          <div key={x.label} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 12, padding: '0 12px', minWidth: 0, borderLeft: i ? '1px solid rgba(11,57,47,0.12)' : 'none' }}>
+            <x.Icon size={26} color="#C98A12" strokeWidth={1.9} />
+            <div style={{ minWidth: 0 }}><div style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800, color: '#0B392F', lineHeight: 1.1 }}>{x.value}</div><div style={{ fontSize: 13, color: '#4A5D55', whiteSpace: 'nowrap' }}>{x.label}</div></div>
+          </div>))}
       </div>
     </div>
   )
