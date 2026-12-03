@@ -67,7 +67,7 @@ export default function Home() {
       <section data-testid="welcome-banner" style={{ position: 'relative', height: 224, borderRadius: 28, overflow: 'hidden', marginBottom: 22, backgroundImage: 'url(/branding/ui/banner.jpg)', backgroundSize: 'cover', backgroundPosition: '80% center', boxShadow: '0 14px 40px rgba(11,57,47,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 34px' }}>
         <div style={{ position: 'relative', zIndex: 2, alignSelf: 'flex-start', marginTop: 40 }}>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 800, color: '#0B392F', letterSpacing: '-0.8px', lineHeight: 1.1, textShadow: '0 1px 0 rgba(255,255,255,0.55)' }}>{greeting}</div>
-          <div style={{ fontSize: 16, color: '#1F3A32', marginTop: 8, fontWeight: 500, textShadow: '0 1px 0 rgba(255,255,255,0.5)' }}>Here&apos;s what&apos;s happening across both branches today.</div>
+          <div style={{ fontSize: 16, color: '#1F3A32', marginTop: 8, fontWeight: 500, textShadow: '0 1px 0 rgba(255,255,255,0.5)' }}>{today} · Here&apos;s what&apos;s happening across both branches.</div>
         </div>
         <div style={{ position: 'relative', zIndex: 2, display: 'flex', gap: 14 }}>
           {[{ Icon: Car, label: 'Available', value: stats.available }, { Icon: KeyRound, label: 'Out on hire', value: stats.onHire }, { Icon: Wrench, label: 'In service', value: stats.inService }].map(t => (
