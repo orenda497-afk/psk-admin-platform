@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   lbl: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
@@ -23,7 +23,7 @@ const RATECARD = [
 ]
 
 const ROLES = [
-  { name:'Ken Mulanya',    title:'Owner',                     access:'Full access — all branches, all sections including Owner Payouts', pin:'4-digit PIN', c:'rgba(255,215,0,0.90)' },
+  { name:'Ken Mulanya',    title:'Owner',                     access:'Full access — all branches, all sections including Owner Payouts', pin:'4-digit PIN', c:'rgba(242,154,19,0.90)' },
   { name:'Miriam Wanjiku', title:'Finance Manager (Eldoret)', access:'All branches read, full Finance access', pin:'6-digit code', c:'rgba(100,181,246,0.90)' },
   { name:'Faith',          title:'Kisumu Branch Manager',     access:'Read and edit both branches, can book and amend Eldoret', pin:'6-digit code', c:'rgba(129,199,132,0.90)' },
 ]
@@ -43,17 +43,17 @@ export default function Settings() {
 
   return (
     <div style={{ padding:'24px 28px 28px' }}>
-      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
-        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
-        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
+        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
+        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
       </div>
       <div style={{ fontSize:'17px', fontWeight:700, color:'rgba(255,255,255,0.92)', marginBottom:'20px' }}>Settings</div>
 
       <div style={{ display:'flex', gap:'6px', marginBottom:'20px' }}>
         {[['company','Company Info'],['ratecard','Ratecard'],['roles','Roles'],['system','System']].map(([id,label])=>(
-          <button key={id} onClick={()=>setSec(id)} style={{ padding:'7px 16px', borderRadius:'20px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:sec===id?'rgba(255,215,0,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${sec===id?'rgba(255,215,0,0.35)':'rgba(255,255,255,0.10)'}`, color:sec===id?'rgba(255,215,0,0.90)':'rgba(255,255,255,0.40)' }}>{label}</button>
+          <button key={id} onClick={()=>setSec(id)} style={{ padding:'7px 16px', borderRadius:'20px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:sec===id?'rgba(242,154,19,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${sec===id?'rgba(242,154,19,0.35)':'rgba(255,255,255,0.10)'}`, color:sec===id?'rgba(242,154,19,0.90)':'rgba(255,255,255,0.40)' }}>{label}</button>
         ))}
       </div>
 
@@ -62,10 +62,10 @@ export default function Settings() {
           {Object.entries(BRANCHES).map(([key, b]) => (
             <div key={key} style={{ ...gl.panel, padding:'20px' }}>
               <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'16px' }}>
-                <img src="/branding/psk-logo.png" alt="PSK" style={{ width:'44px', height:'44px', borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(255,215,0,0.25)' }} />
+                <img src="/branding/psk-logo.png" alt="PSK" style={{ width:'44px', height:'44px', borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(242,154,19,0.25)' }} />
                 <div>
                   <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>{b.name}</div>
-                  <div style={{ fontSize:'11px', color:'rgba(255,215,0,0.65)', marginTop:'2px' }}>{b.branch}</div>
+                  <div style={{ fontSize:'11px', color:'rgba(242,154,19,0.65)', marginTop:'2px' }}>{b.branch}</div>
                 </div>
               </div>
               <Row k="Address" v={b.address} />
@@ -76,7 +76,7 @@ export default function Settings() {
               <Row k="Company PIN" v={b.pin} />
             </div>
           ))}
-          <div style={{ ...gl.panel, padding:'14px 18px', fontSize:'11px', color:'rgba(255,215,0,0.55)', lineHeight:'1.6' }}>
+          <div style={{ ...gl.panel, padding:'14px 18px', fontSize:'11px', color:'rgba(242,154,19,0.55)', lineHeight:'1.6' }}>
             Branch details auto-fill all documents, letterheads and reports. To update, contact the platform administrator.
           </div>
         </div>
@@ -100,9 +100,9 @@ export default function Settings() {
                   onMouseEnter={e=>(e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.03)'}
                   onMouseLeave={e=>(e.currentTarget as HTMLElement).style.background='transparent'}>
                   <td style={{ padding:'11px 12px', fontSize:'13px', fontWeight:600, color:'rgba(255,255,255,0.85)' }}>{r.cl}</td>
-                  <td style={{ padding:'11px 12px', textAlign:'right', fontSize:'13px', fontWeight:700, color:'rgba(255,215,0,0.85)' }}>{r.d.toLocaleString()}</td>
-                  <td style={{ padding:'11px 12px', textAlign:'right', fontSize:'13px', fontWeight:700, color:'rgba(255,215,0,0.85)' }}>{r.f1.toLocaleString()}</td>
-                  <td style={{ padding:'11px 12px', textAlign:'right', fontSize:'13px', fontWeight:700, color:'rgba(255,215,0,0.85)' }}>{r.f3.toLocaleString()}</td>
+                  <td style={{ padding:'11px 12px', textAlign:'right', fontSize:'13px', fontWeight:700, color:'rgba(242,154,19,0.85)' }}>{r.d.toLocaleString()}</td>
+                  <td style={{ padding:'11px 12px', textAlign:'right', fontSize:'13px', fontWeight:700, color:'rgba(242,154,19,0.85)' }}>{r.f1.toLocaleString()}</td>
+                  <td style={{ padding:'11px 12px', textAlign:'right', fontSize:'13px', fontWeight:700, color:'rgba(242,154,19,0.85)' }}>{r.f3.toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
@@ -114,9 +114,9 @@ export default function Settings() {
               { label:'Overnight driver',              value:'KES 2,500/night' },
               { label:'VAT',                           value:'16% (optional toggle)' },
             ].map((s,i)=>(
-              <div key={i} style={{ background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.15)', borderRadius:'9px', padding:'12px 14px' }}>
+              <div key={i} style={{ background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.15)', borderRadius:'9px', padding:'12px 14px' }}>
                 <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)', marginBottom:'4px' }}>{s.label}</div>
-                <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,215,0,0.85)' }}>{s.value}</div>
+                <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(242,154,19,0.85)' }}>{s.value}</div>
               </div>
             ))}
           </div>
@@ -125,7 +125,7 @@ export default function Settings() {
 
       {sec==='roles' && (
         <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
-          <div style={{ ...gl.panel, padding:'14px 18px', fontSize:'12px', color:'rgba(255,215,0,0.70)', lineHeight:'1.7' }}>
+          <div style={{ ...gl.panel, padding:'14px 18px', fontSize:'12px', color:'rgba(242,154,19,0.70)', lineHeight:'1.7' }}>
             The Finance section is PIN-protected. The Owner Payouts tab is completely hidden from non-owner roles — not just locked, but absent from the page.
           </div>
           {ROLES.map((r,i) => (

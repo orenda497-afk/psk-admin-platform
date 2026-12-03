@@ -135,7 +135,7 @@ export default function LoginPage({ onLogin }: Props) {
   }
   const btnPrimary = {
     width:'100%', padding:'14px', borderRadius:'11px', fontSize:'14px', fontWeight:700,
-    background:'linear-gradient(135deg, rgba(255,215,0,0.90), rgba(255,149,0,0.80))',
+    background:'linear-gradient(135deg, rgba(242,154,19,0.90), rgba(242,154,19,0.80))',
     border:'none', color:'#1a1a1a', cursor:'pointer', fontFamily:'inherit',
   }
   const btnSecondary = {
@@ -152,17 +152,17 @@ export default function LoginPage({ onLogin }: Props) {
   return (
     <main style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', position:'relative', overflow:'hidden', fontFamily:'system-ui,sans-serif' }}>
       <div style={{ position:'absolute', inset:0, backgroundImage:'url(/branding/registry-landrover-bg.jpg)', backgroundSize:'cover', backgroundPosition:'center', filter:'brightness(1.0) saturate(1.3) contrast(1.05)' }} />
-      <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(10,22,34,0.10),rgba(27,77,92,0.08),rgba(10,22,34,0.15))' }} />
+      <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(7,42,34,0.10),rgba(27,77,92,0.08),rgba(7,42,34,0.15))' }} />
 
       <div style={{ position:'relative', zIndex:10, width:'100%', maxWidth:'420px', margin:'0 20px', background:'rgba(8,18,30,0.88)', border:'1.5px solid rgba(255,255,255,0.10)', borderRadius:'20px', backdropFilter:'blur(32px)', boxShadow:'0 32px 80px rgba(0,0,0,0.60)', padding:'40px 36px' }}>
 
         {/* Logo — always visible */}
         <div style={{ textAlign:'center', marginBottom:'28px' }}>
-          <div style={{ width:'72px', height:'72px', borderRadius:'50%', border:'3px solid rgba(255,215,0,0.45)', boxShadow:'0 0 24px rgba(255,215,0,0.25)', margin:'0 auto 14px', overflow:'hidden' }}>
+          <div style={{ width:'72px', height:'72px', borderRadius:'50%', border:'3px solid rgba(242,154,19,0.45)', boxShadow:'0 0 24px rgba(242,154,19,0.25)', margin:'0 auto 14px', overflow:'hidden' }}>
             <img src="/branding/psk-logo.png" alt="PSK" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
           </div>
           <div style={{ fontSize:'22px', fontWeight:800, color:'rgba(255,255,255,0.95)' }}>PSK Safaris</div>
-          <div style={{ fontSize:'13px', color:'rgba(255,215,0,0.75)', marginTop:'4px', fontWeight:500 }}>Admin Platform</div>
+          <div style={{ fontSize:'13px', color:'rgba(242,154,19,0.75)', marginTop:'4px', fontWeight:500 }}>Admin Platform</div>
         </div>
 
         {/* ── LOGIN ── */}
@@ -204,7 +204,7 @@ export default function LoginPage({ onLogin }: Props) {
                 placeholder="your@psksafaris.com" style={inputStyle} />
             </div>
             {forgotMsg && (
-              <div style={{ marginBottom:'16px', padding:'12px 14px', borderRadius:'9px', background: forgotMsg.includes('contact Kevin') ? 'rgba(255,149,0,0.10)' : 'rgba(129,199,132,0.10)', border:`1px solid ${forgotMsg.includes('contact Kevin')?'rgba(255,149,0,0.30)':'rgba(129,199,132,0.30)'}`, color: forgotMsg.includes('contact Kevin') ? 'rgba(255,183,77,0.95)' : 'rgba(129,199,132,0.95)', fontSize:'12px', lineHeight:'1.6' }}>
+              <div style={{ marginBottom:'16px', padding:'12px 14px', borderRadius:'9px', background: forgotMsg.includes('contact Kevin') ? 'rgba(242,154,19,0.10)' : 'rgba(129,199,132,0.10)', border:`1px solid ${forgotMsg.includes('contact Kevin')?'rgba(242,154,19,0.30)':'rgba(129,199,132,0.30)'}`, color: forgotMsg.includes('contact Kevin') ? 'rgba(255,183,77,0.95)' : 'rgba(129,199,132,0.95)', fontSize:'12px', lineHeight:'1.6' }}>
                 {forgotMsg}
               </div>
             )}

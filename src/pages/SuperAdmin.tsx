@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 const MASTER_KEY = 'PSK-KEVIN-2026-SUPER'
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   lbl: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
@@ -124,7 +124,7 @@ export default function SuperAdmin() {
   )
 
   const ROLE_COLOR: Record<string,string> = {
-    owner:'rgba(255,215,0,0.90)', finance:'rgba(100,181,246,0.90)',
+    owner:'rgba(242,154,19,0.90)', finance:'rgba(100,181,246,0.90)',
     manager:'rgba(129,199,132,0.90)', ops:'rgba(206,147,216,0.90)', intern:'rgba(150,150,150,0.70)'
   }
 
@@ -141,7 +141,7 @@ export default function SuperAdmin() {
           style={{ width:'100%', padding:'12px 14px', borderRadius:'10px', fontSize:'13px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.85)', outline:'none', fontFamily:'inherit', marginBottom:'12px', textAlign:'center', letterSpacing:'4px' }}
         />
         {error && <div style={{ fontSize:'11px', color:'rgba(239,154,154,0.90)', marginBottom:'12px' }}>{error}</div>}
-        <button onClick={unlock} style={{ width:'100%', padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>Unlock</button>
+        <button onClick={unlock} style={{ width:'100%', padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.38)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>Unlock</button>
         <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.15)', marginTop:'16px' }}>This panel is invisible to PSK staff</div>
       </div>
     </div>
@@ -156,7 +156,7 @@ export default function SuperAdmin() {
             <img src="/branding/psk-logo.png" alt="" style={{ width:'32px', height:'32px', borderRadius:'50%' }} />
             <div style={{ fontSize:'20px', fontWeight:800, color:'rgba(255,255,255,0.92)' }}>PSK Platform — Super Admin</div>
           </div>
-          <div style={{ fontSize:'11px', color:'rgba(255,215,0,0.55)' }}>Kevin's private control panel · Not visible to PSK staff</div>
+          <div style={{ fontSize:'11px', color:'rgba(242,154,19,0.55)' }}>Kevin's private control panel · Not visible to PSK staff</div>
         </div>
         <div style={{ display:'flex', gap:'8px', alignItems:'center' }}>
           {saved && <span style={{ fontSize:'12px', color:'rgba(129,199,132,0.90)', fontWeight:600 }}>{saved}</span>}
@@ -167,7 +167,7 @@ export default function SuperAdmin() {
       {/* Tabs */}
       <div style={{ display:'flex', gap:'6px', marginBottom:'24px' }}>
         {[['users','👥 Staff & Access'],['pins','🔐 Finance PINs'],['info','📋 Platform Info']].map(([id,label])=>(
-          <button key={id} onClick={()=>setActiveTab(id)} style={{ padding:'8px 18px', borderRadius:'20px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:activeTab===id?'rgba(255,215,0,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${activeTab===id?'rgba(255,215,0,0.35)':'rgba(255,255,255,0.10)'}`, color:activeTab===id?'rgba(255,215,0,0.90)':'rgba(255,255,255,0.40)' }}>{label}</button>
+          <button key={id} onClick={()=>setActiveTab(id)} style={{ padding:'8px 18px', borderRadius:'20px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:activeTab===id?'rgba(242,154,19,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${activeTab===id?'rgba(242,154,19,0.35)':'rgba(255,255,255,0.10)'}`, color:activeTab===id?'rgba(242,154,19,0.90)':'rgba(255,255,255,0.40)' }}>{label}</button>
         ))}
       </div>
 
@@ -176,7 +176,7 @@ export default function SuperAdmin() {
         <div>
           <div style={{ display:'flex', justifyContent:'space-between', marginBottom:'16px' }}>
             <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,255,255,0.85)' }}>All Users ({users.length})</div>
-            <button onClick={()=>setNewUser(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add user</button>
+            <button onClick={()=>setNewUser(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add user</button>
           </div>
 
           <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
@@ -184,7 +184,7 @@ export default function SuperAdmin() {
               <div key={i} style={{ ...gl.panel, padding:'18px 20px' }}>
                 {editing === i ? (
                   <div>
-                    <div style={{ fontSize:'12px', fontWeight:700, color:'rgba(255,215,0,0.80)', marginBottom:'14px' }}>Editing: {u.name}</div>
+                    <div style={{ fontSize:'12px', fontWeight:700, color:'rgba(242,154,19,0.80)', marginBottom:'14px' }}>Editing: {u.name}</div>
                     <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:'10px', marginBottom:'14px' }}>
                       <div><div style={{ ...gl.lbl, marginBottom:'5px' }}>Name</div>{inp(editForm.name, (v:string)=>setEditForm((f:any)=>({...f,name:v})))}</div>
                       <div><div style={{ ...gl.lbl, marginBottom:'5px' }}>Email</div>{inp(editForm.email, (v:string)=>setEditForm((f:any)=>({...f,email:v})), 'email')}</div>
@@ -213,10 +213,10 @@ export default function SuperAdmin() {
                       {/* Password shown to Kevin only */}
                       <div style={{ background:'rgba(0,0,0,0.30)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'8px', padding:'8px 14px' }}>
                         <div style={{ ...gl.lbl, marginBottom:'3px' }}>Password</div>
-                        <button onClick={()=>sendReset(u.email)} style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, background:'rgba(255,215,0,0.10)', border:'1px solid rgba(255,215,0,0.28)', color:'rgba(255,215,0,0.85)', cursor:'pointer', fontFamily:'inherit' }}>Send reset link</button>
+                        <button onClick={()=>sendReset(u.email)} style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'rgba(242,154,19,0.85)', cursor:'pointer', fontFamily:'inherit' }}>Send reset link</button>
                       </div>
                       {['owner','finance'].includes(u.role) && (
-                        <div style={{ background:'rgba(0,0,0,0.30)', border:'1px solid rgba(255,215,0,0.12)', borderRadius:'8px', padding:'8px 14px' }}>
+                        <div style={{ background:'rgba(0,0,0,0.30)', border:'1px solid rgba(242,154,19,0.12)', borderRadius:'8px', padding:'8px 14px' }}>
                           <div style={{ ...gl.lbl, marginBottom:'3px' }}>Default Finance PIN</div>
                           <div style={{ fontSize:'12px', fontWeight:600, color:'rgba(255,255,255,0.45)' }}>{u.hasPin ? 'Set \u2014 hidden' : 'Not set yet'}</div>
                         </div>
@@ -235,7 +235,7 @@ export default function SuperAdmin() {
           {/* Add new user */}
           {newUser && (
             <div style={{ ...gl.panel, padding:'20px', marginTop:'12px' }}>
-              <div style={{ fontSize:'13px', fontWeight:700, color:'rgba(255,215,0,0.80)', marginBottom:'14px' }}>New User</div>
+              <div style={{ fontSize:'13px', fontWeight:700, color:'rgba(242,154,19,0.80)', marginBottom:'14px' }}>New User</div>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:'10px', marginBottom:'14px' }}>
                 <div><div style={{ ...gl.lbl, marginBottom:'5px' }}>Full name *</div>{inp(nf.name, (v:string)=>setNf(f=>({...f,name:v})), 'text', 'e.g. Sarah Kamau')}</div>
                 <div><div style={{ ...gl.lbl, marginBottom:'5px' }}>Email *</div>{inp(nf.email, (v:string)=>setNf(f=>({...f,email:v})), 'email', 'sarah@psksafaris.com')}</div>
@@ -243,7 +243,7 @@ export default function SuperAdmin() {
                 <div><div style={{ ...gl.lbl, marginBottom:'5px' }}>Role</div>{sel(nf.role, (v:string)=>setNf(f=>({...f,role:v})))}</div>
               </div>
               <div style={{ display:'flex', gap:'8px' }}>
-                <button onClick={addUser} style={{ padding:'8px 18px', borderRadius:'8px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>Add user</button>
+                <button onClick={addUser} style={{ padding:'8px 18px', borderRadius:'8px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>Add user</button>
                 <button onClick={()=>setNewUser(false)} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function SuperAdmin() {
               {s.rows.map(([k,v],j)=>(
                 <div key={j} style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderBottom:j<s.rows.length-1?'1px solid rgba(255,255,255,0.06)':'none', gap:'12px' }}>
                   <span style={{ fontSize:'11px', color:'rgba(255,255,255,0.35)', flexShrink:0 }}>{k}</span>
-                  <span style={{ fontSize:'11px', fontWeight:500, color:'rgba(255,215,0,0.75)', textAlign:'right', fontFamily:'monospace', wordBreak:'break-all' }}>{v}</span>
+                  <span style={{ fontSize:'11px', fontWeight:500, color:'rgba(242,154,19,0.75)', textAlign:'right', fontFamily:'monospace', wordBreak:'break-all' }}>{v}</span>
                 </div>
               ))}
             </div>

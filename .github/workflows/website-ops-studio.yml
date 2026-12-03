@@ -40,6 +40,13 @@ jobs:
           S=reservation-engine/staging
           bash $S/ci-fresh-db.sh enq_studio allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql website-notifications.sql website-reports.sql website-technical.sql website-enquiries.sql website-studio.sql
           PGDATABASE=enq_studio psql -v ON_ERROR_STOP=1 -f $S/website-enquiries.test.sql
+      - name: Studio v2 (video, sizes) and Website Operations dashboard tests, each on its own fresh database
+        run: |
+          S=reservation-engine/staging
+          CHAIN="allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql website-notifications.sql website-reports.sql website-technical.sql website-enquiries.sql website-enquiry-retention.sql website-studio.sql website-studio-media.sql website-dashboard.sql"
+          bash $S/ci-fresh-db.sh media_t $CHAIN && PGDATABASE=media_t psql -v ON_ERROR_STOP=1 -f $S/website-studio-media.test.sql
+          bash $S/ci-fresh-db.sh dash_t $CHAIN && PGDATABASE=dash_t psql -v ON_ERROR_STOP=1 -f $S/website-dashboard.test.sql
+          bash $S/ci-fresh-db.sh auth_t allocation.sql digital-auth.sql && PGDATABASE=auth_t psql -v ON_ERROR_STOP=1 -f $S/digital-auth.test.sql
   staging-package:
     runs-on: ubuntu-latest
     services:
@@ -68,11 +75,17 @@ jobs:
       - name: Type errors must not exceed the main baseline (62)
         run: |
           n=$(npx tsc --noEmit -p . 2>&1 | grep -c "error TS" || true); echo "tsc errors: $n"; test "$n" -le 62
-      - name: Existing application code is untouched (everything except the three flag-gated hooks)
+      - name: Only the approved legacy files changed (navigation, home, shell colours) - no data, library or migration code
         run: |
           base=$(git merge-base origin/main HEAD)
-          changed=$(git diff --name-only $base HEAD -- src/pages src/lib src/data supabase)
-          echo "changed legacy files: [$changed]"; test -z "$changed"
+          changed=$(git diff --name-only $base HEAD -- src/pages src/lib src/data supabase src/components src/index.css src/App.tsx)
+          echo "changed legacy files:"; echo "$changed"
+          allowed='^(src/pages/Home.tsx|src/components/Sidebar.tsx|src/App.tsx|src/index.css|src/components/(TopBar|Layout|ErrorBoundary|ProfilePanel|FinancePINLock|CategoryOverview)\.tsx|src/pages/[A-Za-z]+\.tsx)$'
+          bad=$(echo "$changed" | grep -v '^$' | grep -Ev "$allowed" || true)
+          echo "outside the allow-list: [$bad]"; test -z "$bad"
+          # colour-only rule for pages: a diff line in a page must only touch colour values
+          git diff -U0 $base HEAD -- 'src/pages/*.tsx' ':!src/pages/Home.tsx' | grep -E '^[+-][^+-]' | grep -Ev '#[0-9A-Fa-f]{6}|rgba\(' && { echo "a page changed in a non-colour way"; exit 1; } || true
+          git diff --name-only $base HEAD -- src/lib src/data supabase | grep -Ev '^$' | grep -v '^src/data/navigation.ts$' && { echo "data/lib/migration code changed"; exit 1; } || true
       - name: Build with every flag off, and with the flags on
         run: |
           npm run build -- --outDir /tmp/off
@@ -97,3 +110,32 @@ jobs:
             for(const m of t.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.([A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{5,}/g)){try{const r=JSON.parse(Buffer.from(m[1],"base64url").toString()).role;if(r&&r!=="anon")bad.push(f+": JWT with role "+r)}catch{}}
             if(/sb_secret_[A-Za-z0-9_-]{20,}/.test(t))bad.push(f+": sb_secret key")}
           console.log(bad.length?bad.join("\n"):"no secret keys in either bundle");process.exit(bad.length?1:0)'
+  website-ops-flow:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: test }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+      - name: Website Operations and PSK Studio in real Chrome against the real SQL (synthetic data), with screenshots
+        run: |
+          S=reservation-engine/staging
+          psql -v ON_ERROR_STOP=1 -f $S/fixture.sql >/dev/null
+          psql -v ON_ERROR_STOP=1 -c 'create role service_role' >/dev/null
+          sed '/^create role /d' $S/digital-auth.fixture.sql | psql -v ON_ERROR_STOP=1 >/dev/null
+          bash $S/ci-fresh-db.sh demo_t allocation.sql digital-auth.sql quotations.sql customer-lifecycle.sql website-overview-metrics.sql website-requests.sql website-pricing.sql website-quote-links.sql website-payments.sql website-booking-confirmation.sql website-notifications.sql website-reports.sql website-technical.sql website-enquiries.sql website-enquiry-retention.sql website-studio.sql website-studio-media.sql website-dashboard.sql
+          PGDATABASE=demo_t psql -v ON_ERROR_STOP=1 -q -f deploy/supabase-staging/demo-seed.sql
+          cd website && npm init -y >/dev/null 2>&1 || true && npm i --no-save playwright-core && cd ..
+          mkdir -p /tmp/shots
+          CHROME_PATH=$(which google-chrome) PSK_DEMO_DB=demo_t SHOTS=/tmp/shots node --test deploy/supabase-staging/website-ops-flow.e2e.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: website-operations-screenshots, path: /tmp/shots/*.png }

@@ -31,7 +31,7 @@ interface Booking {
 }
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
@@ -201,18 +201,18 @@ export default function Bookings() {
 
   return (
     <div style={{ padding:'24px 28px 28px' }}>
-      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
-        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
-        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
+        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
+        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       {/* Toolbar */}
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'18px', flexWrap:'wrap', gap:'10px' }}>
         <div style={{ display:'flex', gap:'8px', flexWrap:'wrap' }}>
           {(['all','confirmed','active','overdue','completed'] as const).map(s => (
-            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding:'6px 14px', borderRadius:'20px', fontSize:'10px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:filterStatus===s?'rgba(255,215,0,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${filterStatus===s?'rgba(255,215,0,0.35)':'rgba(255,255,255,0.10)'}`, color:filterStatus===s?'rgba(255,215,0,0.90)':'rgba(255,255,255,0.40)' }}>
+            <button key={s} onClick={() => setFilterStatus(s)} style={{ padding:'6px 14px', borderRadius:'20px', fontSize:'10px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:filterStatus===s?'rgba(242,154,19,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${filterStatus===s?'rgba(242,154,19,0.35)':'rgba(255,255,255,0.10)'}`, color:filterStatus===s?'rgba(242,154,19,0.90)':'rgba(255,255,255,0.40)' }}>
               {s === 'all' ? `All (${bookings.length})` : STATUS_CFG[s]?.label}
             </button>
           ))}
@@ -224,7 +224,7 @@ export default function Bookings() {
         </div>
         <div style={{ display:'flex', gap:'10px' }}>
           <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search booking ref..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', width:'180px' }} />
-          <button onClick={() => setShowAdd(true)} style={{ padding:'7px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit', whiteSpace:'nowrap' }}>+ New booking</button>
+          <button onClick={() => setShowAdd(true)} style={{ padding:'7px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit', whiteSpace:'nowrap' }}>+ New booking</button>
         </div>
       </div>
 
@@ -237,7 +237,7 @@ export default function Bookings() {
             <div style={{ fontSize:'36px', marginBottom:'14px' }}>📅</div>
             <div style={{ fontSize:'15px', fontWeight:600, color:'rgba(255,255,255,0.50)', marginBottom:'8px' }}>{bookings.length === 0 ? 'No bookings yet' : 'No bookings match your filter'}</div>
             <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.28)', marginBottom:'20px' }}>Create your first booking to get started</div>
-            <button onClick={() => setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Create first booking</button>
+            <button onClick={() => setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Create first booking</button>
           </div>
         ) : (
           <table style={{ width:'100%', borderCollapse:'collapse' }}>
@@ -258,7 +258,7 @@ export default function Bookings() {
                   <tr key={b.id} onClick={() => setSelected(b)} style={{ borderBottom:'1px solid rgba(255,255,255,0.05)', cursor:'pointer', transition:'background 0.15s' }}
                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.03)'}
                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background='transparent'}>
-                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', fontWeight:700, color:'rgba(255,215,0,0.80)' }}>{b.booking_ref}</div></td>
+                    <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', fontWeight:700, color:'rgba(242,154,19,0.80)' }}>{b.booking_ref}</div></td>
                     <td style={{ padding:'12px' }}><div style={{ fontSize:'12px', color:'rgba(255,255,255,0.80)' }}>{client?.name || '—'}</div></td>
                     <td style={{ padding:'12px' }}>
                       <div style={{ fontSize:'12px', fontWeight:600, color:'rgba(255,255,255,0.82)' }}>{vehicle?.reg || '—'}</div>
@@ -287,7 +287,7 @@ export default function Bookings() {
               <span style={{ fontSize:'10px', fontWeight:600, padding:'3px 10px', borderRadius:'20px', color:STATUS_CFG[selected.status]?.color, background:STATUS_CFG[selected.status]?.bg, border:`1px solid ${STATUS_CFG[selected.status]?.border}` }}>{STATUS_CFG[selected.status]?.label}</span>
               <span style={{ fontSize:'10px', fontWeight:600, padding:'3px 10px', borderRadius:'20px', color:TRIP_TYPES[selected.trip_type]?.color, background:TRIP_TYPES[selected.trip_type]?.bg, border:`1px solid ${TRIP_TYPES[selected.trip_type]?.border}` }}>{TRIP_TYPES[selected.trip_type]?.label}</span>
             </div>
-            <div style={{ fontSize:'20px', fontWeight:800, color:'rgba(255,215,0,0.85)', marginBottom:'4px' }}>{selected.booking_ref}</div>
+            <div style={{ fontSize:'20px', fontWeight:800, color:'rgba(242,154,19,0.85)', marginBottom:'4px' }}>{selected.booking_ref}</div>
             <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.40)', marginBottom:'24px' }}>{selected.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu Branch'}</div>
             <div style={{ ...gl.panel, padding:'16px', marginBottom:'16px' }}>
               {[
@@ -311,15 +311,15 @@ export default function Bookings() {
                 <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.60)', lineHeight:'1.6' }}>{selected.notes}</div>
               </div>
             )}
-            <div style={{ background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', borderRadius:'10px', padding:'14px 16px', marginBottom:'20px' }}>
+            <div style={{ background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', borderRadius:'10px', padding:'14px 16px', marginBottom:'20px' }}>
               <div style={{ ...gl.label, marginBottom:'8px' }}>Payment (Finance section)</div>
-              <div style={{ fontSize:'11px', color:'rgba(255,215,0,0.55)' }}>🔒 Invoice and payment details live in Finance → Documents</div>
+              <div style={{ fontSize:'11px', color:'rgba(242,154,19,0.55)' }}>🔒 Invoice and payment details live in Finance → Documents</div>
             </div>
             <div style={{ display:'flex', gap:'8px', flexWrap:'wrap' }}>
               {selected.status !== 'completed' && selected.status !== 'cancelled' && (<>
                 {selected.status === 'confirmed' && (
                   <button onClick={()=>updateBookingStatus(selected.id, selected.vehicle_id, 'active')}
-                    style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)' }}>
+                    style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)' }}>
                     ▶ Mark Active
                   </button>
                 )}
@@ -447,7 +447,7 @@ export default function Bookings() {
                   {fld('Overnight driver?',
                     <div style={{ display:'flex', gap:'8px' }}>
                       {[{v:false,l:'No'},{v:true,l:'Yes'}].map(o=>(
-                        <button key={String(o.v)} onClick={()=>setForm(f=>({...f,overnight:o.v}))} style={{ flex:1, padding:'10px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:form.overnight===o.v?'rgba(255,215,0,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${form.overnight===o.v?'rgba(255,215,0,0.35)':'rgba(255,255,255,0.10)'}`, color:form.overnight===o.v?'rgba(255,215,0,0.90)':'rgba(255,255,255,0.40)' }}>{o.l}</button>
+                        <button key={String(o.v)} onClick={()=>setForm(f=>({...f,overnight:o.v}))} style={{ flex:1, padding:'10px', borderRadius:'9px', fontSize:'12px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:form.overnight===o.v?'rgba(242,154,19,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${form.overnight===o.v?'rgba(242,154,19,0.35)':'rgba(255,255,255,0.10)'}`, color:form.overnight===o.v?'rgba(242,154,19,0.90)':'rgba(255,255,255,0.40)' }}>{o.l}</button>
                       ))}
                     </div>
                   )}
@@ -462,13 +462,13 @@ export default function Bookings() {
               </div>
 
               {/* Manual payment details */}
-              <div style={{ background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', borderRadius:'10px', padding:'14px 16px', marginTop:'16px' }}>
-                <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(255,215,0,0.55)', letterSpacing:'0.8px', textTransform:'uppercase', marginBottom:'12px' }}>Payment Details</div>
+              <div style={{ background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', borderRadius:'10px', padding:'14px 16px', marginTop:'16px' }}>
+                <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(242,154,19,0.55)', letterSpacing:'0.8px', textTransform:'uppercase', marginBottom:'12px' }}>Payment Details</div>
                 <div style={{ marginBottom:'10px' }}>
                   <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.55)', marginBottom:'5px', fontWeight:500 }}>Daily hire charge (KES)</div>
                   <input type="number" value={form.daily_charge} onChange={e=>setForm(f=>({...f,daily_charge:e.target.value}))}
                     placeholder="e.g. 8,000"
-                    style={{ width:'100%', padding:'9px 12px', borderRadius:'9px', fontSize:'15px', background:'rgba(255,255,255,0.07)', border:'1px solid rgba(255,215,0,0.25)', color:'rgba(255,255,255,0.92)', outline:'none', fontFamily:'inherit', fontWeight:600 }} />
+                    style={{ width:'100%', padding:'9px 12px', borderRadius:'9px', fontSize:'15px', background:'rgba(255,255,255,0.07)', border:'1px solid rgba(242,154,19,0.25)', color:'rgba(255,255,255,0.92)', outline:'none', fontFamily:'inherit', fontWeight:600 }} />
                 </div>
                 <div>
                   <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.55)', marginBottom:'5px', fontWeight:500 }}>Hire deposit paid (KES)</div>
@@ -480,7 +480,7 @@ export default function Bookings() {
 
               <div style={{ display:'flex', gap:'12px', marginTop:'24px' }}>
                 <button onClick={() => setShowAdd(false)} style={{ flex:1, padding:'13px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-                <button onClick={saveBooking} disabled={saving} style={{ flex:2, padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'rgba(255,215,0,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving ? 'Saving...' : 'Confirm Booking'}</button>
+                <button onClick={saveBooking} disabled={saving} style={{ flex:2, padding:'13px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.38)', color:'rgba(242,154,19,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving ? 'Saving...' : 'Confirm Booking'}</button>
               </div>
             </div>
           </div>

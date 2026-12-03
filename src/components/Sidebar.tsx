@@ -68,8 +68,8 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
         style={{
           width: '232px',
           minWidth: '232px',
-          background: '#0F1E2E',
-          borderRight: '1.5px solid rgba(255,215,0,0.13)',
+          background: '#072A22',
+          borderRight: '1.5px solid rgba(242,154,19,0.13)',
         }}
       >
         {/* Logo Zone */}
@@ -77,7 +77,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
           className="flex items-center gap-[13px] flex-shrink-0"
           style={{
             padding: '24px 18px 20px',
-            borderBottom: '1px solid rgba(255,215,0,0.10)',
+            borderBottom: '1px solid rgba(242,154,19,0.10)',
           }}
         >
           {/* Logo with glow */}
@@ -86,7 +86,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
             <div
               className="absolute inset-[-10px] rounded-full pointer-events-none"
               style={{
-                background: 'radial-gradient(circle, rgba(255,215,0,0.28) 0%, rgba(255,149,0,0.10) 50%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(242,154,19,0.28) 0%, rgba(242,154,19,0.10) 50%, transparent 70%)',
                 animation: 'logoPulse 3s ease-in-out infinite',
               }}
             />
@@ -97,8 +97,8 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
               alt="PSK Safaris"
               className="w-12 h-12 rounded-full relative z-10"
               style={{
-                border: '2px solid rgba(255,215,0,0.55)',
-                boxShadow: '0 0 22px rgba(255,215,0,0.28), 0 2px 8px rgba(0,0,0,0.35)',
+                border: '2px solid rgba(242,154,19,0.55)',
+                boxShadow: '0 0 22px rgba(242,154,19,0.28), 0 2px 8px rgba(0,0,0,0.35)',
               }}
             />
           </div>
@@ -108,7 +108,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
             <div className="text-[14px] font-bold" style={{ color: 'rgba(255,255,255,0.95)' }}>
               PSK Safaris
             </div>
-            <div className="text-[10px] mt-[3px]" style={{ color: 'rgba(255,215,0,0.55)' }}>
+            <div className="text-[10px] mt-[3px]" style={{ color: 'rgba(242,154,19,0.55)' }}>
               Admin Platform
             </div>
           </div>
@@ -120,7 +120,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
           style={{
             margin: '12px 14px 14px',
             background: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,215,0,0.16)',
+            border: '1px solid rgba(242,154,19,0.16)',
           }}
         onClick={() => setBranchOpen(o => !o)}
         >
@@ -128,8 +128,8 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
             <div
               className="w-[6px] h-[6px] rounded-full flex-shrink-0"
               style={{
-                background: '#FFD700',
-                boxShadow: '0 0 7px rgba(255,215,0,0.65)',
+                background: '#F29A13',
+                boxShadow: '0 0 7px rgba(242,154,19,0.65)',
               }}
             />
             <span className="text-[11.5px] truncate" style={{ color: 'rgba(255,255,255,0.80)' }}>
@@ -146,8 +146,8 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
             style={{
               position:'absolute', top:'100%', left:0, right:0, marginTop:'4px',
               borderRadius:'9px', overflow:'hidden', zIndex:50,
-              background: '#0F1E2E',
-              border: '1px solid rgba(255,215,0,0.16)',
+              background: '#072A22',
+              border: '1px solid rgba(242,154,19,0.16)',
               boxShadow: '0 8px 24px rgba(0,0,0,0.50)',
             }}
           >
@@ -157,8 +157,8 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
                 onClick={() => setCurrentBranch(id as 'eldoret' | 'kisumu')}
                 className="w-full text-left px-3 py-2 text-[11px] transition"
                 style={{
-                  color: currentBranch === id ? 'rgba(255,215,0,0.95)' : 'rgba(255,255,255,0.55)',
-                  background: currentBranch === id ? 'rgba(255,215,0,0.13)' : 'transparent',
+                  color: currentBranch === id ? 'rgba(242,154,19,0.95)' : 'rgba(255,255,255,0.55)',
+                  background: currentBranch === id ? 'rgba(242,154,19,0.13)' : 'transparent',
                 }}
               >
                 {label}
@@ -179,8 +179,8 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
             className="w-full flex items-center gap-[10px] px-3 py-[10px] rounded-[9px] border border-transparent transition-all text-[12.5px] font-normal relative"
             style={{
               color: location.pathname === '/' ? 'rgba(255,255,255,0.98)' : 'rgba(255,255,255,0.65)',
-              background: location.pathname === '/' ? 'rgba(255,215,0,0.13)' : 'transparent',
-              borderColor: location.pathname === '/' ? 'rgba(255,215,0,0.20)' : 'transparent',
+              background: location.pathname === '/' ? 'rgba(242,154,19,0.13)' : 'transparent',
+              borderColor: location.pathname === '/' ? 'rgba(242,154,19,0.20)' : 'transparent',
               fontWeight: location.pathname === '/' ? 600 : 400,
             }}
           >
@@ -188,18 +188,16 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
               <div
                 className="absolute left-0 top-[16%] bottom-[16%] w-[3px] rounded-[2px]"
                 style={{
-                  background: 'linear-gradient(180deg, #FFD700, #FF9500)',
+                  background: 'linear-gradient(180deg, #F29A13, #F29A13)',
                 }}
               />
             )}
             <span>Home</span>
           </button>
 
-          {(websiteAccess || websiteEnabled) && <button className="w-full text-left px-3 py-2 text-white" onClick={()=>navigate('/website-operations')}>Website Operations</button>}
-          {studioAccess && <button className="w-full text-left px-3 py-2 text-white" onClick={()=>navigate('/studio')}>PSK Studio</button>}
           {technicalAccess && <button className="w-full text-left px-3 py-2 text-white" onClick={()=>navigate('/technical-console')}>Technical console</button>}
           {/* Categories */}
-          {NAVIGATION_STRUCTURE.filter(c => c.id !== 'home' && !(c.id === 'finance' && ['manager','intern','social_media'].includes(userRole))).map(category => {
+          {NAVIGATION_STRUCTURE.filter(c => c.id !== 'home' && c.id !== 'intelligence' && !(c.id === 'finance' && ['manager','intern','social_media'].includes(userRole))).map(category => {
             const isOpen = openCategory === category.id
             const isCategoryActive = getCategoryActive(category.id)
 
@@ -211,8 +209,8 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
                   className="w-full flex items-center gap-[10px] px-3 py-[10px] rounded-[9px] border border-transparent transition-all text-[12.5px] font-normal relative"
             style={{
               color: isCategoryActive ? 'rgba(255,255,255,0.98)' : 'rgba(255,255,255,0.65)',
-                    background: isCategoryActive ? 'rgba(255,215,0,0.13)' : 'transparent',
-                    borderColor: isCategoryActive ? 'rgba(255,215,0,0.20)' : 'transparent',
+                    background: isCategoryActive ? 'rgba(242,154,19,0.13)' : 'transparent',
+                    borderColor: isCategoryActive ? 'rgba(242,154,19,0.20)' : 'transparent',
                     fontWeight: isCategoryActive ? 600 : 400,
                   }}
                 >
@@ -220,7 +218,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
                     <div
                       className="absolute left-0 top-[16%] bottom-[16%] w-[3px] rounded-[2px]"
                       style={{
-                        background: 'linear-gradient(180deg, #FFD700, #FF9500)',
+                        background: 'linear-gradient(180deg, #F29A13, #F29A13)',
                       }}
                     />
                   )}
@@ -257,9 +255,9 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
                           onClick={() => handleSubcategoryClick(sub.route)}
                           className="w-full flex items-center gap-2 px-[11px] py-[8px] rounded-[7px] text-[13px] mb-[1px] border-l-2 transition-all"
             style={{
-              color: isSubcategoryActive(sub.route) ? 'rgba(255,215,0,0.95)' : 'rgba(255,255,255,0.58)',
-              background: isSubcategoryActive(sub.route) ? 'rgba(255,215,0,0.13)' : 'transparent',
-              borderLeftColor: isSubcategoryActive(sub.route) ? 'rgba(255,215,0,0.45)' : 'rgba(255,255,255,0.12)',
+              color: isSubcategoryActive(sub.route) ? 'rgba(242,154,19,0.95)' : 'rgba(255,255,255,0.58)',
+              background: isSubcategoryActive(sub.route) ? 'rgba(242,154,19,0.13)' : 'transparent',
+              borderLeftColor: isSubcategoryActive(sub.route) ? 'rgba(242,154,19,0.45)' : 'rgba(255,255,255,0.12)',
                             fontWeight: isSubcategoryActive(sub.route) ? 500 : 400,
                           }}
                         >
@@ -268,7 +266,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
                             <span
                               className="text-[8px] font-bold px-[6px] py-[2px] rounded-[7px]"
                               style={{
-                                background: sub.badgeColor === 'red' ? 'rgba(231,76,60,0.18)' : 'rgba(255,149,0,0.16)',
+                                background: sub.badgeColor === 'red' ? 'rgba(231,76,60,0.18)' : 'rgba(242,154,19,0.16)',
                                 color: sub.badgeColor === 'red' ? 'rgba(239,120,120,0.95)' : 'rgba(255,183,50,0.95)',
                               }}
                             >
@@ -283,6 +281,21 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
               </div>
             )
           })}
+          {(websiteAccess || studioAccess || websiteEnabled) && (
+            <button
+              data-testid="nav-website-operations"
+              onClick={() => navigate('/website-operations')}
+              className="w-full flex items-center gap-[10px] px-3 py-[10px] rounded-[9px] border border-transparent transition-all relative"
+              style={{
+                fontSize: '14px', fontWeight: 600,
+                color: location.pathname.startsWith('/website-operations') || location.pathname === '/studio' ? '#fff' : 'rgba(255,255,255,0.92)',
+                background: location.pathname.startsWith('/website-operations') || location.pathname === '/studio' ? 'rgba(242,154,19,0.18)' : 'transparent',
+                borderColor: location.pathname.startsWith('/website-operations') || location.pathname === '/studio' ? 'rgba(242,154,19,0.35)' : 'transparent',
+              }}
+            >
+              <span className="flex-1 text-left">Website Operations</span>
+            </button>
+          )}
         </nav>
 
 
@@ -296,7 +309,7 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
               {/* Backdrop */}
               <div onClick={()=>setPopoverOpen(false)} style={{ position:'fixed', inset:0, zIndex:49 }} />
               {/* Menu */}
-              <div style={{ position:'absolute', bottom:'calc(100% + 6px)', left:'12px', right:'12px', zIndex:50, background:'#0F1E2E', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'12px', boxShadow:'0 8px 32px rgba(0,0,0,0.50)', overflow:'hidden' }}>
+              <div style={{ position:'absolute', bottom:'calc(100% + 6px)', left:'12px', right:'12px', zIndex:50, background:'#072A22', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'12px', boxShadow:'0 8px 32px rgba(0,0,0,0.50)', overflow:'hidden' }}>
                 <button onClick={()=>{ setPopoverOpen(false); setProfileOpen(true) }}
                   style={{ width:'100%', display:'flex', alignItems:'center', gap:'10px', padding:'11px 14px', background:'transparent', border:'none', cursor:'pointer', fontFamily:'inherit', color:'rgba(255,255,255,0.80)', fontSize:'13px', fontWeight:500, textAlign:'left', borderBottom:'1px solid rgba(255,255,255,0.07)' }}
                   onMouseEnter={e=>(e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.05)'}
@@ -318,11 +331,11 @@ export default function Sidebar({ userRole = 'owner', onLogout, userName = '', u
           {/* Avatar row */}
           <button
             onClick={() => setPopoverOpen(o => !o)}
-            style={{ width:'100%', display:'flex', alignItems:'center', gap:'10px', padding:'8px 10px', borderRadius:'10px', background: popoverOpen ? 'rgba(255,215,0,0.08)' : 'rgba(255,255,255,0.04)', border:`1px solid ${popoverOpen ? 'rgba(255,215,0,0.25)' : 'rgba(255,255,255,0.08)'}`, cursor:'pointer', fontFamily:'inherit', transition:'all 0.15s' }}
+            style={{ width:'100%', display:'flex', alignItems:'center', gap:'10px', padding:'8px 10px', borderRadius:'10px', background: popoverOpen ? 'rgba(242,154,19,0.08)' : 'rgba(255,255,255,0.04)', border:`1px solid ${popoverOpen ? 'rgba(242,154,19,0.25)' : 'rgba(255,255,255,0.08)'}`, cursor:'pointer', fontFamily:'inherit', transition:'all 0.15s' }}
             onMouseEnter={e=>{ if(!popoverOpen){ const el=e.currentTarget; el.style.background='rgba(255,255,255,0.07)'; el.style.borderColor='rgba(255,255,255,0.14)' }}}
             onMouseLeave={e=>{ if(!popoverOpen){ const el=e.currentTarget; el.style.background='rgba(255,255,255,0.04)'; el.style.borderColor='rgba(255,255,255,0.08)' }}}
           >
-            <div style={{ width:'30px', height:'30px', borderRadius:'50%', flexShrink:0, background:'rgba(255,215,0,0.15)', border:'1.5px solid rgba(255,215,0,0.40)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', fontWeight:800, color:'rgba(255,215,0,0.90)' }}>
+            <div style={{ width:'30px', height:'30px', borderRadius:'50%', flexShrink:0, background:'rgba(242,154,19,0.15)', border:'1.5px solid rgba(242,154,19,0.40)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', fontWeight:800, color:'rgba(242,154,19,0.90)' }}>
               {(userName || 'U').split(' ').map((w:string) => w[0]).join('').toUpperCase().slice(0,2)}
             </div>
             <div style={{ flex:1, textAlign:'left', overflow:'hidden' }}>

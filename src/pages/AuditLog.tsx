@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
@@ -23,7 +23,7 @@ const ACTION_COLORS: Record<string,{color:string;bg:string;border:string}> = {
   updated:  { color:'rgba(100,181,246,0.95)', bg:'rgba(100,181,246,0.08)', border:'rgba(100,181,246,0.25)' },
   deleted:  { color:'rgba(239,154,154,0.90)', bg:'rgba(231,76,60,0.07)',   border:'rgba(231,76,60,0.18)'   },
   accessed: { color:'rgba(255,183,77,0.90)',  bg:'rgba(255,183,77,0.08)',  border:'rgba(255,183,77,0.25)'  },
-  paid:     { color:'rgba(255,215,0,0.90)',   bg:'rgba(255,215,0,0.08)',   border:'rgba(255,215,0,0.25)'   },
+  paid:     { color:'rgba(242,154,19,0.90)',   bg:'rgba(242,154,19,0.08)',   border:'rgba(242,154,19,0.25)'   },
   matched:  { color:'rgba(206,147,216,0.90)', bg:'rgba(206,147,216,0.08)', border:'rgba(206,147,216,0.25)' },
 }
 
@@ -68,7 +68,7 @@ export default function AuditLog() {
     const activity: any[] = []
     ;(b.data||[]).forEach(x=>activity.push({ time:x.created_at, icon:'📅', action:'Booking created', detail:`${x.booking_ref} — Status: ${x.status}`, color:'rgba(100,181,246,0.90)' }))
     ;(c.data||[]).forEach(x=>activity.push({ time:x.created_at, icon:'👥', action:'Client registered', detail:`${x.name} (${x.type})`, color:'rgba(129,199,132,0.90)' }))
-    ;(v.data||[]).forEach(x=>activity.push({ time:x.created_at, icon:'🚗', action:'Vehicle registered', detail:`${x.reg} — ${x.make} ${x.model}`, color:'rgba(255,215,0,0.85)' }))
+    ;(v.data||[]).forEach(x=>activity.push({ time:x.created_at, icon:'🚗', action:'Vehicle registered', detail:`${x.reg} — ${x.make} ${x.model}`, color:'rgba(242,154,19,0.85)' }))
     ;(d.data||[]).forEach(x=>activity.push({ time:x.created_at, icon:'🧑‍✈️', action:'Driver added', detail:x.name, color:'rgba(206,147,216,0.90)' }))
     ;(docs.data||[]).forEach(x=>activity.push({ time:x.created_at, icon:'📄', action:`${x.doc_type} created`, detail:`${x.doc_ref} — ${x.client_name}`, color:'rgba(255,183,77,0.90)' }))
     ;(e.data||[]).forEach(x=>activity.push({ time:x.created_at, icon:'💸', action:'Expense logged', detail:`${x.description} — KES ${x.amount?.toLocaleString()}`, color:'rgba(255,183,77,0.80)' }))
@@ -86,11 +86,11 @@ export default function AuditLog() {
 
   return (
     <div style={{ padding:'24px 28px 28px' }}>
-      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
-        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
-        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
+        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
+        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       <div style={{ fontSize:'17px', fontWeight:700, color:'rgba(255,255,255,0.92)', marginBottom:'4px' }}>Audit Log</div>
@@ -175,7 +175,7 @@ create policy "open" on audit_log for all
                     <td style={{ padding:'11px 12px', fontSize:'11px', color:'rgba(255,255,255,0.45)', whiteSpace:'nowrap' }}>{e.created_at ? new Date(e.created_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '—'}</td>
                     <td style={{ padding:'11px 12px' }}><span style={{ fontSize:'10px', fontWeight:600, padding:'2px 8px', borderRadius:'20px', color:ac.color, background:ac.bg, border:`1px solid ${ac.border}` }}>{e.action}</span></td>
                     <td style={{ padding:'11px 12px', fontSize:'11px', color:'rgba(255,255,255,0.55)' }}>{TABLE_ICONS[e.table_name]||'📋'} {e.table_name}</td>
-                    <td style={{ padding:'11px 12px', fontSize:'11px', fontWeight:600, color:'rgba(255,215,0,0.70)' }}>{e.record_ref||'—'}</td>
+                    <td style={{ padding:'11px 12px', fontSize:'11px', fontWeight:600, color:'rgba(242,154,19,0.70)' }}>{e.record_ref||'—'}</td>
                     <td style={{ padding:'11px 12px', fontSize:'11px', color:'rgba(255,255,255,0.55)' }}>{e.user_name||'System'}</td>
                     <td style={{ padding:'11px 12px', fontSize:'11px', color:'rgba(255,255,255,0.40)' }}>{e.branch||'—'}</td>
                     <td style={{ padding:'11px 12px', fontSize:'11px', color:'rgba(255,255,255,0.40)', maxWidth:'200px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{e.details||'—'}</td>

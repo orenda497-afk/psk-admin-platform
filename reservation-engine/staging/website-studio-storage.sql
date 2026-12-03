@@ -3,8 +3,8 @@
 -- Unpublished photographs therefore never exist in a publicly readable location.
 begin;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values
- ('studio-private','studio-private',false,8388608,array['image/jpeg','image/png','image/webp']),
- ('studio-public','studio-public',true,8388608,array['image/jpeg','image/png','image/webp'])
+ ('studio-private','studio-private',false,41943040,array['image/jpeg','image/png','image/webp','video/mp4','video/webm']),
+ ('studio-public','studio-public',true,41943040,array['image/jpeg','image/png','image/webp','video/mp4','video/webm'])
 on conflict(id) do update set public=excluded.public,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 drop policy if exists studio_private_insert on storage.objects;
 drop policy if exists studio_private_select on storage.objects;

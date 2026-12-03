@@ -32,7 +32,7 @@ export default function CategoryOverview({ emoji, iconImg, title, description, b
               width: '96px',
               height: '96px',
               objectFit: 'contain',
-              filter: 'drop-shadow(0 6px 18px rgba(0,0,0,0.45)) drop-shadow(0 0 22px rgba(255,215,0,0.18))',
+              filter: 'drop-shadow(0 6px 18px rgba(0,0,0,0.45)) drop-shadow(0 0 22px rgba(242,154,19,0.18))',
             }}
           />
         ) : (

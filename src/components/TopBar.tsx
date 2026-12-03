@@ -59,7 +59,7 @@ export default function TopBar({ currentBranch = 'eldoret' }: TopBarProps) {
   return (
     <header style={{
       minHeight: '68px', padding: '0 28px',
-      background: '#0F1E2E',
+      background: '#072A22',
       borderBottom: '1px solid rgba(255,255,255,0.10)',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       flexShrink: 0,
@@ -77,8 +77,8 @@ export default function TopBar({ currentBranch = 'eldoret' }: TopBarProps) {
       {/* Right */}
       <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
         {/* Branch pill */}
-        <div style={{ display:'flex', alignItems:'center', gap:'7px', fontSize:'11.5px', color:'#CBD5E1', fontWeight:600, background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.22)', borderRadius:'8px', padding:'7px 14px' }}>
-          <div style={{ width:'6px', height:'6px', borderRadius:'50%', background:'#FFD700', boxShadow:'0 0 7px rgba(255,215,0,0.65)', flexShrink:0 }} />
+        <div style={{ display:'flex', alignItems:'center', gap:'7px', fontSize:'11.5px', color:'#CBD5E1', fontWeight:600, background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.22)', borderRadius:'8px', padding:'7px 14px' }}>
+          <div style={{ width:'6px', height:'6px', borderRadius:'50%', background:'#F29A13', boxShadow:'0 0 7px rgba(242,154,19,0.65)', flexShrink:0 }} />
           {branchLabel}
         </div>
 
@@ -97,10 +97,10 @@ export default function TopBar({ currentBranch = 'eldoret' }: TopBarProps) {
           onClick={handleNewBooking}
           style={{
             height:'38px', padding:'0 20px',
-            background:'linear-gradient(135deg, rgba(255,215,0,0.18), rgba(255,149,0,0.10))',
-            border:'1.5px solid rgba(255,215,0,0.38)',
+            background:'linear-gradient(135deg, rgba(242,154,19,0.18), rgba(242,154,19,0.10))',
+            border:'1.5px solid rgba(242,154,19,0.38)',
             borderRadius:'10px',
-            color:'rgba(255,215,0,0.98)',
+            color:'rgba(242,154,19,0.98)',
             fontSize:'12px', fontWeight:700,
             cursor:'pointer', fontFamily:'inherit',
             whiteSpace:'nowrap',

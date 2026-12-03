@@ -111,7 +111,7 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
             <div 
               className="w-16 h-16 rounded-full"
               style={{
-                background: 'radial-gradient(circle, rgba(255,215,0,0.32), rgba(255,149,0,0.12) 50%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(242,154,19,0.32), rgba(242,154,19,0.12) 50%, transparent 70%)',
                 animation: 'pulse 3s ease-in-out infinite'
               }}
             />
@@ -123,8 +123,8 @@ export default function FinancePINLock({ onUnlock, onCancel }: FinancePINLockPro
             alt="PSK Safaris"
             className="w-16 h-16 rounded-full relative z-10"
             style={{
-              border: '2px solid rgba(255,215,0,0.45)',
-              boxShadow: '0 0 24px rgba(255,215,0,0.25)',
+              border: '2px solid rgba(242,154,19,0.45)',
+              boxShadow: '0 0 24px rgba(242,154,19,0.25)',
               objectFit: 'cover',
               background: 'rgba(0,0,0,0.3)',
             }}

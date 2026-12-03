@@ -1,8 +1,13 @@
 // Adapter for a dedicated, configured Supabase Auth client. No service keys in browser.
+// Routine Website Operations and PSK Studio work needs only a signed-in, authorised session. Sensitive actions (staff administration, finance,
+// refunds, system access) additionally need two-step verification (aal2). The browser check below is a convenience; the database (digital_can) is the authority.
+export const SENSITIVE_ACTIONS = Object.freeze(['staff.manage', 'finance.read', 'refund.approve', 'refund.request', 'system.health', 'system.maintain'])
 export function staffAuth(client) {
  async function check(action) {
-  const {data,error}=await client.auth.mfa.getAuthenticatorAssuranceLevel();
-  if(error||data?.currentLevel!=='aal2') return false;
+  if (SENSITIVE_ACTIONS.includes(action)) {
+   const {data,error}=await client.auth.mfa.getAuthenticatorAssuranceLevel();
+   if(error||data?.currentLevel!=='aal2') return false;
+  }
   const r=await client.rpc('digital_can',{p_action:action});
   return !r.error&&r.data===true;
  }

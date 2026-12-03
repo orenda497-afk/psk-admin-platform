@@ -20,9 +20,9 @@ begin
  select string_agg(p.oid::regprocedure::text,', ') into bad from pg_proc p join pg_namespace n on n.oid=p.pronamespace
   where n.nspname in ('reservation_private','digital_private') and p.prokind='f' and has_function_privilege('authenticated',p.oid,'execute');
  if bad is not null then raise exception 'VERIFY FAILED: signed-in users can execute private functions: %',bad; end if;
- -- 1b. PSK Studio: the ONE anonymous function is the published-photos list, and it exposes exactly four columns of published rows
+ -- 1b. PSK Studio: the ONE anonymous function is the published-photos list, and it exposes exactly five columns of published rows
  if not exists(select 1 from pg_proc p where p.proname='studio_published' and p.prosecdef and p.provolatile='s' and has_function_privilege('anon',p.oid,'execute')) then raise exception 'VERIFY FAILED: studio_published missing or not anon-callable security definer'; end if;
- if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='studio_published' and array_length(p.proargnames,1)=4)<>1 then raise exception 'VERIFY FAILED: studio_published must return exactly four columns'; end if;
+ if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='studio_published' and array_length(p.proargnames,1)=5)<>1 then raise exception 'VERIFY FAILED: studio_published must return exactly five columns'; end if;
  if has_schema_privilege('anon','studio_private','usage') or has_schema_privilege('authenticated','studio_private','usage') then raise exception 'VERIFY FAILED: studio_private is open to API roles'; end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='studio_private' and c.relkind in ('r','v','S') and (has_table_privilege('anon',c.oid,'select,insert,update,delete') or has_table_privilege('authenticated',c.oid,'select,insert,update,delete'))) then raise exception 'VERIFY FAILED: API roles hold privileges on studio tables'; end if;
  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='studio_private' and c.relkind='r' and not c.relrowsecurity) then raise exception 'VERIFY FAILED: row level security is off on a studio table'; end if;

@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import DocumentEditor from '../components/DocumentEditor'
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
@@ -199,23 +199,23 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
 
   return (
     <div style={{ padding:'24px 28px 28px' }}>
-      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
-        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
-        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
+        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
+        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       {/* Tab bar */}
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'18px', flexWrap:'wrap', gap:'10px' }}>
         <div style={{ display:'flex', gap:'6px', flexWrap:'wrap' }}>
           {TABS.map(t => (
-            <button key={t.id} onClick={()=>setTab(t.id)} style={{ padding:'7px 16px', borderRadius:'20px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:tab===t.id?'rgba(255,215,0,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${tab===t.id?'rgba(255,215,0,0.35)':'rgba(255,255,255,0.10)'}`, color:tab===t.id?'rgba(255,215,0,0.90)':'rgba(255,255,255,0.40)' }}>{t.label}</button>
+            <button key={t.id} onClick={()=>setTab(t.id)} style={{ padding:'7px 16px', borderRadius:'20px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:tab===t.id?'rgba(242,154,19,0.12)':'rgba(255,255,255,0.05)', border:`1px solid ${tab===t.id?'rgba(242,154,19,0.35)':'rgba(255,255,255,0.10)'}`, color:tab===t.id?'rgba(242,154,19,0.90)':'rgba(255,255,255,0.40)' }}>{t.label}</button>
           ))}
         </div>
         <div style={{ display:'flex', gap:'8px' }}>
-          {tab === 'vehicles' && <button onClick={()=>navigate('/registry')} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Register vehicle</button>}
-          {tab === 'maintenance' && <button onClick={()=>setShowSvc(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,183,77,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,183,77,0.32)', color:'rgba(255,183,77,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🔧 Log service</button>}
+          {tab === 'vehicles' && <button onClick={()=>navigate('/registry')} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Register vehicle</button>}
+          {tab === 'maintenance' && <button onClick={()=>setShowSvc(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,183,77,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(255,183,77,0.32)', color:'rgba(255,183,77,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🔧 Log service</button>}
           {tab === 'fuel' && <button onClick={()=>setShowFuel(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(100,181,246,0.16),rgba(27,77,92,0.09))', border:'1.5px solid rgba(100,181,246,0.32)', color:'rgba(100,181,246,0.95)', cursor:'pointer', fontFamily:'inherit' }}>⛽ Log fuel</button>}
           {tab === 'compliance' && <button onClick={()=>navigate('/reminders')} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>🔔 View reminders</button>}
         </div>
@@ -230,7 +230,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
               <div style={{ fontSize:'36px', marginBottom:'14px' }}>🚗</div>
               <div style={{ fontSize:'15px', fontWeight:600, color:'rgba(255,255,255,0.50)', marginBottom:'8px' }}>No vehicles registered</div>
               <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.28)', marginBottom:'20px' }}>Register vehicles from the Registry Board</div>
-              <button onClick={()=>navigate('/registry')} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>Go to Registry Board →</button>
+              <button onClick={()=>navigate('/registry')} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>Go to Registry Board →</button>
             </div>
           ) : (
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
@@ -256,7 +256,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                         <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.80)' }}>{v.make} {v.model}</div>
                         <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)', marginTop:'1px' }}>{v.year} · {v.colour} · {v.seats} seats</div>
                       </td>
-                      <td style={{ padding:'11px 10px' }}><div style={{ fontSize:'11px', color:'rgba(255,215,0,0.65)' }}>{v.vehicle_class || '—'}</div></td>
+                      <td style={{ padding:'11px 10px' }}><div style={{ fontSize:'11px', color:'rgba(242,154,19,0.65)' }}>{v.vehicle_class || '—'}</div></td>
                       <td style={{ padding:'11px 10px' }}><span style={{ fontSize:'10px', fontWeight:600, padding:'3px 8px', borderRadius:'20px', color:sc.color, background:sc.bg, border:`1px solid ${sc.border}`, whiteSpace:'nowrap' }}>{sc.label}</span></td>
                       <td style={{ padding:'11px 10px' }}>
                         <div style={{ display:'flex', alignItems:'center', gap:'5px' }}>
@@ -273,7 +273,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                       <td style={{ padding:'11px 10px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.45)' }}>{v.odometer?v.odometer.toLocaleString()+' km':'—'}</div></td>
                       <td style={{ padding:'11px 10px' }}>
                         <div style={{ display:'flex', gap:'5px' }}>
-                          <button onClick={e=>{e.stopPropagation();setSelectedV(v)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.22)', color:'rgba(255,215,0,0.80)', cursor:'pointer', fontFamily:'inherit' }}>View</button>
+                          <button onClick={e=>{e.stopPropagation();setSelectedV(v)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'rgba(242,154,19,0.80)', cursor:'pointer', fontFamily:'inherit' }}>View</button>
                           <button onClick={e=>{e.stopPropagation();setSvcForm(f=>({...f,vehicle_id:v.id}));setShowSvc(true)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(255,183,77,0.08)', border:'1px solid rgba(255,183,77,0.22)', color:'rgba(255,183,77,0.80)', cursor:'pointer', fontFamily:'inherit' }}>🔧</button>
                           <button onClick={e=>{e.stopPropagation();setFuelForm(f=>({...f,vehicle_id:v.id}));setShowFuel(true)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(100,181,246,0.08)', border:'1px solid rgba(100,181,246,0.22)', color:'rgba(100,181,246,0.80)', cursor:'pointer', fontFamily:'inherit' }}>⛽</button>
                         </div>
@@ -296,7 +296,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
               <div style={{ fontSize:'36px', marginBottom:'14px' }}>🔧</div>
               <div style={{ fontSize:'15px', fontWeight:600, color:'rgba(255,255,255,0.50)', marginBottom:'8px' }}>No service records yet</div>
               <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.28)', marginBottom:'20px' }}>Log your first vehicle service to start tracking maintenance history</div>
-              <button onClick={()=>setShowSvc(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,183,77,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,183,77,0.32)', color:'rgba(255,183,77,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🔧 Log first service</button>
+              <button onClick={()=>setShowSvc(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,183,77,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(255,183,77,0.32)', color:'rgba(255,183,77,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🔧 Log first service</button>
             </div>
           ) : (
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
@@ -315,7 +315,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                       onMouseEnter={e=>(e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.03)'}
                       onMouseLeave={e=>(e.currentTarget as HTMLElement).style.background='transparent'}>
                       <td style={{ padding:'11px 12px', cursor:'pointer' }} onClick={e=>{e.stopPropagation();if(v){setSelectedV(v);setTab('maintenance')}}}>
-                        <div style={{ fontSize:'13px', fontWeight:700, color:'rgba(255,215,0,0.85)', textDecoration:'underline dotted' }}>{v?.reg || '—'}</div>
+                        <div style={{ fontSize:'13px', fontWeight:700, color:'rgba(242,154,19,0.85)', textDecoration:'underline dotted' }}>{v?.reg || '—'}</div>
                         <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)' }}>{v?.make} {v?.model}</div>
                       </td>
                       <td style={{ padding:'11px 12px' }}>
@@ -324,7 +324,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                       <td style={{ padding:'11px 12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.60)' }}>{s.service_date ? new Date(s.service_date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '—'}</div></td>
                       <td style={{ padding:'11px 12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.50)' }}>{s.odometer_at_service ? s.odometer_at_service.toLocaleString()+' km' : '—'}</div></td>
                       <td style={{ padding:'11px 12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.60)' }}>{s.vendor || '—'}</div></td>
-                      <td style={{ padding:'11px 12px' }}><div style={{ fontSize:'11px', color:'rgba(255,215,0,0.65)' }}>{s.next_service_km ? s.next_service_km.toLocaleString()+' km' : '—'}</div></td>
+                      <td style={{ padding:'11px 12px' }}><div style={{ fontSize:'11px', color:'rgba(242,154,19,0.65)' }}>{s.next_service_km ? s.next_service_km.toLocaleString()+' km' : '—'}</div></td>
                       <td style={{ padding:'11px 12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.40)', maxWidth:'150px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{s.notes || '—'}</div></td>
                       <td style={{ padding:'11px 12px' }}>
                         {s.receipt_url ? (
@@ -374,7 +374,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                   setSelectedSvc(null)
                   setSelectedV(v)
                   setTimeout(()=>startEditVehicle(v), 100)
-                }} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,215,0,0.10)', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.90)', cursor:'pointer', fontFamily:'inherit' }}>
+                }} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(242,154,19,0.10)', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.90)', cursor:'pointer', fontFamily:'inherit' }}>
                   🚗 Edit Vehicle Details
                 </button>
               )}
@@ -388,7 +388,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                   const blob = new Blob([u8],{type:mime})
                   window.open(URL.createObjectURL(blob),'_blank')
                 } else window.open(url,'_blank')
-              }} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.35)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>
+              }} style={{ padding:'8px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>
                 🔍 Open full size
               </button>
               <button onClick={()=>{
@@ -471,7 +471,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
           {fuelLogs.length > 0 && (
             <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'12px', marginBottom:'16px' }}>
               {[
-                { label:'Fuel spend (this month)', value:`KES ${totalFuelMonth.toLocaleString()}`, color:'rgba(255,215,0,0.90)' },
+                { label:'Fuel spend (this month)', value:`KES ${totalFuelMonth.toLocaleString()}`, color:'rgba(242,154,19,0.90)' },
                 { label:'Litres (this month)',      value:`${totalLitresMonth.toFixed(1)} L`,         color:'rgba(100,181,246,0.90)' },
                 { label:'Avg KES/100km',            value: avgKes100 > 0 ? `KES ${Math.round(avgKes100)}` : '—', color:'rgba(255,183,77,0.90)' },
                 { label:'Total records',            value: String(fuelLogs.length),                   color:'rgba(129,199,132,0.90)' },
@@ -600,7 +600,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
               </tbody>
             </table>
           )}
-          <div style={{ marginTop:'16px', padding:'12px 14px', background:'rgba(255,215,0,0.05)', border:'1px solid rgba(255,215,0,0.15)', borderRadius:'10px', fontSize:'11px', color:'rgba(255,215,0,0.60)' }}>
+          <div style={{ marginTop:'16px', padding:'12px 14px', background:'rgba(242,154,19,0.05)', border:'1px solid rgba(242,154,19,0.15)', borderRadius:'10px', fontSize:'11px', color:'rgba(242,154,19,0.60)' }}>
             💡 To update document expiry dates, edit the vehicle in the Registry Board. Documents expiring within 30 days automatically appear in Reminders.
           </div>
         </div>
@@ -613,11 +613,11 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
           <div style={{ position:'relative', width:'440px', height:'100vh', background:'rgba(6,16,28,0.97)', backdropFilter:'blur(32px)', borderLeft:'1px solid rgba(255,255,255,0.12)', overflowY:'auto', zIndex:1, padding:'24px' }}>
             <div style={{ display:'flex', gap:'8px', marginBottom:'20px' }}>
               <button onClick={()=>{setSelectedV(null);setEditingV(false)}} style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'8px', padding:'6px 12px', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit' }}>✕ Close</button>
-              <button onClick={()=>startEditVehicle(selectedV)} style={{ background:'rgba(255,215,0,0.10)', border:'1px solid rgba(255,215,0,0.30)', borderRadius:'8px', padding:'6px 14px', color:'rgba(255,215,0,0.90)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', fontWeight:600 }}>✏️ Edit Vehicle</button>
+              <button onClick={()=>startEditVehicle(selectedV)} style={{ background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.30)', borderRadius:'8px', padding:'6px 14px', color:'rgba(242,154,19,0.90)', cursor:'pointer', fontSize:'12px', fontFamily:'inherit', fontWeight:600 }}>✏️ Edit Vehicle</button>
             </div>
             {editingV && (
-              <div style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,215,0,0.20)', borderRadius:'12px', padding:'16px', marginBottom:'16px' }}>
-                <div style={{ fontSize:'12px', fontWeight:700, color:'rgba(255,215,0,0.80)', marginBottom:'12px' }}>Edit Vehicle Details</div>
+              <div style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(242,154,19,0.20)', borderRadius:'12px', padding:'16px', marginBottom:'16px' }}>
+                <div style={{ fontSize:'12px', fontWeight:700, color:'rgba(242,154,19,0.80)', marginBottom:'12px' }}>Edit Vehicle Details</div>
                 {(['reg','make','model','year','colour','seats','vehicle_class','owner_name','odometer','insurance_expiry','inspection_expiry'] as const).map((key) => (
                   <div key={key} style={{ marginBottom:'8px' }}>
                     <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.40)', marginBottom:'3px', textTransform:'uppercase', letterSpacing:'0.5px' }}>{key.replace(/_/g,' ')}</div>
@@ -626,7 +626,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                   </div>
                 ))}
                 <div style={{ display:'flex', gap:'8px', marginTop:'12px' }}>
-                  <button onClick={saveEditVehicle} disabled={editSaving} style={{ flex:1, padding:'9px', borderRadius:'9px', fontSize:'12px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.35)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>{editSaving?'Saving...':'Save Changes'}</button>
+                  <button onClick={saveEditVehicle} disabled={editSaving} style={{ flex:1, padding:'9px', borderRadius:'9px', fontSize:'12px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>{editSaving?'Saving...':'Save Changes'}</button>
                   <button onClick={()=>setEditingV(false)} style={{ padding:'9px 16px', borderRadius:'9px', fontSize:'12px', background:'transparent', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.40)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
                 </div>
               </div>
@@ -660,7 +660,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
               ].map((r,i,arr) => (
                 <div key={i} style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderBottom:i<arr.length-1?'1px solid rgba(255,255,255,0.06)':'none' }}>
                   <span style={{ fontSize:'11px', color:'rgba(255,255,255,0.35)' }}>{r.label}</span>
-                  <span style={{ fontSize:'12px', fontWeight:500, color: (r as any).gold ? 'rgba(255,215,0,0.80)' : 'rgba(255,255,255,0.75)' }}>{r.value}</span>
+                  <span style={{ fontSize:'12px', fontWeight:500, color: (r as any).gold ? 'rgba(242,154,19,0.80)' : 'rgba(255,255,255,0.75)' }}>{r.value}</span>
                 </div>
               ))}
             </div>
@@ -702,8 +702,8 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
             <div style={{ display:'flex', gap:'8px', flexWrap:'wrap' }}>
               <button onClick={()=>{setSvcForm(f=>({...f,vehicle_id:selectedV.id}));setShowSvc(true)}} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,183,77,0.10)', border:'1px solid rgba(255,183,77,0.28)', color:'rgba(255,183,77,0.90)' }}>🔧 Log service</button>
               <button onClick={()=>{setFuelForm(f=>({...f,vehicle_id:selectedV.id}));setShowFuel(true)}} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'rgba(100,181,246,0.88)' }}>⛽ Log fuel</button>
-              <button onClick={()=>navigate('/bookings',{state:{openAdd:true,vehicleId:selectedV.id}})} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(255,215,0,0.14),rgba(255,149,0,0.08))', border:'1px solid rgba(255,215,0,0.28)', color:'rgba(255,215,0,0.90)' }}>+ New booking</button>
-              <div style={{ width:'100%', padding:'10px 12px', background:'rgba(255,215,0,0.05)', border:'1px solid rgba(255,215,0,0.15)', borderRadius:'9px', fontSize:'10px', color:'rgba(255,215,0,0.55)', marginTop:'4px' }}>
+              <button onClick={()=>navigate('/bookings',{state:{openAdd:true,vehicleId:selectedV.id}})} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(242,154,19,0.14),rgba(242,154,19,0.08))', border:'1px solid rgba(242,154,19,0.28)', color:'rgba(242,154,19,0.90)' }}>+ New booking</button>
+              <div style={{ width:'100%', padding:'10px 12px', background:'rgba(242,154,19,0.05)', border:'1px solid rgba(242,154,19,0.15)', borderRadius:'9px', fontSize:'10px', color:'rgba(242,154,19,0.55)', marginTop:'4px' }}>
                 🔒 Financial data for this vehicle lives in Finance → P&L by vehicle
               </div>
             </div>
@@ -736,18 +736,18 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                 <input type="file" accept="image/*,application/pdf" ref={receiptRef} onChange={e=>{ if(e.target.files?.[0]) { const r=new FileReader(); r.onload=ev=>{ setReceiptPhoto(ev.target?.result as string); setEditingReceiptPhoto(true) }; r.readAsDataURL(e.target.files![0]) }}} style={{ display:'none' }} />
                 <div style={{ display:'flex', gap:'8px', alignItems:'center' }}>
                   <button type="button" onClick={()=>receiptRef.current?.click()} style={{ padding:'7px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.14)', color:'rgba(255,255,255,0.55)' }}>📁 Upload receipt</button>
-                  {receiptPhoto && <button type="button" onClick={()=>setEditingReceiptPhoto(true)} style={{ padding:'7px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.20)', color:'rgba(255,215,0,0.75)' }}>✏️ Edit</button>}
+                  {receiptPhoto && <button type="button" onClick={()=>setEditingReceiptPhoto(true)} style={{ padding:'7px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.20)', color:'rgba(242,154,19,0.75)' }}>✏️ Edit</button>}
                   {receiptPhoto && <span style={{ fontSize:'11px', color:'rgba(129,199,132,0.90)' }}>✓ Receipt attached</span>}
                 </div>
               </div>
 
-              <div style={{ padding:'10px 12px', background:'rgba(255,215,0,0.05)', border:'1px solid rgba(255,215,0,0.15)', borderRadius:'9px', fontSize:'10px', color:'rgba(255,215,0,0.55)', marginBottom:'16px' }}>
+              <div style={{ padding:'10px 12px', background:'rgba(242,154,19,0.05)', border:'1px solid rgba(242,154,19,0.15)', borderRadius:'9px', fontSize:'10px', color:'rgba(242,154,19,0.55)', marginBottom:'16px' }}>
                 💡 Service cost goes to Finance → Expenses. Log it there to include in P&L calculations.
               </div>
 
               <div style={{ display:'flex', gap:'10px' }}>
                 <button onClick={()=>setShowSvc(false)} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-                <button onClick={saveService} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,183,77,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,183,77,0.38)', color:'rgba(255,183,77,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Service Record'}</button>
+                <button onClick={saveService} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,183,77,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(255,183,77,0.38)', color:'rgba(255,183,77,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Service Record'}</button>
               </div>
             </div>
           </div>
@@ -785,7 +785,7 @@ export default function PSKFleet({ defaultTab = 'vehicles' }: { defaultTab?: str
                 <input type="file" accept="image/*,application/pdf" ref={receiptRef} onChange={e=>{ if(e.target.files?.[0]) { const r=new FileReader(); r.onload=ev=>{ setReceiptPhoto(ev.target?.result as string); setEditingReceiptPhoto(true) }; r.readAsDataURL(e.target.files![0]) }}} style={{ display:'none' }} />
                 <div style={{ display:'flex', gap:'8px', alignItems:'center' }}>
                   <button type="button" onClick={()=>receiptRef.current?.click()} style={{ padding:'7px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.14)', color:'rgba(255,255,255,0.55)' }}>📁 Upload receipt</button>
-                  {receiptPhoto && <button type="button" onClick={()=>setEditingReceiptPhoto(true)} style={{ padding:'7px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.20)', color:'rgba(255,215,0,0.75)' }}>✏️ Edit</button>}
+                  {receiptPhoto && <button type="button" onClick={()=>setEditingReceiptPhoto(true)} style={{ padding:'7px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.20)', color:'rgba(242,154,19,0.75)' }}>✏️ Edit</button>}
                   {receiptPhoto && <span style={{ fontSize:'11px', color:'rgba(129,199,132,0.90)' }}>✓ Receipt attached</span>}
                 </div>
               </div>

@@ -5,7 +5,7 @@
 set -euo pipefail
 D=deploy/supabase-staging; S=reservation-engine/staging; REF=abcdefghijklmnopqrst
 GUARD=$(cat $D/src/guard.sql)
-CHAIN=(allocation digital-auth quotations customer-lifecycle website-overview-metrics website-requests website-pricing website-quote-links website-payments website-booking-confirmation website-notifications website-enquiries website-reports website-technical website-enquiry-retention website-studio)
+CHAIN=(allocation digital-auth quotations customer-lifecycle website-overview-metrics website-requests website-pricing website-quote-links website-payments website-booking-confirmation website-notifications website-enquiries website-reports website-technical website-enquiry-retention website-studio website-studio-media website-dashboard)
 # 0. guarded copies of the hand-written files: the shared guard text is inserted where the source says @GUARD@
 for n in 01-prerequisites 04-owner-setup 05-staging-dashboard-login 06-studio-storage; do awk -v g="$(cat $D/src/guard.sql)" '$0=="-- @GUARD@"{print g;next}{print}' $D/src/$n.sql > $D/$n.sql; done
 # 1. one atomic migration: each source file's own begin/commit is removed and the whole is wrapped once

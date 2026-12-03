@@ -28,8 +28,10 @@ async function run({ html = withStudio, rows, rpcStatus = 200, missing = [], rpc
   })
   await page.goto('https://site.test/'); await page.waitForTimeout(hang ? 200 : 600)
   const state = await page.evaluate(() => [...document.getElementById('psk-vision-board').shadowRoot.querySelectorAll('.photo')].map((b) => ({ src: b.querySelector('img').src.slice(0, 200), alt: b.querySelector('img').alt, cap: b.querySelector('span').textContent, label: b.getAttribute('aria-label') })))
-  await browser.close(); return { state, seen }
+  const vids = await page.evaluate(() => [...document.querySelectorAll('#psk-studio-videos video')].map((v) => ({ src: v.src, preload: v.preload, controls: v.controls, cap: v.parentNode.querySelector('figcaption')?.textContent || '' })))
+  await browser.close(); return { state, seen, vids }
 }
+const vrow = (n, cap) => ({ file_name: `00000000-0000-0000-0000-${String(n).padStart(12, '0')}.mp4`, caption: cap, alt_text: '', sort_order: n, media_type: 'video' })
 const row = (n, cap, alt = '') => ({ file_name: F(n), caption: cap, alt_text: alt, sort_order: n })
 test('published photos fill the slots in order; the rest keep the built-in photos', { skip }, async () => {
   const { state, seen } = await run({ rows: [row(1, 'Lion at dawn', 'A lion'), row(2, 'Jeep on the Mara')] })
@@ -73,4 +75,17 @@ test('insecure or foreign configured addresses are refused by the script itself'
     const html = PAGE.replace('</body>', `<script>window.PSK_STUDIO=${JSON.stringify({ url: u, anonKey: ANON })}</script><script>${client}</script></body>`)
     const { state, seen } = await run({ html, rows: [row(1, 'x')] }); assert.equal(seen.rpc.length, 0); assert.equal(state[0].cap, 'Static 0')
   }
+})
+
+test('five photos and one video in one batch: photos fill the board, the video appears below with no autoload', { skip }, async () => {
+  const { state, vids, seen } = await run({ rows: [row(1, 'P1'), row(2, 'P2'), vrow(3, 'Game drive film'), row(4, 'P4'), row(5, 'P5'), row(6, 'P6')] })
+  assert.deepEqual(state.slice(0, 5).map((x) => x.cap), ['P1', 'P2', 'P4', 'P5', 'P6'])
+  assert.equal(state[5].cap, 'Static 5')
+  assert.equal(vids.length, 1); assert.match(vids[0].src, /studio-public\/00000000-0000-0000-0000-000000000003\.mp4$/); assert.equal(vids[0].preload, 'none'); assert.equal(vids[0].controls, true); assert.equal(vids[0].cap, 'Game drive film')
+  assert.ok(!seen.images.some((u) => u.endsWith('.mp4')), 'video must not be fetched before play')
+})
+test('no published video: no video section is added; a video never takes a photo slot; hostile video name rejected', { skip }, async () => {
+  const a = await run({ rows: [row(1, 'Only photo')] }); assert.equal(a.vids.length, 0)
+  const b = await run({ rows: [vrow(1, 'V')] }); assert.equal(b.vids.length, 1); for (let i = 0; i < 7; i++) assert.equal(b.state[i].cap, 'Static ' + i)
+  const c = await run({ rows: [{ file_name: '../x.mp4', caption: 'bad', alt_text: '', sort_order: 1, media_type: 'video' }] }); assert.equal(c.vids.length, 0)
 })

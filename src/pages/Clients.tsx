@@ -28,7 +28,7 @@ interface Client {
 }
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
@@ -253,7 +253,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
     if (!win) return
     win.document.write(`
       <html><head><title>PSK — Client Profile — ${c.name}</title>
-      <style>body{font-family:Arial,sans-serif;padding:40px;color:#1a1a1a;} .header{background:#FFD700;padding:20px;display:flex;align-items:center;gap:16px;} .stripe{height:5px;background:linear-gradient(90deg,#FF9500,#FFD700,#2D5F3F,#1B4D5C);} .banner{background:#2D5F3F;padding:10px 20px;color:#FFD700;font-size:18px;font-weight:700;} .body{padding:24px;background:#FFFDF7;} table{width:100%;border-collapse:collapse;} td{padding:10px;border-bottom:1px solid #E0D5C0;font-size:13px;} .label{color:#777;width:40%;} .footer{background:#2D5F3F;padding:10px;text-align:center;color:#FFD700;font-size:11px;}</style>
+      <style>body{font-family:Arial,sans-serif;padding:40px;color:#1a1a1a;} .header{background:#F29A13;padding:20px;display:flex;align-items:center;gap:16px;} .stripe{height:5px;background:linear-gradient(90deg,#F29A13,#F29A13,#2D5F3F,#1B4D5C);} .banner{background:#2D5F3F;padding:10px 20px;color:#F29A13;font-size:18px;font-weight:700;} .body{padding:24px;background:#FFFDF7;} table{width:100%;border-collapse:collapse;} td{padding:10px;border-bottom:1px solid #E0D5C0;font-size:13px;} .label{color:#777;width:40%;} .footer{background:#2D5F3F;padding:10px;text-align:center;color:#F29A13;font-size:11px;}</style>
       </head><body>
       <div class="header"><img src="${window.location.origin}/branding/psk-logo.png" style="width:60px;height:60px;border-radius:50%;"><div><div style="font-size:20px;font-weight:800;">PSK Safaris & Car Rentals</div><div style="font-size:11px;">${c.branch==='eldoret'?'64 Plaza, Eldoret | Tel: +254 751 855 180':'174 Pamba Road, Kisumu | Tel: +254 741 186 538'}</div></div></div>
       <div class="stripe"></div>
@@ -281,11 +281,11 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
 
   return (
     <div style={{ padding:'24px 28px 28px' }}>
-      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
-        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
-        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
+        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
+        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       {/* Tabs + toolbar */}
@@ -297,9 +297,9 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
             return (
               <button key={t} onClick={() => setTab(t)} style={{
                 padding:'6px 14px', borderRadius:'20px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit',
-                background: tab===t ? (tc ? tc.bg : 'rgba(255,215,0,0.12)') : 'rgba(255,255,255,0.05)',
-                border:`1px solid ${tab===t ? (tc ? tc.border : 'rgba(255,215,0,0.35)') : 'rgba(255,255,255,0.10)'}`,
-                color: tab===t ? (tc ? tc.color : 'rgba(255,215,0,0.90)') : 'rgba(255,255,255,0.40)',
+                background: tab===t ? (tc ? tc.bg : 'rgba(242,154,19,0.12)') : 'rgba(255,255,255,0.05)',
+                border:`1px solid ${tab===t ? (tc ? tc.border : 'rgba(242,154,19,0.35)') : 'rgba(255,255,255,0.10)'}`,
+                color: tab===t ? (tc ? tc.color : 'rgba(242,154,19,0.90)') : 'rgba(255,255,255,0.40)',
               }}>
                 {t === 'all' ? `All (${count})` : `${TYPE_COLORS[t].label} (${count})`}
               </button>
@@ -308,7 +308,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
         </div>
         <div style={{ display:'flex', gap:'10px' }}>
           <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, phone, email..." style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.80)', outline:'none', fontFamily:'inherit', width:'210px' }} />
-          <button onClick={() => setShowAdd(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ New client</button>
+          <button onClick={() => setShowAdd(true)} style={{ padding:'7px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ New client</button>
         </div>
       </div>
 
@@ -320,7 +320,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
             <div style={{ fontSize:'36px', marginBottom:'14px' }}>👥</div>
             <div style={{ fontSize:'15px', fontWeight:600, color:'rgba(255,255,255,0.50)', marginBottom:'8px' }}>{clients.length === 0 ? 'No clients yet' : 'No clients match your search'}</div>
             <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.28)', marginBottom:'20px' }}>Add your first client to get started</div>
-            <button onClick={()=>setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add first client</button>
+            <button onClick={()=>setShowAdd(true)} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add first client</button>
           </div>
         ) : (
           <table style={{ width:'100%', borderCollapse:'collapse' }}>
@@ -349,7 +349,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                     <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', color:'rgba(255,255,255,0.45)' }}>{c.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu'}</div></td>
                     <td style={{ padding:'12px' }}>
                       <div style={{ display:'flex', gap:'5px' }}>
-                        <button onClick={e=>{e.stopPropagation();openClient(c)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.22)', color:'rgba(255,215,0,0.80)', cursor:'pointer', fontFamily:'inherit' }}>View</button>
+                        <button onClick={e=>{e.stopPropagation();openClient(c)}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'rgba(242,154,19,0.80)', cursor:'pointer', fontFamily:'inherit' }}>View</button>
                         <button onClick={e=>{e.stopPropagation(); const msg=`Hi ${c.name}, this is PSK Safaris. How can we assist you today?`; window.open(`https://wa.me/${c.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank')}} style={{ padding:'4px 10px', borderRadius:'7px', fontSize:'11px', background:'rgba(37,211,102,0.08)', border:'1px solid rgba(37,211,102,0.22)', color:'rgba(37,211,102,0.80)', cursor:'pointer', fontFamily:'inherit' }}>📱</button>
                       </div>
                     </td>
@@ -376,17 +376,17 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
 
               {/* Quick action buttons */}
               <div style={{ display:'flex', gap:'7px', flexWrap:'wrap', marginBottom:'20px' }}>
-                <button onClick={()=>{ navigate('/bookings', { state:{ openAdd:true, clientId:selected.id, clientName:selected.name } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)' }}>+ New booking</button>
+                <button onClick={()=>{ navigate('/bookings', { state:{ openAdd:true, clientId:selected.id, clientName:selected.name } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)' }}>+ New booking</button>
                 <button onClick={()=>{ navigate('/documents', { state:{ openAdd:true, clientName:selected.name, clientPhone:selected.phone } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'rgba(100,181,246,0.88)' }}>📄 New quote</button>
                 <button onClick={()=>{ navigate('/documents', { state:{ openAdd:true, docType:'invoice', clientName:selected.name, clientPhone:selected.phone } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.60)' }}>🧾 Invoice</button>
-                <button onClick={()=>{ navigate('/agreements', { state:{ openAdd:true, clientName:selected.name, clientPhone:selected.phone, clientIdNumber:selected.id_number } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,149,0,0.10)', border:'1px solid rgba(255,149,0,0.28)', color:'rgba(255,149,0,0.90)' }}>📋 Rental Agreement</button>
+                <button onClick={()=>{ navigate('/agreements', { state:{ openAdd:true, clientName:selected.name, clientPhone:selected.phone, clientIdNumber:selected.id_number } }) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'rgba(242,154,19,0.90)' }}>📋 Rental Agreement</button>
               </div>
 
               {/* Share actions */}
               <div style={{ display:'flex', gap:'7px', flexWrap:'wrap', marginBottom:'20px' }}>
                 <button onClick={()=>{ const msg=`Hi ${selected.name}, this is PSK Safaris & Car Rentals. How can we assist you today? Tel: +254 751 855 180`; window.open(`https://wa.me/${selected.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank') }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(37,211,102,0.10)', border:'1px solid rgba(37,211,102,0.28)', color:'rgba(37,211,102,0.90)' }}>📱 WhatsApp</button>
                 {selected.email && <button onClick={()=>{ window.open(`mailto:${selected.email}?subject=PSK Safaris — Hello ${selected.name}`,'_blank') }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(100,181,246,0.10)', border:'1px solid rgba(100,181,246,0.25)', color:'rgba(100,181,246,0.88)' }}>✉️ Email</button>}
-                <button onClick={()=>printClient(selected)} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.22)', color:'rgba(255,215,0,0.80)' }}>🖨 Print profile</button>
+                <button onClick={()=>printClient(selected)} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'rgba(242,154,19,0.80)' }}>🖨 Print profile</button>
                 <button onClick={()=>{ const tel=`tel:${selected.phone}`; window.open(tel) }} style={{ padding:'7px 13px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(129,199,132,0.10)', border:'1px solid rgba(129,199,132,0.25)', color:'rgba(129,199,132,0.88)' }}>📞 Call</button>
               </div>
 
@@ -453,7 +453,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                         <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)', marginTop:'2px' }}>{a.vehicle_reg} · {a.pickup_date ? new Date(a.pickup_date).toLocaleDateString('en-GB') : ''}</div>
                       </div>
                       <button onClick={()=>{ setSelected(null); setTimeout(()=>{ window.location.href='/agreements?view='+a.id }, 100) }}
-                        style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, background:'rgba(255,149,0,0.10)', border:'1px solid rgba(255,149,0,0.28)', color:'rgba(255,149,0,0.90)', cursor:'pointer', fontFamily:'inherit' }}>
+                        style={{ padding:'5px 12px', borderRadius:'7px', fontSize:'11px', fontWeight:600, background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'rgba(242,154,19,0.90)', cursor:'pointer', fontFamily:'inherit' }}>
                         📋 Open
                       </button>
                     </div>
@@ -512,7 +512,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
                       {(KENYA_TOWNS[county]||[]).map(t=><option key={t} value={t}>{t}</option>)}
                       <option value='__other__'>Other (type below)</option>
                     </select>
-                    {showCustomTown && <input type='text' value={customTown} onChange={e=>setCustomTown(e.target.value)} placeholder='Enter town name...' style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,215,0,0.30)', color:'rgba(255,255,255,0.88)', outline:'none', fontFamily:'inherit' }} />}
+                    {showCustomTown && <input type='text' value={customTown} onChange={e=>setCustomTown(e.target.value)} placeholder='Enter town name...' style={{ width:'100%', padding:'10px 12px', borderRadius:'9px', fontSize:'12px', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(242,154,19,0.30)', color:'rgba(255,255,255,0.88)', outline:'none', fontFamily:'inherit' }} />}
                   </>
                 ))}
               </div>
@@ -578,7 +578,7 @@ export default function Clients({ defaultTab = 'all' }: { defaultTab?: string })
 
               <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
                 <button onClick={()=>setShowAdd(false)} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-                <button onClick={saveClient} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.35)', color:'rgba(255,215,0,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Client'}</button>
+                <button onClick={saveClient} disabled={saving} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'rgba(242,154,19,0.95)', cursor:saving?'not-allowed':'pointer', fontFamily:'inherit', opacity:saving?0.7:1 }}>{saving?'Saving...':'Save Client'}</button>
               </div>
             </div>
           </div>

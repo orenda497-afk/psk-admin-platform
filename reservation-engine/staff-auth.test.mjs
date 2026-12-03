@@ -1,6 +1,7 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {staffAuth} from './staff-auth.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {staffAuth,SENSITIVE_ACTIONS} from './staff-auth.mjs';
 const mock=(level,allowed,error=null)=>({auth:{mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:level},error:null})}},rpc:async()=>({data:allowed,error})});
-test('aal1 denied',async()=>assert.equal(await staffAuth(mock('aal1',true)).check('dashboard.read'),false));
-test('aal2 authorised',async()=>assert.equal(await staffAuth(mock('aal2',true)).check('dashboard.read'),true));
-test('role denied',async()=>assert.equal(await staffAuth(mock('aal2',false)).check('dashboard.read'),false));
-test('RPC error denied',async()=>assert.equal(await staffAuth(mock('aal2',true,{})).check('dashboard.read'),false));
+test('routine actions need no second factor',async()=>{for(const a of ['dashboard.read','booking.read','booking.manage','content.write','studio.read','studio.write','studio.publish'])assert.equal(await staffAuth(mock('aal1',true)).check(a),true,a)});
+test('sensitive actions are denied at aal1 and allowed at aal2',async()=>{for(const a of SENSITIVE_ACTIONS){assert.equal(await staffAuth(mock('aal1',true)).check(a),false,a);assert.equal(await staffAuth(mock('aal2',true)).check(a),true,a)}});
+test('the sensitive list matches the database rule exactly',async()=>{const fs=await import('node:fs');const sql=fs.readFileSync(new URL('./staging/digital-auth.sql',import.meta.url),'utf8');const m=/p_action not in \(([^)]*)\)/.exec(sql);assert.ok(m);assert.deepEqual(m[1].split(',').map(s=>s.trim().replace(/'/g,'')).sort(),[...SENSITIVE_ACTIONS].sort())});
+test('role denied',async()=>{assert.equal(await staffAuth(mock('aal2',false)).check('dashboard.read'),false);assert.equal(await staffAuth(mock('aal1',false)).check('studio.read'),false)});
+test('RPC error denied',async()=>{assert.equal(await staffAuth(mock('aal2',true,{})).check('dashboard.read'),false);assert.equal(await staffAuth(mock('aal1',true,{})).check('studio.read'),false)});

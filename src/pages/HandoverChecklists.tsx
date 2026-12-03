@@ -26,7 +26,7 @@ interface Checklist {
 }
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
@@ -172,8 +172,8 @@ export default function HandoverChecklists() {
         {levels.map((l, i) => (
           <div key={l} onClick={() => setForm(f => ({...f, fuel_level: l}))} style={{
             width:'36px', height:'20px', borderRadius:'4px', cursor:'pointer',
-            background: i <= idx ? (i >= 3 ? 'rgba(129,199,132,0.80)' : i >= 2 ? 'rgba(255,215,0,0.70)' : 'rgba(239,154,154,0.70)') : 'rgba(255,255,255,0.08)',
-            border: form.fuel_level === l ? '2px solid rgba(255,215,0,0.80)' : '1px solid rgba(255,255,255,0.12)',
+            background: i <= idx ? (i >= 3 ? 'rgba(129,199,132,0.80)' : i >= 2 ? 'rgba(242,154,19,0.70)' : 'rgba(239,154,154,0.70)') : 'rgba(255,255,255,0.08)',
+            border: form.fuel_level === l ? '2px solid rgba(242,154,19,0.80)' : '1px solid rgba(255,255,255,0.12)',
             transition:'all 0.15s',
           }} />
         ))}
@@ -184,11 +184,11 @@ export default function HandoverChecklists() {
 
   return (
     <div style={{ padding:'24px 28px 28px' }}>
-      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
-        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
-        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
+        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
+        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'18px', flexWrap:'wrap', gap:'10px' }}>
@@ -234,7 +234,7 @@ export default function HandoverChecklists() {
                 <tr key={c.id} onClick={() => setSelected(c)} style={{ borderBottom:'1px solid rgba(255,255,255,0.05)', cursor:'pointer' }}
                   onMouseEnter={e => (e.currentTarget as HTMLElement).style.background='rgba(255,255,255,0.03)'}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.background='transparent'}>
-                  <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', fontWeight:700, color:'rgba(255,215,0,0.75)' }}>{c.checklist_ref}</div></td>
+                  <td style={{ padding:'12px' }}><div style={{ fontSize:'11px', fontWeight:700, color:'rgba(242,154,19,0.75)' }}>{c.checklist_ref}</div></td>
                   <td style={{ padding:'12px' }}>
                     <span style={{ fontSize:'10px', fontWeight:600, padding:'3px 9px', borderRadius:'20px',
                       color: c.type === 'checkout' ? 'rgba(129,199,132,0.95)' : 'rgba(100,181,246,0.95)',
@@ -323,7 +323,7 @@ export default function HandoverChecklists() {
               {!selected.client_signed && (
                 <button onClick={async()=>{ await supabase.from('handover_checklists').update({client_signed:true}).eq('id',selected.id); loadAll(); setSelected(null) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'linear-gradient(135deg,rgba(129,199,132,0.16),rgba(45,95,63,0.09))', border:'1px solid rgba(129,199,132,0.30)', color:'rgba(129,199,132,0.95)' }}>✓ Mark signed</button>
               )}
-              <button onClick={() => { setPrintChecklist(selected); setSelected(null) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.25)', color:'rgba(255,215,0,0.85)' }}>🖨 Print / PDF</button>
+              <button onClick={() => { setPrintChecklist(selected); setSelected(null) }} style={{ padding:'8px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.25)', color:'rgba(242,154,19,0.85)' }}>🖨 Print / PDF</button>
               <button onClick={() => {
                 const phone = (selected.client_phone || '').replace(/\D/g,'')
                 const msg = `PSK Safaris — Vehicle ${selected.type === 'checkout' ? 'Check-out' : 'Check-in'} Report%0ARef: ${selected.checklist_ref}%0AVehicle: ${selected.vehicle_reg} ${selected.vehicle_make} ${selected.vehicle_model}%0AOdometer: ${selected.odometer?.toLocaleString()} km%0AFuel: ${selected.fuel_level}%0ADamage: ${selected.damage_found ? 'YES — ' + selected.damage_description : 'None'}%0ADate: ${new Date(selected.created_at).toLocaleDateString('en-GB')}%0A%0APSK Safaris %26 Car Rentals`
@@ -424,8 +424,8 @@ export default function HandoverChecklists() {
                 Vehicle Photos ({Object.keys(photos).length}/{PHOTO_SPOTS.length})
               </div>
               {/* Upload full paper form */}
-              <div style={{ marginBottom:'14px', padding:'14px 16px', borderRadius:'10px', background:'rgba(255,215,0,0.05)', border:'1px dashed rgba(255,215,0,0.25)' }}>
-                <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(255,215,0,0.65)', letterSpacing:'0.5px', textTransform:'uppercase', marginBottom:'8px' }}>
+              <div style={{ marginBottom:'14px', padding:'14px 16px', borderRadius:'10px', background:'rgba(242,154,19,0.05)', border:'1px dashed rgba(242,154,19,0.25)' }}>
+                <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(242,154,19,0.65)', letterSpacing:'0.5px', textTransform:'uppercase', marginBottom:'8px' }}>
                   📄 Upload paper form (optional)
                 </div>
                 <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.40)', marginBottom:'10px' }}>
@@ -449,14 +449,14 @@ export default function HandoverChecklists() {
                   style={{ display:'none' }}
                 />
                 <div style={{ display:'flex', gap:'8px' }}>
-                  <button type="button" onClick={() => cameraRefs.current['paper_upload']?.click()} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.10)', border:'1px solid rgba(255,215,0,0.28)', color:'rgba(255,215,0,0.85)' }}>
+                  <button type="button" onClick={() => cameraRefs.current['paper_upload']?.click()} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.28)', color:'rgba(242,154,19,0.85)' }}>
                     📁 Upload file / scan
                   </button>
-                  <button type="button" onClick={() => cameraRefs.current['paper_camera']?.click()} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.20)', color:'rgba(255,215,0,0.70)' }}>
+                  <button type="button" onClick={() => cameraRefs.current['paper_camera']?.click()} style={{ padding:'8px 16px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.20)', color:'rgba(242,154,19,0.70)' }}>
                     📷 Take photo of form
                   </button>
                   {photos['paper_form'] && <span style={{ fontSize:'11px', color:'rgba(129,199,132,0.90)', display:'flex', alignItems:'center', gap:'8px' }}>✓ Form uploaded
-                    <button type="button" onClick={() => setEditingSpot('paper_form')} style={{ fontSize:'10px', padding:'3px 9px', borderRadius:'6px', cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.10)', border:'1px solid rgba(255,215,0,0.25)', color:'rgba(255,215,0,0.80)' }}>✏️ Edit</button>
+                    <button type="button" onClick={() => setEditingSpot('paper_form')} style={{ fontSize:'10px', padding:'3px 9px', borderRadius:'6px', cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.25)', color:'rgba(242,154,19,0.80)' }}>✏️ Edit</button>
                   </span>}
                 </div>
               </div>
@@ -513,12 +513,12 @@ export default function HandoverChecklists() {
         <div style={{ position:'fixed', inset:0, zIndex:200, display:'flex', alignItems:'flex-start', justifyContent:'center', background:'rgba(0,0,0,0.80)', backdropFilter:'blur(12px)', overflowY:'auto', padding:'40px 20px' }}>
           <div style={{ width:'720px', maxWidth:'100%' }}>
             <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:'16px', gap:'10px' }}>
-              <button onClick={() => window.print()} style={{ padding:'8px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.35)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🖨 Print / Save PDF</button>
+              <button onClick={() => window.print()} style={{ padding:'8px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.35)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>🖨 Print / Save PDF</button>
               <button onClick={() => setPrintChecklist(null)} style={{ padding:'8px 18px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.60)', cursor:'pointer', fontFamily:'inherit' }}>✕ Close</button>
             </div>
             <div style={{ background:'#FFFDF7', borderRadius:'8px', overflow:'hidden', fontFamily:'Georgia, serif', color:'#1a1a1a' }}>
               {/* Header */}
-              <div style={{ background:'#FFD700', padding:'20px 28px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+              <div style={{ background:'#F29A13', padding:'20px 28px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                 <div>
                   <div style={{ fontSize:'20px', fontWeight:800, color:'#1a1a1a' }}>PSK Safaris & Car Rentals</div>
                   <div style={{ fontSize:'11px', color:'rgba(0,0,0,0.60)', marginTop:'3px' }}>
@@ -530,9 +530,9 @@ export default function HandoverChecklists() {
                   <div style={{ fontSize:'11px', color:'rgba(0,0,0,0.55)', marginTop:'2px' }}>{new Date(printChecklist.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div>
                 </div>
               </div>
-              <div style={{ height:'5px', background:'linear-gradient(90deg,#FF9500,#FFD700,#2D5F3F,#1B4D5C)' }} />
+              <div style={{ height:'5px', background:'linear-gradient(90deg,#F29A13,#F29A13,#2D5F3F,#1B4D5C)' }} />
               <div style={{ background:'#2D5F3F', padding:'10px 28px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                <div style={{ fontSize:'16px', fontWeight:700, color:'#FFD700' }}>
+                <div style={{ fontSize:'16px', fontWeight:700, color:'#F29A13' }}>
                   VEHICLE {printChecklist.type === 'checkout' ? 'CHECK-OUT' : 'CHECK-IN'} REPORT
                 </div>
                 <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.65)' }}>{printChecklist.branch === 'eldoret' ? 'Eldoret HQ' : 'Kisumu Branch'}</div>
@@ -556,7 +556,7 @@ export default function HandoverChecklists() {
                   <thead>
                     <tr style={{ background:'#2D5F3F' }}>
                       {['Odometer Reading','Fuel Level','Damage Found','Photos Taken','Staff'].map(h=>(
-                        <th key={h} style={{ padding:'9px 12px', textAlign:'left', fontSize:'9px', fontWeight:700, letterSpacing:'0.8px', textTransform:'uppercase', color:'#FFD700' }}>{h}</th>
+                        <th key={h} style={{ padding:'9px 12px', textAlign:'left', fontSize:'9px', fontWeight:700, letterSpacing:'0.8px', textTransform:'uppercase', color:'#F29A13' }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -599,7 +599,7 @@ export default function HandoverChecklists() {
                 </div>
               </div>
               <div style={{ background:'#2D5F3F', padding:'10px 28px', textAlign:'center' }}>
-                <div style={{ fontSize:'11px', color:'#FFD700' }}>Easy car rentals · Self drive/chauffeur driven · Airport transfers · Safaris and excursion</div>
+                <div style={{ fontSize:'11px', color:'#F29A13' }}>Easy car rentals · Self drive/chauffeur driven · Airport transfers · Safaris and excursion</div>
               </div>
             </div>
           </div>

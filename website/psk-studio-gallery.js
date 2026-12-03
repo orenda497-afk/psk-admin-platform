@@ -14,7 +14,7 @@
   if (!root) return
   var slots = Array.prototype.slice.call(root.querySelectorAll('.photo'))
   if (!slots.length) return
-  var FILE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/
+  var FILE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp|mp4|webm)$/
   function text(v, n) { return typeof v === 'string' ? v.slice(0, n) : '' }
   function apply(slot, item) {
     var url = BASE + '/storage/v1/object/public/studio-public/' + encodeURIComponent(item.file_name)
@@ -28,6 +28,25 @@
     }
     probe.src = url
   }
+  // Published videos: a small strip is added under the board ONLY when at least one video is published. preload="none" means a visitor
+  // downloads nothing until they press play (videos are served from storage and count against its bandwidth allowance).
+  function videos(list) {
+    if (!list.length || document.getElementById('psk-studio-videos')) return
+    var sec = document.createElement('section'); sec.id = 'psk-studio-videos'; sec.setAttribute('aria-label', 'Videos')
+    sec.style.cssText = 'max-width:1100px;margin:24px auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))'
+    list.forEach(function (it) {
+      var fig = document.createElement('figure'); fig.style.cssText = 'margin:0'
+      var v = document.createElement('video'); v.controls = true; v.preload = 'none'; v.playsInline = true
+      v.style.cssText = 'width:100%;border-radius:12px;background:#0B392F'
+      v.src = BASE + '/storage/v1/object/public/studio-public/' + encodeURIComponent(it.file_name)
+      v.setAttribute('aria-label', text(it.alt_text, 300) || text(it.caption, 300) || 'Video')
+      fig.appendChild(v)
+      var c = text(it.caption, 300)
+      if (c) { var cap = document.createElement('figcaption'); cap.textContent = c; cap.style.cssText = 'font:14px/1.4 system-ui,sans-serif;margin-top:6px'; fig.appendChild(cap) }
+      sec.appendChild(fig)
+    })
+    host.parentNode.insertBefore(sec, host.nextSibling)
+  }
   var ctl = typeof AbortController === 'function' ? new AbortController() : null
   var timer = setTimeout(function () { if (ctl) ctl.abort() }, 8000)
   fetch(BASE + '/rest/v1/rpc/studio_published', {
@@ -36,8 +55,11 @@
   }).then(function (r) { clearTimeout(timer); return r.ok ? r.json() : [] })
     .then(function (rows) {
       if (!Array.isArray(rows)) return
-      var items = rows.filter(function (x) { return x && typeof x.file_name === 'string' && FILE.test(x.file_name) }).slice(0, slots.length)
-      items.slice(0, slots.length).forEach(function (it, i) { apply(slots[i], it) })
+      var ok = rows.filter(function (x) { return x && typeof x.file_name === 'string' && FILE.test(x.file_name) })
+      var isVideo = function (x) { return x.media_type === 'video' && /\.(mp4|webm)$/.test(x.file_name) }
+      var photos = ok.filter(function (x) { return !isVideo(x) && /\.(jpg|png|webp)$/.test(x.file_name) }).slice(0, slots.length)
+      photos.forEach(function (it, i) { apply(slots[i], it) })
+      videos(ok.filter(isVideo).slice(0, 6))
     })
     .catch(function () { /* keep the approved built-in gallery */ })
 })()

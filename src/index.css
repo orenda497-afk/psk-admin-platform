@@ -12,17 +12,17 @@ html, body, #root {
 
 /* ══════════════════════════════════════════
    PSK ADMIN — REDESIGNED PALETTE
-   Background: deep navy-charcoal (#0D1B2A)
-   Cards: slate blue-grey (#152535 / #1C3148)
+   Background: forest green (#0B392F)
+   Cards: slate blue-grey (#11483B / #165546)
    Text: white primary, #CBD5E1 secondary
-   Accent: PSK Gold #FFD700, Teal #1B4D5C
+   Accent: PSK Gold #F29A13, ivory #F8F7F3, sage #EAF2E7
    ══════════════════════════════════════════ */
 
 body {
-  background: #0D1B2A;
+  background: #0B392F;
   background-image:
-    radial-gradient(ellipse 70% 50% at 80% -10%, rgba(27,77,92,0.35) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(45,95,63,0.20) 0%, transparent 55%);
+    radial-gradient(ellipse 70% 50% at 80% -10%, rgba(242,154,19,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(234,242,231,0.06) 0%, transparent 55%);
   min-height: 100vh;
   color: #F1F5F9;
 }
@@ -30,8 +30,8 @@ body {
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.25); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,215,0,0.45); }
+::-webkit-scrollbar-thumb { background: rgba(242,154,19,0.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(242,154,19,0.45); }
 
 /* ── Animations ── */
 @keyframes logoPulse {
@@ -48,17 +48,17 @@ body {
    Every surface that appears as a "panel" or "card" in the app
    gets this treatment via the CSS variables */
 :root {
-  --card-bg:      #152535;
-  --card-bg-alt:  #1C3148;
+  --card-bg:      #11483B;
+  --card-bg-alt:  #165546;
   --card-border:  rgba(255,255,255,0.10);
   --card-shadow:  0 2px 16px rgba(0,0,0,0.35);
   --text-primary: #F1F5F9;
   --text-secondary: #94A3B8;
   --text-muted:   #64748B;
-  --gold:         #FFD700;
+  --gold:         #F29A13;
   --teal:         #1B4D5C;
   --green:        #2D5F3F;
-  --orange:       #FF9500;
+  --orange:       #F29A13;
   --danger:       #EF4444;
   --success:      #22C55E;
 }
@@ -108,21 +108,21 @@ input, textarea, select {
   border-radius: 9px !important;
 }
 input:focus, textarea:focus, select:focus {
-  border-color: rgba(255,215,0,0.50) !important;
+  border-color: rgba(242,154,19,0.50) !important;
   outline: none !important;
-  box-shadow: 0 0 0 2px rgba(255,215,0,0.08) !important;
+  box-shadow: 0 0 0 2px rgba(242,154,19,0.08) !important;
 }
 input[type="date"], input[type="time"] {
   color-scheme: dark;
   color: #F1F5F9 !important;
 }
 select {
-  background: rgba(21,37,53,0.95) !important;
+  background: rgba(17,72,59,0.95) !important;
   color: #F1F5F9 !important;
   cursor: pointer !important;
 }
 select option {
-  background: #152535 !important;
+  background: #11483B !important;
   color: #F1F5F9 !important;
 }
 
@@ -150,15 +150,15 @@ th:not(.psk-document th) {
 
 /* ── Sidebar ── */
 .psk-sidebar {
-  background: #0F1E2E !important;
+  background: #072A22 !important;
   border-right: 1px solid rgba(255,255,255,0.08) !important;
 }
 
 /* ── Active nav item ── */
 .psk-nav-active {
-  background: rgba(255,215,0,0.12) !important;
-  border-left-color: #FFD700 !important;
-  color: #FFD700 !important;
+  background: rgba(242,154,19,0.12) !important;
+  border-left-color: #F29A13 !important;
+  color: #F29A13 !important;
 }
 
 /* ── Buttons ── */

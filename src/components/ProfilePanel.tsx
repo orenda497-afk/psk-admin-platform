@@ -17,7 +17,7 @@ const ROLE_LABEL: Record<string, string> = {
   ops: 'Operations', intern: 'Intern',
 }
 const ROLE_COLOR: Record<string, string> = {
-  owner: '#FFD700', finance: '#64B5F6', manager: '#81C784',
+  owner: '#F29A13', finance: '#64B5F6', manager: '#81C784',
   ops: '#CE93D8', intern: '#9E9E9E',
 }
 
@@ -74,7 +74,7 @@ export default function ProfilePanel({
   const [lastLogin, setLastLogin] = useState('')
   const pinLength = 4
   const canFinance = ['owner','finance'].includes(userRole)
-  const color = ROLE_COLOR[userRole] || '#FFD700'
+  const color = ROLE_COLOR[userRole] || '#F29A13'
 
   useEffect(() => {
     if (!open) return
@@ -204,9 +204,9 @@ export default function ProfilePanel({
       style={{ width:'100%', padding:'11px', borderRadius:'10px', fontSize:'13px',
         fontWeight:700, cursor:busy?'not-allowed':'pointer', fontFamily:'inherit',
         opacity:busy?0.55:1, marginTop:'4px',
-        background: danger ? 'rgba(231,76,60,0.12)' : 'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))',
-        border: danger ? '1.5px solid rgba(231,76,60,0.35)' : '1.5px solid rgba(255,215,0,0.38)',
-        color: danger ? 'rgba(239,154,154,0.90)' : 'rgba(255,215,0,0.95)',
+        background: danger ? 'rgba(231,76,60,0.12)' : 'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))',
+        border: danger ? '1.5px solid rgba(231,76,60,0.35)' : '1.5px solid rgba(242,154,19,0.38)',
+        color: danger ? 'rgba(239,154,154,0.90)' : 'rgba(242,154,19,0.95)',
       }}>{busy ? 'Please wait…' : label}</button>
   )
 
@@ -218,7 +218,7 @@ export default function ProfilePanel({
         background:'rgba(0,0,0,0.45)', backdropFilter:'blur(2px)' }} />
 
       <div style={{ position:'fixed', top:0, left:0, bottom:0, width:'310px', zIndex:201,
-        background:'rgba(8,18,30,0.97)', borderRight:'1.5px solid rgba(255,215,0,0.15)',
+        background:'rgba(8,18,30,0.97)', borderRight:'1.5px solid rgba(242,154,19,0.15)',
         boxShadow:'6px 0 40px rgba(0,0,0,0.60)', display:'flex', flexDirection:'column',
         backdropFilter:'blur(24px)', overflowY:'auto' }}>
 
@@ -247,7 +247,7 @@ export default function ProfilePanel({
               </div>
               <div onClick={() => setShowAvatarPicker(v=>!v)}
                 style={{ position:'absolute', bottom:0, right:0, width:'18px', height:'18px',
-                  borderRadius:'50%', background:'rgba(255,215,0,0.85)', border:'1.5px solid rgba(0,0,0,0.4)',
+                  borderRadius:'50%', background:'rgba(242,154,19,0.85)', border:'1.5px solid rgba(0,0,0,0.4)',
                   display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
                   fontSize:'10px' }}>✏️</div>
             </div>
@@ -285,8 +285,8 @@ export default function ProfilePanel({
                 {AVATAR_OPTIONS.map(e => (
                   <button key={e} onClick={()=>pickEmoji(e)}
                     style={{ fontSize:'22px', padding:'6px', borderRadius:'8px', cursor:'pointer',
-                      background: avatar===e ? 'rgba(255,215,0,0.18)' : 'rgba(255,255,255,0.05)',
-                      border: avatar===e ? '1.5px solid rgba(255,215,0,0.50)' : '1px solid rgba(255,255,255,0.10)' }}>
+                      background: avatar===e ? 'rgba(242,154,19,0.18)' : 'rgba(255,255,255,0.05)',
+                      border: avatar===e ? '1.5px solid rgba(242,154,19,0.50)' : '1px solid rgba(255,255,255,0.10)' }}>
                     {e}
                   </button>
                 ))}
@@ -310,9 +310,9 @@ export default function ProfilePanel({
             <button key={id} onClick={()=>setTab(id as any)}
               style={{ padding:'7px 12px', borderRadius:'8px 8px 0 0', fontSize:'12px', fontWeight:600,
                 cursor:'pointer', fontFamily:'inherit', border:'none', marginBottom:'-1px',
-                background: tab===id ? 'rgba(255,215,0,0.10)' : 'transparent',
-                color: tab===id ? 'rgba(255,215,0,0.90)' : 'rgba(255,255,255,0.35)',
-                borderBottom: tab===id ? '2px solid rgba(255,215,0,0.60)' : '2px solid transparent',
+                background: tab===id ? 'rgba(242,154,19,0.10)' : 'transparent',
+                color: tab===id ? 'rgba(242,154,19,0.90)' : 'rgba(255,255,255,0.35)',
+                borderBottom: tab===id ? '2px solid rgba(242,154,19,0.60)' : '2px solid transparent',
               }}>{label}</button>
           ))}
         </div>
@@ -346,15 +346,15 @@ export default function ProfilePanel({
                       placeholder="e.g. Platform Developer"
                       autoFocus
                       style={{ width:'100%', padding:'9px 12px', borderRadius:'9px', fontSize:'13px',
-                        background:'rgba(255,255,255,0.08)', border:'1px solid rgba(255,215,0,0.40)',
+                        background:'rgba(255,255,255,0.08)', border:'1px solid rgba(242,154,19,0.40)',
                         color:'rgba(255,255,255,0.90)', outline:'none', fontFamily:'inherit',
                         boxSizing:'border-box', marginBottom:'8px' }} />
                     <div style={{ display:'flex', gap:'8px' }}>
                       <button onClick={saveTitle}
                         style={{ flex:1, padding:'8px', borderRadius:'8px', fontSize:'12px', fontWeight:700,
                           cursor:'pointer', fontFamily:'inherit',
-                          background:'rgba(255,215,0,0.18)', border:'1.5px solid rgba(255,215,0,0.50)',
-                          color:'rgba(255,215,0,1)' }}>Save</button>
+                          background:'rgba(242,154,19,0.18)', border:'1.5px solid rgba(242,154,19,0.50)',
+                          color:'rgba(242,154,19,1)' }}>Save</button>
                       <button onClick={()=>setEditingTitle(false)}
                         style={{ flex:1, padding:'8px', borderRadius:'8px', fontSize:'12px', fontWeight:600,
                           cursor:'pointer', fontFamily:'inherit',

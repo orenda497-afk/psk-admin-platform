@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)' } as React.CSSProperties,
 }
 
 const SECTIONS = [
@@ -23,7 +23,7 @@ const SECTIONS = [
 
 const Step = ({ n, title, children }: { n: number; title: string; children: React.ReactNode }) => (
   <div style={{ display:'flex', gap:'16px', marginBottom:'24px' }}>
-    <div style={{ width:'32px', height:'32px', borderRadius:'50%', background:'rgba(255,215,0,0.15)', border:'2px solid rgba(255,215,0,0.40)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'13px', fontWeight:800, color:'rgba(255,215,0,0.90)', flexShrink:0, marginTop:'2px' }}>{n}</div>
+    <div style={{ width:'32px', height:'32px', borderRadius:'50%', background:'rgba(242,154,19,0.15)', border:'2px solid rgba(242,154,19,0.40)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'13px', fontWeight:800, color:'rgba(242,154,19,0.90)', flexShrink:0, marginTop:'2px' }}>{n}</div>
     <div style={{ flex:1 }}>
       <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,255,255,0.90)', marginBottom:'6px' }}>{title}</div>
       <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.55)', lineHeight:'1.8' }}>{children}</div>
@@ -32,7 +32,7 @@ const Step = ({ n, title, children }: { n: number; title: string; children: Reac
 )
 
 const Tip = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.20)', borderRadius:'10px', padding:'12px 16px', marginBottom:'14px', fontSize:'12px', color:'rgba(255,215,0,0.80)', lineHeight:'1.7' }}>
+  <div style={{ background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.20)', borderRadius:'10px', padding:'12px 16px', marginBottom:'14px', fontSize:'12px', color:'rgba(242,154,19,0.80)', lineHeight:'1.7' }}>
     💡 {children}
   </div>
 )
@@ -49,7 +49,7 @@ const Good = ({ children }: { children: React.ReactNode }) => (
   </div>
 )
 
-const Screen = ({ title, color='rgba(255,215,0,0.80)', children }: { title:string; color?:string; children:React.ReactNode }) => (
+const Screen = ({ title, color='rgba(242,154,19,0.80)', children }: { title:string; color?:string; children:React.ReactNode }) => (
   <div style={{ background:'rgba(6,14,24,0.80)', border:'1.5px solid rgba(255,255,255,0.10)', borderRadius:'12px', overflow:'hidden', marginBottom:'20px' }}>
     <div style={{ background:'rgba(255,255,255,0.04)', padding:'10px 16px', borderBottom:'1px solid rgba(255,255,255,0.08)', fontSize:'12px', fontWeight:600, color }}>
       📺 {title}
@@ -71,9 +71,9 @@ export default function UserManual() {
     welcome: (
       <div>
         <div style={{ textAlign:'center', marginBottom:'32px' }}>
-          <img src="/branding/psk-logo.png" alt="PSK" style={{ width:'80px', height:'80px', borderRadius:'50%', border:'3px solid rgba(255,215,0,0.40)', marginBottom:'16px' }} />
+          <img src="/branding/psk-logo.png" alt="PSK" style={{ width:'80px', height:'80px', borderRadius:'50%', border:'3px solid rgba(242,154,19,0.40)', marginBottom:'16px' }} />
           <div style={{ fontSize:'28px', fontWeight:800, color:'rgba(255,255,255,0.95)', marginBottom:'8px' }}>PSK Safaris Admin Platform</div>
-          <div style={{ fontSize:'15px', color:'rgba(255,215,0,0.70)', marginBottom:'16px' }}>Staff User Manual — August 2026</div>
+          <div style={{ fontSize:'15px', color:'rgba(242,154,19,0.70)', marginBottom:'16px' }}>Staff User Manual — August 2026</div>
           <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.40)', maxWidth:'500px', margin:'0 auto', lineHeight:'1.8' }}>
             Welcome to the PSK Safaris Admin Platform. This manual will guide you through every feature of the system. Read your relevant sections and refer back anytime you need help.
           </div>
@@ -101,7 +101,7 @@ export default function UserManual() {
         <div style={{ ...gl.panel, padding:'20px', marginBottom:'20px' }}>
           <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,255,255,0.88)', marginBottom:'14px' }}>👤 Who has access to what?</div>
           {[
-            { name:'Ken Mulanya',    role:'Owner',              badge:'rgba(255,215,0,0.90)',  access:'Full access to everything including Finance and Owner Payouts' },
+            { name:'Ken Mulanya',    role:'Owner',              badge:'rgba(242,154,19,0.90)',  access:'Full access to everything including Finance and Owner Payouts' },
             { name:'Miriam Wanjiku', role:'Finance Manager',    badge:'rgba(100,181,246,0.90)',access:'Full access to Finance (except Owner Payouts), all operational screens' },
             { name:'Faith',          role:'Kisumu Manager',     badge:'rgba(129,199,132,0.90)',access:'All operational screens — Registry, Bookings, Clients, Fleet, Documents' },
             { name:'Evans & Brenda', role:'Operations',         badge:'rgba(206,147,216,0.90)',access:'All operational screens — Registry, Bookings, Clients, Fleet, Documents' },
@@ -135,20 +135,20 @@ export default function UserManual() {
               ].map((r,i)=>(
                 <div key={i} style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
                   <span style={{ fontSize:'12px', color:'rgba(255,255,255,0.40)' }}>{r.label}</span>
-                  <span style={{ fontSize:'12px', color:'rgba(255,215,0,0.75)', fontFamily:'monospace' }}>{r.value}</span>
+                  <span style={{ fontSize:'12px', color:'rgba(242,154,19,0.75)', fontFamily:'monospace' }}>{r.value}</span>
                 </div>
               ))}
             </div>
-            <div style={{ background:'rgba(255,215,0,0.05)', border:'1px solid rgba(255,215,0,0.15)', borderRadius:'8px', padding:'14px', fontSize:'12px', color:'rgba(255,215,0,0.70)', lineHeight:'1.8' }}>
+            <div style={{ background:'rgba(242,154,19,0.05)', border:'1px solid rgba(242,154,19,0.15)', borderRadius:'8px', padding:'14px', fontSize:'12px', color:'rgba(242,154,19,0.70)', lineHeight:'1.8' }}>
               🌐 Platform URL:<br/>
-              <strong style={{ color:'rgba(255,215,0,0.90)' }}>admin.psksafariskenya.com</strong><br/>
+              <strong style={{ color:'rgba(242,154,19,0.90)' }}>admin.psksafariskenya.com</strong><br/>
               Save this in your browser favourites.
             </div>
           </div>
         </Screen>
 
         <Step n={1} title="Go to the platform URL">
-          Open your browser (Chrome recommended) and type <strong style={{ color:'rgba(255,215,0,0.80)' }}>admin.psksafariskenya.com</strong>. You will see the PSK Safaris login screen with the acacia tree logo.
+          Open your browser (Chrome recommended) and type <strong style={{ color:'rgba(242,154,19,0.80)' }}>admin.psksafariskenya.com</strong>. You will see the PSK Safaris login screen with the acacia tree logo.
         </Step>
         <Step n={2} title="Enter your email and password">
           Type your work email (e.g. <strong style={{ color:'rgba(100,181,246,0.80)' }}>ken@psksafaris.com</strong>) and the password Kevin provided you. Click <strong>Sign In</strong>.
@@ -167,7 +167,7 @@ export default function UserManual() {
           <div style={{ fontSize:'13px', fontWeight:700, color:'rgba(255,255,255,0.80)', marginBottom:'12px' }}>🔑 Finance PIN (Ken & Miriam only)</div>
           <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.45)', lineHeight:'1.8' }}>
             The Finance section has an extra layer of security — a PIN pad. When you click Finance in the sidebar for the first time, you will see a number keypad.<br/><br/>
-            • <strong style={{ color:'rgba(255,215,0,0.80)' }}>Ken:</strong> 4-digit PIN (provided by Kevin)<br/>
+            • <strong style={{ color:'rgba(242,154,19,0.80)' }}>Ken:</strong> 4-digit PIN (provided by Kevin)<br/>
             • <strong style={{ color:'rgba(100,181,246,0.80)' }}>Miriam:</strong> 6-digit PIN (provided by Kevin)<br/><br/>
             After entering the correct PIN the first time, you will be given the option to change it to your own personal PIN. Once unlocked, Finance stays open until you log out.
           </div>
@@ -226,7 +226,7 @@ export default function UserManual() {
         <div style={{ fontSize:'20px', fontWeight:800, color:'rgba(255,255,255,0.92)', marginBottom:'8px' }}>📅 Bookings</div>
         <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.45)', marginBottom:'24px' }}>Creating, managing and tracking all vehicle bookings</div>
 
-        <div style={{ fontSize:'15px', fontWeight:700, color:'rgba(255,215,0,0.80)', marginBottom:'16px' }}>How to create a new booking</div>
+        <div style={{ fontSize:'15px', fontWeight:700, color:'rgba(242,154,19,0.80)', marginBottom:'16px' }}>How to create a new booking</div>
         <Step n={1} title="Open the booking form">
           Go to <strong>Operations → Bookings</strong> in the sidebar, or click the golden <strong>+ New booking</strong> button in the top right corner from any screen.
         </Step>
@@ -274,7 +274,7 @@ export default function UserManual() {
           Click any booking row to open the detail slide-over panel on the right. From there you can:<br/>
           ▶ <strong style={{ color:'rgba(100,181,246,0.80)' }}>Mark active</strong> — vehicle goes out, status updates automatically<br/>
           ✓ <strong style={{ color:'rgba(129,199,132,0.80)' }}>Mark returned</strong> — vehicle comes back, status resets to available<br/>
-          🧾 <strong style={{ color:'rgba(255,215,0,0.80)' }}>Create invoice</strong> — opens Finance Documents with client pre-filled<br/>
+          🧾 <strong style={{ color:'rgba(242,154,19,0.80)' }}>Create invoice</strong> — opens Finance Documents with client pre-filled<br/>
           📱 <strong style={{ color:'rgba(37,211,102,0.80)' }}>WhatsApp client</strong> — sends booking confirmation to client<br/>
           ✕ <strong style={{ color:'rgba(239,154,154,0.75)' }}>Cancel</strong> — cancels booking and frees the vehicle
         </div>
@@ -330,9 +330,9 @@ export default function UserManual() {
           📱 <strong style={{ color:'rgba(37,211,102,0.80)' }}>WhatsApp</strong> — opens WhatsApp with client number pre-loaded<br/>
           ✉️ <strong style={{ color:'rgba(100,181,246,0.80)' }}>Email</strong> — opens your email with client address pre-loaded<br/>
           📞 <strong style={{ color:'rgba(129,199,132,0.80)' }}>Call</strong> — dials the client directly<br/>
-          🖨 <strong style={{ color:'rgba(255,215,0,0.80)' }}>Print profile</strong> — prints a PSK-branded client profile document<br/>
-          + <strong style={{ color:'rgba(255,215,0,0.80)' }}>New booking</strong> — goes straight to booking form with client pre-selected<br/>
-          📄 <strong style={{ color:'rgba(255,215,0,0.80)' }}>New quote / Invoice</strong> — opens document form with client pre-filled
+          🖨 <strong style={{ color:'rgba(242,154,19,0.80)' }}>Print profile</strong> — prints a PSK-branded client profile document<br/>
+          + <strong style={{ color:'rgba(242,154,19,0.80)' }}>New booking</strong> — goes straight to booking form with client pre-selected<br/>
+          📄 <strong style={{ color:'rgba(242,154,19,0.80)' }}>New quote / Invoice</strong> — opens document form with client pre-filled
         </div>
       </div>
     ),
@@ -352,7 +352,7 @@ export default function UserManual() {
             ].map((t,i)=>(
               <div key={i} style={{ background:'rgba(255,255,255,0.04)', borderRadius:'9px', padding:'12px', textAlign:'center' }}>
                 <div style={{ fontSize:'22px', marginBottom:'5px' }}>{t.emoji}</div>
-                <div style={{ fontSize:'11px', fontWeight:600, color:'rgba(255,215,0,0.80)', marginBottom:'3px' }}>{t.tab}</div>
+                <div style={{ fontSize:'11px', fontWeight:600, color:'rgba(242,154,19,0.80)', marginBottom:'3px' }}>{t.tab}</div>
                 <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)' }}>{t.desc}</div>
               </div>
             ))}
@@ -405,7 +405,7 @@ export default function UserManual() {
         <Screen title="Five Document Types">
           <div style={{ display:'grid', gridTemplateColumns:'repeat(5,1fr)', gap:'6px' }}>
             {[
-              { t:'Quotation',   e:'📄', c:'rgba(255,215,0,0.90)' },
+              { t:'Quotation',   e:'📄', c:'rgba(242,154,19,0.90)' },
               { t:'Invoice',     e:'🧾', c:'rgba(100,181,246,0.90)' },
               { t:'Receipt',     e:'✅', c:'rgba(129,199,132,0.90)' },
               { t:'Credit Note', e:'🔵', c:'rgba(206,147,216,0.90)' },
@@ -441,8 +441,8 @@ export default function UserManual() {
 
         <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,255,255,0.88)', marginBottom:'12px', marginTop:'8px' }}>After creating a document you can:</div>
         <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.50)', lineHeight:'2.0', marginBottom:'16px' }}>
-          👁 <strong style={{ color:'rgba(255,215,0,0.80)' }}>View / Preview</strong> — opens the full PSK-branded document with your logo<br/>
-          🖨 <strong style={{ color:'rgba(255,215,0,0.80)' }}>Print / Save PDF</strong> — print or save as PDF to send by other means<br/>
+          👁 <strong style={{ color:'rgba(242,154,19,0.80)' }}>View / Preview</strong> — opens the full PSK-branded document with your logo<br/>
+          🖨 <strong style={{ color:'rgba(242,154,19,0.80)' }}>Print / Save PDF</strong> — print or save as PDF to send by other means<br/>
           📱 <strong style={{ color:'rgba(37,211,102,0.80)' }}>WhatsApp</strong> — sends a payment summary to client via WhatsApp<br/>
           ✉️ <strong style={{ color:'rgba(100,181,246,0.80)' }}>Email</strong> — opens your email with invoice summary pre-written<br/>
           📤 <strong style={{ color:'rgba(100,181,246,0.80)' }}>Mark as Sent</strong> — updates status from Draft to Sent<br/>
@@ -558,7 +558,7 @@ export default function UserManual() {
           <div style={{ display:'flex', flexDirection:'column', gap:'8px' }}>
             {[
               { p:'🔴 URGENT',           c:'rgba(239,154,154,0.90)', bg:'rgba(231,76,60,0.08)', examples:'Overdue vehicle return, expired insurance, expired driver licence' },
-              { p:'🟡 ACTION NEEDED',     c:'rgba(255,183,77,0.90)',  bg:'rgba(255,149,0,0.06)', examples:'Document expiring within 30 days, outstanding invoice, service due soon' },
+              { p:'🟡 ACTION NEEDED',     c:'rgba(255,183,77,0.90)',  bg:'rgba(242,154,19,0.06)', examples:'Document expiring within 30 days, outstanding invoice, service due soon' },
               { p:'⚪ INFO',              c:'rgba(150,150,150,0.70)', bg:'rgba(150,150,150,0.04)', examples:'Manual reminders, general notes from the team' },
             ].map((r,i)=>(
               <div key={i} style={{ padding:'10px 14px', borderRadius:'9px', background:r.bg, borderLeft:`3px solid ${r.c}` }}>
@@ -609,7 +609,7 @@ export default function UserManual() {
           </div>
           <div style={{ ...gl.panel, padding:'16px' }}>
             <div style={{ fontSize:'22px', marginBottom:'8px' }}>🚙</div>
-            <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,215,0,0.90)', marginBottom:'6px' }}>Vehicle Owners</div>
+            <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(242,154,19,0.90)', marginBottom:'6px' }}>Vehicle Owners</div>
             <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.45)', lineHeight:'1.7' }}>Private car owners who deposit vehicles with PSK. Earn 70% of net revenue. Track their vehicles and payout information.</div>
           </div>
         </div>
@@ -659,7 +659,7 @@ export default function UserManual() {
             ].map((t,i)=>(
               <div key={i} style={{ background:'rgba(255,255,255,0.04)', borderRadius:'8px', padding:'10px', textAlign:'center' }}>
                 <div style={{ fontSize:'18px', marginBottom:'4px' }}>{t.e}</div>
-                <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(255,215,0,0.80)', marginBottom:'3px' }}>{t.t}</div>
+                <div style={{ fontSize:'10px', fontWeight:600, color:'rgba(242,154,19,0.80)', marginBottom:'3px' }}>{t.t}</div>
                 <div style={{ fontSize:'9px', color:'rgba(255,255,255,0.30)' }}>{t.desc}</div>
               </div>
             ))}
@@ -707,7 +707,7 @@ export default function UserManual() {
             { q:'Can I use this on my phone?', a:'Yes. The platform works on mobile browsers. Use Chrome on Android or Safari on iPhone. For the best experience bookmark the URL admin.psksafariskenya.com on your phone home screen.' },
           ].map((faq,i)=>(
             <div key={i} style={{ ...gl.panel, padding:'16px' }}>
-              <div style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', marginBottom:'8px' }}>❓ {faq.q}</div>
+              <div style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', marginBottom:'8px' }}>❓ {faq.q}</div>
               <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.55)', lineHeight:'1.7' }}>→ {faq.a}</div>
             </div>
           ))}
@@ -724,9 +724,9 @@ export default function UserManual() {
           </div>
         </div>
 
-        <div style={{ background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.20)', borderRadius:'12px', padding:'20px', textAlign:'center' }}>
+        <div style={{ background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.20)', borderRadius:'12px', padding:'20px', textAlign:'center' }}>
           <div style={{ fontSize:'24px', marginBottom:'8px' }}>🚀</div>
-          <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(255,215,0,0.90)', marginBottom:'6px' }}>You're all set!</div>
+          <div style={{ fontSize:'14px', fontWeight:700, color:'rgba(242,154,19,0.90)', marginBottom:'6px' }}>You're all set!</div>
           <div style={{ fontSize:'12px', color:'rgba(255,255,255,0.45)', lineHeight:'1.8' }}>
             PSK Safaris Admin Platform is built for your team. The more you use it, the more the data builds up and the better your analytics and reports become. Start with bookings, clients and fleet — everything else will follow naturally.
           </div>
@@ -750,13 +750,13 @@ export default function UserManual() {
           <div style={{ fontSize:'10px', color:'rgba(255,255,255,0.25)' }}>August 2026</div>
         </div>
         {SECTIONS.map(s=>(
-          <button key={s.id} onClick={()=>setActive(s.id)} style={{ width:'100%', padding:'10px 16px', display:'flex', alignItems:'center', gap:'10px', background:active===s.id?'rgba(255,215,0,0.10)':'transparent', border:'none', borderLeft:`3px solid ${active===s.id?'rgba(255,215,0,0.60)':'transparent'}`, color:active===s.id?'rgba(255,215,0,0.90)':'rgba(255,255,255,0.45)', cursor:'pointer', fontFamily:'inherit', textAlign:'left', fontSize:'12px', fontWeight:active===s.id?600:400, transition:'all 0.15s' }}>
+          <button key={s.id} onClick={()=>setActive(s.id)} style={{ width:'100%', padding:'10px 16px', display:'flex', alignItems:'center', gap:'10px', background:active===s.id?'rgba(242,154,19,0.10)':'transparent', border:'none', borderLeft:`3px solid ${active===s.id?'rgba(242,154,19,0.60)':'transparent'}`, color:active===s.id?'rgba(242,154,19,0.90)':'rgba(255,255,255,0.45)', cursor:'pointer', fontFamily:'inherit', textAlign:'left', fontSize:'12px', fontWeight:active===s.id?600:400, transition:'all 0.15s' }}>
             <span style={{ fontSize:'14px', flexShrink:0 }}>{s.emoji}</span>
             <span>{s.label}</span>
           </button>
         ))}
         <div style={{ padding:'16px', borderTop:'1px solid rgba(255,255,255,0.06)', marginTop:'8px' }}>
-          <button onClick={()=>navigate('/')} style={{ width:'100%', padding:'9px', borderRadius:'9px', fontSize:'11px', fontWeight:600, background:'rgba(255,215,0,0.10)', border:'1px solid rgba(255,215,0,0.25)', color:'rgba(255,215,0,0.80)', cursor:'pointer', fontFamily:'inherit' }}>← Back to platform</button>
+          <button onClick={()=>navigate('/')} style={{ width:'100%', padding:'9px', borderRadius:'9px', fontSize:'11px', fontWeight:600, background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.25)', color:'rgba(242,154,19,0.80)', cursor:'pointer', fontFamily:'inherit' }}>← Back to platform</button>
         </div>
       </div>
 

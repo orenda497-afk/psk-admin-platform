@@ -1,43 +1,46 @@
-// Visual primitives for Website Operations, copied from the dashboard's own look (src/pages/AuditLog.tsx, Bookings.tsx, Finance.tsx):
-// dark glass panels, gold primary buttons, tinted status pills. No new colours are introduced.
+// Visual primitives for Website Operations and PSK Studio — PSK Operations design foundation:
+// forest green #0B392F, gold #F29A13, warm ivory #F8F7F3, white, soft sage #EAF2E7. Body text on white/ivory is #1F3A32 (contrast > 11:1);
+// the gold is used for fills and borders, never for small text on ivory (small gold text uses the darker #8A5200, contrast > 5:1).
 import React from 'react'
-export const panelStyle=(gap=8,pad=16):React.CSSProperties=>({background:'rgba(10,22,34,0.70)',border:'1.5px solid rgba(255,255,255,0.09)',borderRadius:'14px',backdropFilter:'blur(14px)',boxShadow:'0 4px 24px rgba(0,0,0,0.22)',padding:`${pad}px`,display:'grid',gap:`${gap}px`})
-export const metricStyle:React.CSSProperties={background:'rgba(10,22,34,0.70)',border:'1.5px solid rgba(255,255,255,0.09)',borderRadius:'12px',padding:'14px 16px',boxShadow:'0 4px 24px rgba(0,0,0,0.22)'}
-export const labelStyle:React.CSSProperties={fontSize:'9px',fontWeight:600,letterSpacing:'1.2px',textTransform:'uppercase',color:'rgba(255,255,255,0.32)'}
-export const pageStyle:React.CSSProperties={padding:'24px 28px 28px'}
-export const titleStyle:React.CSSProperties={fontSize:'17px',fontWeight:700,color:'rgba(255,255,255,0.92)',marginBottom:'4px'}
-export const subtitleStyle:React.CSSProperties={fontSize:'11px',color:'rgba(255,255,255,0.35)',marginBottom:'20px'}
+export const C={forest:'#0B392F',gold:'#F29A13',goldText:'#8A5200',ivory:'#F8F7F3',white:'#FFFFFF',sage:'#EAF2E7',ink:'#1F3A32',muted:'#4A5D55',line:'#DDE5DA',danger:'#9B2C2C',dangerBg:'#FBEAEA'}
+export const panelStyle=(gap=8,pad=16):React.CSSProperties=>({background:C.white,border:`1px solid ${C.line}`,borderRadius:'14px',boxShadow:'0 1px 3px rgba(11,57,47,0.06)',padding:`${pad}px`,display:'grid',gap:`${gap}px`,color:C.ink})
+export const metricStyle:React.CSSProperties={background:C.white,border:`1px solid ${C.line}`,borderTop:`3px solid ${C.gold}`,borderRadius:'12px',padding:'14px 16px',boxShadow:'0 1px 3px rgba(11,57,47,0.06)',color:C.ink}
+export const labelStyle:React.CSSProperties={fontSize:'11px',fontWeight:600,letterSpacing:'0.8px',textTransform:'uppercase',color:C.muted}
+export const pageStyle:React.CSSProperties={padding:'28px 32px 36px',background:C.ivory,color:C.ink,minHeight:'100%',fontSize:'14px',lineHeight:1.5}
+export const titleStyle:React.CSSProperties={fontSize:'24px',fontWeight:800,letterSpacing:'-0.4px',color:C.forest,marginBottom:'4px'}
+export const subtitleStyle:React.CSSProperties={fontSize:'13px',color:C.muted,marginBottom:'20px'}
+export const inputStyle:React.CSSProperties={width:'100%',border:`1px solid #B9C7BC`,borderRadius:'9px',padding:'8px 11px',fontSize:'13px',fontFamily:'inherit',color:C.ink,background:C.white}
 
 export type Tone='gold'|'danger'|'ghost'
 const BTN:Record<Tone,React.CSSProperties>={
- gold:{background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))',border:'1.5px solid rgba(255,215,0,0.32)',color:'rgba(255,215,0,0.95)'},
- danger:{background:'rgba(231,76,60,0.08)',border:'1.5px solid rgba(231,76,60,0.30)',color:'rgba(239,154,154,0.95)'},
- ghost:{background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.12)',color:'rgba(255,255,255,0.75)'}}
-// Tone follows the action's wording unless given explicitly: constructive actions gold, destructive ones red, everything else neutral.
-const GOLD=/^(Approve…|Yes, approve|Grant|Save|Download CSV|Yes, honour|Yes, clear|Yes, re-queue|Issue|Add note|Create)/
-const DANGER=/^(Reject…|Yes, reject|Revoke)/
+ gold:{background:C.forest,border:`1.5px solid ${C.forest}`,color:C.white},
+ danger:{background:C.dangerBg,border:`1.5px solid #E2B4B4`,color:C.danger},
+ ghost:{background:C.white,border:`1.5px solid #B9C7BC`,color:C.forest}}
+// Tone follows the action's wording unless given explicitly: constructive actions forest-green, destructive ones red, everything else neutral.
+const GOLD=/^(Approve…|Yes, approve|Grant|Save|Download CSV|Yes, honour|Yes, clear|Yes, re-queue|Issue|Add note|Create|Publish|Upload)/
+const DANGER=/^(Reject…|Yes, reject|Revoke|Delete|Yes, delete)/
 export function Btn({tone,style,disabled,children,...rest}:React.ButtonHTMLAttributes<HTMLButtonElement>&{tone?:Tone}){
  const text=React.Children.toArray(children).filter(c=>typeof c==='string').join('')
  const t:Tone=tone||(DANGER.test(text)?'danger':GOLD.test(text)?'gold':'ghost')
- return <button {...rest} disabled={disabled} style={{padding:'7px 16px',borderRadius:'9px',fontSize:'12px',fontWeight:600,fontFamily:'inherit',justifySelf:'start',cursor:disabled?'not-allowed':'pointer',opacity:disabled?0.45:1,...BTN[t],...style}}>{children}</button>
+ return <button {...rest} disabled={disabled} style={{padding:'8px 16px',borderRadius:'9px',fontSize:'13px',fontWeight:600,fontFamily:'inherit',justifySelf:'start',cursor:disabled?'not-allowed':'pointer',opacity:disabled?0.5:1,...BTN[t],...style}}>{children}</button>
 }
 
 export type PillTone='ok'|'info'|'warn'|'bad'|'gold'|'mute'
 const PILL:Record<PillTone,{color:string;bg:string;border:string}>={
- ok:{color:'rgba(129,199,132,0.95)',bg:'rgba(129,199,132,0.09)',border:'rgba(129,199,132,0.25)'},
- info:{color:'rgba(100,181,246,0.95)',bg:'rgba(100,181,246,0.08)',border:'rgba(100,181,246,0.25)'},
- warn:{color:'rgba(255,183,77,0.95)',bg:'rgba(255,183,77,0.08)',border:'rgba(255,183,77,0.25)'},
- bad:{color:'rgba(239,154,154,0.95)',bg:'rgba(231,76,60,0.07)',border:'rgba(231,76,60,0.22)'},
- gold:{color:'rgba(255,215,0,0.90)',bg:'rgba(255,215,0,0.08)',border:'rgba(255,215,0,0.25)'},
- mute:{color:'rgba(255,255,255,0.55)',bg:'rgba(255,255,255,0.05)',border:'rgba(255,255,255,0.14)'}}
+ ok:{color:'#14532D',bg:'#E3F3E6',border:'#B5DDBE'},
+ info:{color:'#1E4E79',bg:'#E6F0FA',border:'#B7D2EC'},
+ warn:{color:'#7A4A00',bg:'#FFF1D6',border:'#F2CE8A'},
+ bad:{color:'#8C1D1D',bg:'#FBEAEA',border:'#E8B9B9'},
+ gold:{color:'#7A4A00',bg:'#FFF1D6',border:'#F2CE8A'},
+ mute:{color:'#3F5148',bg:'#EEF1EC',border:'#D3DBD1'}}
 export function Pill({tone='mute',children}:{tone?:PillTone;children:React.ReactNode}){
  const p=PILL[tone]
- return <span style={{fontSize:'10px',fontWeight:600,padding:'2px 9px',borderRadius:'20px',color:p.color,background:p.bg,border:`1px solid ${p.border}`,whiteSpace:'nowrap'}}>{children}</span>
+ return <span style={{fontSize:'11px',fontWeight:700,padding:'3px 10px',borderRadius:'20px',color:p.color,background:p.bg,border:`1px solid ${p.border}`,whiteSpace:'nowrap'}}>{children}</span>
 }
-const STATUS_TONE:Record<string,PillTone>={requested:'warn',approved:'ok',rejected:'bad',expired:'mute',confirmed:'ok',needs_staff:'warn',succeeded:'ok',failed:'bad',pending:'warn',sent:'ok',refunded:'mute',disputed:'bad',new:'warn',in_progress:'info',answered:'ok',closed:'mute',spam:'bad'}
+const STATUS_TONE:Record<string,PillTone>={requested:'warn',approved:'ok',rejected:'bad',expired:'mute',confirmed:'ok',needs_staff:'warn',succeeded:'ok',failed:'bad',pending:'warn',awaiting_payment:'info',active:'info',completed:'ok',cancelled:'mute',sent:'ok',refunded:'mute',disputed:'bad',new:'warn',in_progress:'info',answered:'ok',closed:'mute',spam:'bad'}
 export const statusTone=(s:string):PillTone=>Object.prototype.hasOwnProperty.call(STATUS_TONE,s)?STATUS_TONE[s]:'mute'
 
 export function Callout({tone='warn',children,...rest}:{tone?:'ok'|'warn'|'bad';children:React.ReactNode}&React.HTMLAttributes<HTMLDivElement>){
  const p=PILL[tone]
- return <div {...rest} style={{padding:'9px 13px',borderRadius:'9px',fontSize:'12px',color:'rgba(255,255,255,0.88)',background:p.bg,borderLeft:`3px solid ${p.color}`,border:`1px solid ${p.border}`,borderLeftWidth:'3px',borderLeftColor:p.color}}>{children}</div>
+ return <div {...rest} style={{padding:'10px 14px',borderRadius:'9px',fontSize:'13px',color:C.ink,background:p.bg,border:`1px solid ${p.border}`,borderLeft:`4px solid ${p.color}`}}>{children}</div>
 }

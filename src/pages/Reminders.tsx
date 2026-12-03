@@ -18,18 +18,18 @@ interface Reminder {
 }
 
 const gl = {
-  panel: { background:'rgba(10,22,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
+  panel: { background:'rgba(7,42,34,0.70)', border:'1.5px solid rgba(255,255,255,0.09)', borderRadius:'14px', backdropFilter:'blur(14px)', boxShadow:'0 4px 24px rgba(0,0,0,0.22)' } as React.CSSProperties,
   label: { fontSize:'9px', fontWeight:600, letterSpacing:'1.2px', textTransform:'uppercase' as const, color:'rgba(255,255,255,0.32)' },
 }
 
 const PRIORITY_BORDER: Record<string,string> = {
   red:   'rgba(231,76,60,0.60)',
-  amber: 'rgba(255,149,0,0.50)',
+  amber: 'rgba(242,154,19,0.50)',
   grey:  'rgba(150,150,150,0.30)',
 }
 const PRIORITY_BG: Record<string,string> = {
   red:   'rgba(231,76,60,0.06)',
-  amber: 'rgba(255,149,0,0.05)',
+  amber: 'rgba(242,154,19,0.05)',
   grey:  'rgba(150,150,150,0.04)',
 }
 const PRIORITY_LABEL: Record<string,{color:string;label:string}> = {
@@ -225,11 +225,11 @@ export default function Reminders() {
 
   return (
     <div style={{ padding:'24px 28px 28px' }}>
-      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(255,215,0,0.06)', border:'1px solid rgba(255,215,0,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
-        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.12)'; el.style.borderColor='rgba(255,215,0,0.35)'; el.style.transform='translateX(-2px)' }}
-        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(255,215,0,0.06)'; el.style.borderColor='rgba(255,215,0,0.18)'; el.style.transform='translateX(0)' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,215,0,0.85)', letterSpacing:'0.1px' }}>Back</span>
+      <div onClick={()=>navigate('/')} style={{ display:'inline-flex', alignItems:'center', gap:'8px', marginBottom:'20px', cursor:'pointer', padding:'8px 16px', borderRadius:'20px', background:'rgba(242,154,19,0.06)', border:'1px solid rgba(242,154,19,0.18)', transition:'all 0.2s ease', userSelect:'none' as any }}
+        onMouseEnter={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.12)'; el.style.borderColor='rgba(242,154,19,0.35)'; el.style.transform='translateX(-2px)' }}
+        onMouseLeave={e=>{ const el=e.currentTarget; el.style.background='rgba(242,154,19,0.06)'; el.style.borderColor='rgba(242,154,19,0.18)'; el.style.transform='translateX(0)' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(242,154,19,0.85)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span style={{ fontSize:'13px', fontWeight:600, color:'rgba(242,154,19,0.85)', letterSpacing:'0.1px' }}>Back</span>
       </div>
 
       {/* Header */}
@@ -238,7 +238,7 @@ export default function Reminders() {
           <div style={{ fontSize:'17px', fontWeight:700, color:'rgba(255,255,255,0.92)' }}>Reminders</div>
           <div style={{ display:'flex', gap:'8px' }}>
             {redCount > 0 && <span style={{ fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px', background:'rgba(231,76,60,0.12)', border:'1px solid rgba(231,76,60,0.30)', color:'rgba(239,154,154,0.95)' }}>🔴 {redCount} urgent</span>}
-            {amberCount > 0 && <span style={{ fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px', background:'rgba(255,149,0,0.10)', border:'1px solid rgba(255,149,0,0.25)', color:'rgba(255,183,77,0.95)' }}>🟡 {amberCount} action needed</span>}
+            {amberCount > 0 && <span style={{ fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.25)', color:'rgba(255,183,77,0.95)' }}>🟡 {amberCount} action needed</span>}
             {reminders.length === 0 && <span style={{ fontSize:'11px', color:'rgba(129,199,132,0.70)', padding:'3px 10px', borderRadius:'20px', background:'rgba(129,199,132,0.08)', border:'1px solid rgba(129,199,132,0.20)' }}>✓ All clear</span>}
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function Reminders() {
           </button>
           {reminders.length > 0 && !showResolved && <button onClick={resolveAll} style={{ padding:'6px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(129,199,132,0.08)', border:'1px solid rgba(129,199,132,0.22)', color:'rgba(129,199,132,0.80)' }}>✓ Resolve all</button>}
           <button onClick={() => load()} style={{ padding:'6px 14px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.10)', color:'rgba(255,255,255,0.45)' }}>🔄 Refresh</button>
-          <button onClick={() => { setEditRId(null); setShowAdd(true) }} style={{ padding:'6px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add reminder</button>
+          <button onClick={() => { setEditRId(null); setShowAdd(true) }} style={{ padding:'6px 16px', borderRadius:'9px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add reminder</button>
         </div>
       </div>
 
@@ -266,9 +266,9 @@ export default function Reminders() {
         ] as {key:FilterType;label:string}[]).map(f => (
           <button key={f.key} onClick={() => setFilter(f.key)} style={{
             padding:'5px 13px', borderRadius:'20px', fontSize:'10px', fontWeight:600, cursor:'pointer', fontFamily:'inherit',
-            background: filter===f.key ? 'rgba(255,215,0,0.12)' : 'rgba(255,255,255,0.04)',
-            border:`1px solid ${filter===f.key ? 'rgba(255,215,0,0.35)' : 'rgba(255,255,255,0.09)'}`,
-            color: filter===f.key ? 'rgba(255,215,0,0.90)' : 'rgba(255,255,255,0.38)',
+            background: filter===f.key ? 'rgba(242,154,19,0.12)' : 'rgba(255,255,255,0.04)',
+            border:`1px solid ${filter===f.key ? 'rgba(242,154,19,0.35)' : 'rgba(255,255,255,0.09)'}`,
+            color: filter===f.key ? 'rgba(242,154,19,0.90)' : 'rgba(255,255,255,0.38)',
           }}>{f.label}</button>
         ))}
       </div>
@@ -287,7 +287,7 @@ export default function Reminders() {
               {showResolved ? 'Resolved reminders will appear here' : 'Reminders are generated automatically from overdue bookings, expiring documents and outstanding payments.'}
             </div>
             {!showResolved && (
-              <button onClick={() => { setEditRId(null); setShowAdd(true) }} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(255,215,0,0.16),rgba(255,149,0,0.09))', border:'1.5px solid rgba(255,215,0,0.32)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add manual reminder</button>
+              <button onClick={() => { setEditRId(null); setShowAdd(true) }} style={{ padding:'10px 22px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'linear-gradient(135deg,rgba(242,154,19,0.16),rgba(242,154,19,0.09))', border:'1.5px solid rgba(242,154,19,0.32)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>+ Add manual reminder</button>
             )}
           </div>
         ) : (
@@ -307,7 +307,7 @@ export default function Reminders() {
                   </span>
                   <span style={{ fontSize:'9px', color:'rgba(255,255,255,0.28)', letterSpacing:'0.5px', textTransform:'uppercase' }}>{r.category}</span>
                   {r.due_date && <span style={{ fontSize:'9px', color:'rgba(255,255,255,0.28)' }}>· {new Date(r.due_date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>}
-                  {r.branch && <span style={{ fontSize:'9px', color:'rgba(255,215,0,0.40)' }}>· {r.branch === 'eldoret' ? 'Eldoret' : 'Kisumu'}</span>}
+                  {r.branch && <span style={{ fontSize:'9px', color:'rgba(242,154,19,0.40)' }}>· {r.branch === 'eldoret' ? 'Eldoret' : 'Kisumu'}</span>}
                 </div>
                 <div style={{ fontSize:'13px', fontWeight:600, color:'rgba(255,255,255,0.88)', marginBottom: r.detail ? '3px' : '0', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>
                   {r.title}
@@ -315,11 +315,11 @@ export default function Reminders() {
                 {r.detail && <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.40)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{r.detail}</div>}
                 {((r as any).car_plate || (r as any).company_name || (r as any).car_type) && (
                   <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', marginTop:'5px' }}>
-                    {(r as any).car_plate && <span style={{ fontSize:'10px', fontWeight:700, padding:'2px 8px', borderRadius:'6px', background:'rgba(255,215,0,0.10)', border:'1px solid rgba(255,215,0,0.22)', color:'rgba(255,215,0,0.80)' }}>{(r as any).car_plate}</span>}
+                    {(r as any).car_plate && <span style={{ fontSize:'10px', fontWeight:700, padding:'2px 8px', borderRadius:'6px', background:'rgba(242,154,19,0.10)', border:'1px solid rgba(242,154,19,0.22)', color:'rgba(242,154,19,0.80)' }}>{(r as any).car_plate}</span>}
                     {(r as any).car_type && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(255,255,255,0.06)', color:'rgba(255,255,255,0.50)' }}>{(r as any).car_type}</span>}
                     {(r as any).company_name && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(100,181,246,0.08)', color:'rgba(100,181,246,0.70)' }}>{(r as any).company_name}</span>}
                     {(r as any).pickup_time && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(129,199,132,0.08)', color:'rgba(129,199,132,0.70)' }}>🕐 Pick: {(r as any).pickup_time}</span>}
-                    {(r as any).drop_off_time && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(255,149,0,0.08)', color:'rgba(255,149,0,0.70)' }}>🕐 Drop: {(r as any).drop_off_time}</span>}
+                    {(r as any).drop_off_time && <span style={{ fontSize:'10px', padding:'2px 8px', borderRadius:'6px', background:'rgba(242,154,19,0.08)', color:'rgba(242,154,19,0.70)' }}>🕐 Drop: {(r as any).drop_off_time}</span>}
                     {(r as any).start_location && (r as any).drop_location && <span style={{ fontSize:'10px', color:'rgba(255,255,255,0.35)' }}>{(r as any).start_location} → {(r as any).drop_location}</span>}
                   </div>
                 )}
@@ -333,7 +333,7 @@ export default function Reminders() {
                   <button onClick={()=>{ setForm({branch:r.branch||'eldoret',priority:r.priority||'amber',category:'manual',title:r.title||'',detail:r.detail||'',due_date:r.due_date||'',
                     car_plate:(r as any).car_plate||'',company_name:(r as any).company_name||'',pickup_time:(r as any).pickup_time||'',drop_off_time:(r as any).drop_off_time||'',
                     car_type:(r as any).car_type||'',start_location:(r as any).start_location||'',drop_location:(r as any).drop_location||''}); setEditRId(r.id); setShowAdd(true) }}
-                    style={{ padding:'6px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(255,215,0,0.08)', border:'1px solid rgba(255,215,0,0.22)', color:'rgba(255,215,0,0.80)' }}>✏️ Edit</button>
+                    style={{ padding:'6px 14px', borderRadius:'8px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit', background:'rgba(242,154,19,0.08)', border:'1px solid rgba(242,154,19,0.22)', color:'rgba(242,154,19,0.80)' }}>✏️ Edit</button>
                 </>)}
               </div>
             </div>
@@ -356,8 +356,8 @@ export default function Reminders() {
               <div style={{ display:'flex', gap:'8px' }}>
                 {[{v:'red',l:'🔴 Urgent'},{v:'amber',l:'🟡 Action needed'},{v:'grey',l:'⚪ Info'}].map(p => (
                   <button key={p.v} onClick={()=>setForm(f=>({...f,priority:p.v}))} style={{ flex:1, padding:'8px', borderRadius:'9px', fontSize:'11px', fontWeight:600, cursor:'pointer', fontFamily:'inherit',
-                    background: form.priority===p.v ? (p.v==='red'?'rgba(231,76,60,0.12)':p.v==='amber'?'rgba(255,149,0,0.10)':'rgba(150,150,150,0.08)') : 'rgba(255,255,255,0.04)',
-                    border:`1px solid ${form.priority===p.v ? (p.v==='red'?'rgba(231,76,60,0.35)':p.v==='amber'?'rgba(255,149,0,0.30)':'rgba(150,150,150,0.25)') : 'rgba(255,255,255,0.09)'}`,
+                    background: form.priority===p.v ? (p.v==='red'?'rgba(231,76,60,0.12)':p.v==='amber'?'rgba(242,154,19,0.10)':'rgba(150,150,150,0.08)') : 'rgba(255,255,255,0.04)',
+                    border:`1px solid ${form.priority===p.v ? (p.v==='red'?'rgba(231,76,60,0.35)':p.v==='amber'?'rgba(242,154,19,0.30)':'rgba(150,150,150,0.25)') : 'rgba(255,255,255,0.09)'}`,
                     color: form.priority===p.v ? (p.v==='red'?'rgba(239,154,154,0.95)':p.v==='amber'?'rgba(255,183,77,0.95)':'rgba(200,200,200,0.80)') : 'rgba(255,255,255,0.35)',
                   }}>{p.l}</button>
                 ))}
@@ -377,7 +377,7 @@ export default function Reminders() {
             </div>
 
             {/* Trip/Booking details */}
-            <div style={{ marginBottom:'8px', fontSize:'10px', fontWeight:700, color:'rgba(255,215,0,0.55)', letterSpacing:'1px', textTransform:'uppercase' }}>Trip Details (optional)</div>
+            <div style={{ marginBottom:'8px', fontSize:'10px', fontWeight:700, color:'rgba(242,154,19,0.55)', letterSpacing:'1px', textTransform:'uppercase' }}>Trip Details (optional)</div>
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'10px', marginBottom:'12px' }}>
               {[
                 ['Car Plate', 'car_plate', 'text', 'e.g. KDD 740M'],
@@ -446,7 +446,7 @@ export default function Reminders() {
 
             <div style={{ display:'flex', gap:'10px' }}>
               <button onClick={() => { setShowAdd(false); setEditRId(null) }} style={{ flex:1, padding:'12px', borderRadius:'10px', fontSize:'12px', fontWeight:600, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', color:'rgba(255,255,255,0.55)', cursor:'pointer', fontFamily:'inherit' }}>Cancel</button>
-              <button onClick={saveManual} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,149,0,0.10))', border:'1.5px solid rgba(255,215,0,0.38)', color:'rgba(255,215,0,0.95)', cursor:'pointer', fontFamily:'inherit' }}>{editRId ? 'Save Changes' : 'Save Reminder'}</button>
+              <button onClick={saveManual} style={{ flex:2, padding:'12px', borderRadius:'10px', fontSize:'13px', fontWeight:700, background:'linear-gradient(135deg,rgba(242,154,19,0.18),rgba(242,154,19,0.10))', border:'1.5px solid rgba(242,154,19,0.38)', color:'rgba(242,154,19,0.95)', cursor:'pointer', fontFamily:'inherit' }}>{editRId ? 'Save Changes' : 'Save Reminder'}</button>
             </div>
           </div>
         </div>

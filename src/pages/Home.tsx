@@ -44,10 +44,10 @@ export default function Home() {
       id: 'operations',
       title: 'Operations',
       subtitle: 'Daily fleet & booking management',
-      accent: 'linear-gradient(90deg, #FF9500, #FFD700)',
-      borderColor: 'rgba(255,149,0,0.32)',
-      glowColor: 'rgba(255,149,0,0.07)',
-      arrowColor: 'rgba(255,149,0,0.95)',
+      accent: 'linear-gradient(90deg, #F29A13, #F29A13)',
+      borderColor: 'rgba(242,154,19,0.32)',
+      glowColor: 'rgba(242,154,19,0.07)',
+      arrowColor: 'rgba(242,154,19,0.95)',
       description: 'Registry board, bookings, rental agreements, handover checklists, quotations and reminders.',
       tags: [{ label: 'Bookings', c: 'd' }, { label: 'Registry', c: 'd' }, { label: 'Agreements', c: 'd' }, { label: 'Reminders', c: 'd' }],
       onClick: () => navigate('/registry'),
@@ -92,30 +92,30 @@ export default function Home() {
       id: 'finance',
       title: 'Finance',
       subtitle: 'PIN protected — authorised access only',
-      accent: 'linear-gradient(90deg, #FFD700, #FF9500)',
-      borderColor: 'rgba(255,215,0,0.40)',
-      glowColor: 'rgba(255,215,0,0.06)',
-      arrowColor: 'rgba(255,215,0,0.95)',
+      accent: 'linear-gradient(90deg, #F29A13, #F29A13)',
+      borderColor: 'rgba(242,154,19,0.40)',
+      glowColor: 'rgba(242,154,19,0.06)',
+      arrowColor: 'rgba(242,154,19,0.95)',
       description: 'P&L reports, invoices, M-Pesa reconciliation, expenses, owner payouts and exports.',
       tags: [{ label: '🔒 PIN protected', c: 'gold' }, { label: 'Documents', c: 'd' }, { label: 'Tap to unlock', c: 'gold' }],
       onClick: () => navigate('/finance'),
     },
     {
-      id: 'intelligence',
-      title: 'Intelligence',
-      subtitle: 'Analytics, audit & system settings',
-      accent: 'linear-gradient(90deg, #1B4D5C, #2D5F3F)',
-      borderColor: 'rgba(27,77,92,0.45)',
-      glowColor: 'rgba(27,77,92,0.08)',
-      arrowColor: 'rgba(100,181,246,0.95)',
-      description: 'Fleet analytics, performance trends, audit logs and system access control settings.',
-      tags: [{ label: 'Analytics', c: 'd' }, { label: 'Audit log', c: 'd' }, { label: 'Settings', c: 'd' }],
-      onClick: () => navigate('/analytics'),
+      id: 'website-operations',
+      title: 'Website Operations',
+      subtitle: 'Enquiries, website bookings & PSK Studio',
+      accent: 'linear-gradient(90deg, #F29A13, #0B392F)',
+      borderColor: 'rgba(242,154,19,0.40)',
+      glowColor: 'rgba(242,154,19,0.06)',
+      arrowColor: 'rgba(242,154,19,0.95)',
+      description: 'Customer enquiries, website reservations, and the photos and videos shown on the public website.',
+      tags: [{ label: 'Enquiries', c: 'd' }, { label: 'Bookings', c: 'd' }, { label: 'PSK Studio', c: 'gold' }],
+      onClick: () => navigate('/website-operations'),
     },
   ]
 
   const tagStyle = (c: string) => {
-    if (c === 'gold') return { background: 'rgba(255,215,0,0.10)', border: '1px solid rgba(255,215,0,0.30)', color: 'rgba(255,215,0,0.88)' }
+    if (c === 'gold') return { background: 'rgba(242,154,19,0.10)', border: '1px solid rgba(242,154,19,0.30)', color: 'rgba(242,154,19,0.88)' }
     return { background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', color: '#CBD5E1' }
   }
 
@@ -134,7 +134,7 @@ export default function Home() {
       {/* Welcome Banner */}
       <div style={{
         background: 'rgba(255,255,255,0.09)',
-        border: '1.5px solid rgba(255,215,0,0.14)',
+        border: '1.5px solid rgba(242,154,19,0.14)',
         borderRadius: '16px', padding: '20px 26px', marginBottom: '18px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         boxShadow: '0 4px 24px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.06)',
@@ -148,13 +148,11 @@ export default function Home() {
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexShrink: 0 }}>
-          <img src="/branding/happy_week.png" alt="Happy Week!" className="monkey-img"
-            style={{ height: '150px', width: 'auto', objectFit: 'contain' }} />
           <div style={{ display: 'flex', gap: '9px' }}>
             {[
-              { label: 'Available',   value: 0, color: 'rgba(129,199,132,0.95)', bg: 'rgba(129,199,132,0.09)', border: 'rgba(129,199,132,0.25)' },
-              { label: 'Out on hire', value: 0, color: 'rgba(100,181,246,0.95)', bg: 'rgba(100,181,246,0.08)', border: 'rgba(100,181,246,0.25)' },
-              { label: 'In service',  value: 0, color: 'rgba(255,183,77,0.92)',  bg: 'rgba(255,183,77,0.08)',  border: 'rgba(255,183,77,0.25)'  },
+              { label: 'Available',   value: stats.available, color: 'rgba(129,199,132,0.95)', bg: 'rgba(129,199,132,0.09)', border: 'rgba(129,199,132,0.25)' },
+              { label: 'Out on hire', value: stats.onHire, color: 'rgba(100,181,246,0.95)', bg: 'rgba(100,181,246,0.08)', border: 'rgba(100,181,246,0.25)' },
+              { label: 'In service',  value: stats.inService, color: 'rgba(255,183,77,0.92)',  bg: 'rgba(255,183,77,0.08)',  border: 'rgba(255,183,77,0.25)'  },
             ].map(s => (
               <div key={s.label} style={{
                 background: s.bg, border: `1px solid ${s.border}`,
@@ -172,7 +170,7 @@ export default function Home() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '13px', marginBottom: '16px' }}>
         {categories.map(cat => (
           <div key={cat.id} className="cat-card" onClick={cat.onClick} style={{
-            background: 'rgba(10,22,34,0.70)',
+            background: 'rgba(7,42,34,0.70)',
             border: `1.5px solid ${cat.borderColor}`,
             borderRadius: '14px', overflow: 'hidden',
             boxShadow: `0 4px 24px rgba(0,0,0,0.28), 0 0 40px ${cat.glowColor}, inset 0 1px 0 rgba(255,255,255,0.04)`,
@@ -225,12 +223,12 @@ export default function Home() {
         {[
           { emoji: '📅', label: 'Pickups today',      value: String(stats.pickups),   color: 'rgba(129,199,132,0.95)', border: 'rgba(129,199,132,0.20)' },
           { emoji: '🔄', label: 'Returns today',      value: String(stats.returns),   color: 'rgba(100,181,246,0.95)', border: 'rgba(100,181,246,0.20)' },
-          { emoji: '📄', label: 'Quotes pending',     value: String(stats.quotes),    color: 'rgba(255,215,0,0.92)',   border: 'rgba(255,215,0,0.20)'   },
+          { emoji: '📄', label: 'Quotes pending',     value: String(stats.quotes),    color: 'rgba(242,154,19,0.92)',   border: 'rgba(242,154,19,0.20)'   },
           { emoji: '📱', label: 'Unmatched M-Pesa',   value: String(stats.mpesa),     color: 'rgba(239,154,154,0.95)', border: 'rgba(239,154,154,0.20)' },
           { emoji: '🔔', label: 'Reminders',           value: String(stats.reminders), color: 'rgba(255,183,77,0.92)',  border: 'rgba(255,183,77,0.20)'  },
         ].map((s, i) => (
           <div key={i} style={{
-            flex: 1, background: 'rgba(10,22,34,0.65)',
+            flex: 1, background: 'rgba(7,42,34,0.65)',
             border: `1.5px solid ${s.border}`, borderRadius: '12px',
             padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '11px',
             boxShadow: '0 4px 16px rgba(0,0,0,0.20)', backdropFilter: 'blur(10px)',
